@@ -60,7 +60,7 @@ nl:{sub:'Neem je beurt van thuis',join:'🚶 Nu aanschuiven',book:'📅 Afspraak
  who:'Wie komt er?',me:'Ik',adult:'Volwassene',kid:'Kind',addAdult:'+ Volwassene',addKid:'+ Kind',pers:'pers.',barber:'Kapper',any:'Eender wie (snelst)',
  go:'Neem mijn beurt',goNote:'Wacht niet in het salon: neem je beurt en doe ondertussen je ding. Je krijgt een WhatsApp-bericht zodra je beurt eraan komt.',
  day:'Kies een dag',time:'Kies een uur',noSlots:'Geen vrije uren meer op deze dag.',closedDay:'Gesloten',confirm:'Bevestig mijn afspraak',pickTime:'Kies eerst een uur',
- today:'Vandaag',tomorrow:'Morgen',yourNo:'Jouw nummer',ahead:'voor jou',wait:'wachttijd',atAbout:'Je bent ongeveer aan de beurt om',
+ today:'Vandaag',tomorrow:'Morgen',yourNo:'Jouw nummer',nowNo:'✂️ Nu aan de beurt: nummer',aheadTxt:n=>n===0?'🎉 Jij bent de volgende!':n===1?'Er is nog 1 persoon voor jou.':'Er zijn nog '+n+' personen voor jou.',ahead:'voor jou',wait:'wachttijd',atAbout:'Je bent ongeveer aan de beurt om',
  near:a=>a?`🔔 Je beurt komt eraan! Nog ${a} voor jou.`:'🔔 Jij bent de volgende!',called:b=>`✂️ Het is jouw beurt! ${b?'Ga naar '+b:'Kom maar binnen'}.`,
  done:'Bedankt en tot de volgende keer! 🙏',cancelled:'Je beurt is geannuleerd.',newT:'Nieuwe beurt',cancel:'Annuleren',sure:'Ben je zeker dat je wil annuleren?',with:'bij',
  waNote:'📲 Je krijgt een WhatsApp-bericht wanneer je beurt eraan komt. Je mag deze pagina gerust sluiten.',
@@ -79,7 +79,7 @@ fr:{sub:'Prenez votre tour depuis chez vous',join:'🚶 Prendre un ticket',book:
  who:'Qui vient ?',me:'Moi',adult:'Adulte',kid:'Enfant',addAdult:'+ Adulte',addKid:'+ Enfant',pers:'pers.',barber:'Coiffeur',any:'Peu importe (le plus rapide)',
  go:'Prendre mon tour',goNote:'N\'attendez plus au salon : prenez votre tour et faites vos courses. Vous recevrez un message WhatsApp quand votre tour approche.',
  day:'Choisissez un jour',time:'Choisissez une heure',noSlots:'Plus d\'heures libres ce jour-là.',closedDay:'Fermé',confirm:'Confirmer mon rendez-vous',pickTime:'Choisissez d\'abord une heure',
- today:'Aujourd\'hui',tomorrow:'Demain',yourNo:'Votre numéro',ahead:'avant vous',wait:'attente',atAbout:'Votre tour vers',
+ today:'Aujourd\'hui',tomorrow:'Demain',yourNo:'Votre numéro',nowNo:'✂️ En ce moment : numéro',aheadTxt:n=>n===0?'🎉 Vous êtes le prochain !':n===1?'Encore 1 personne avant vous.':'Encore '+n+' personnes avant vous.',ahead:'avant vous',wait:'attente',atAbout:'Votre tour vers',
  near:a=>a?`🔔 Votre tour approche ! Encore ${a} avant vous.`:'🔔 Vous êtes le prochain !',called:b=>`✂️ C'est votre tour ! ${b?'Allez chez '+b:'Entrez'}.`,
  done:'Merci et à bientôt ! 🙏',cancelled:'Votre tour a été annulé.',newT:'Nouveau ticket',cancel:'Annuler',sure:'Voulez-vous vraiment annuler ?',with:'avec',
  waNote:'📲 Vous recevrez un message WhatsApp quand votre tour approche. Vous pouvez fermer cette page.',
@@ -98,7 +98,7 @@ ar:{sub:'خود الدور ديالك من الدار',join:'🚶 خود الد�
  who:'شكون جاي؟',me:'أنا',adult:'واحد كبير',kid:'طفل صغير',addAdult:'+ واحد كبير',addKid:'+ طفل صغير',pers:'أشخاص',barber:'الحلاق',any:'أي واحد (الأسرع)',
  go:'خود الدور',goNote:'ما تبقاش تسنى فالصالون: خود الدور ومشي دير شغالك. غادي توصلك رسالة فالواتساب ملي يقرب دورك.',
  day:'ختار النهار',time:'ختار الساعة',noSlots:'ما بقاش وقت خاوي فهاد النهار.',closedDay:'مسدود',confirm:'أكد الموعد',pickTime:'ختار الساعة الأول',
- today:'اليوم',tomorrow:'غدا',yourNo:'نمرة الدور ديالك',ahead:'قدامك',wait:'تسنى تقريبا',atAbout:'دورك تقريبا على الساعة',
+ today:'اليوم',tomorrow:'غدا',yourNo:'نمرة الدور ديالك',nowNo:'✂️ دابا عند الحلاق: النمرة',aheadTxt:n=>n===0?'🎉 نتا اللي جاي!':n===1?'بقا قدامك شخص واحد.':'بقاو قدامك '+n+' ديال الناس.',ahead:'قدامك',wait:'تسنى تقريبا',atAbout:'دورك تقريبا على الساعة',
  near:a=>a?`🔔 قرب دورك! بقاو قدامك ${a} غير.`:'🔔 نتا اللي جاي!',called:b=>`✂️ جا دورك دابا! ${b?'سير عند '+b:'تفضل'}.`,
  done:'شكرا! نتمناو نشوفوك قريب 🙏',cancelled:'تلغى الدور ديالك.',newT:'دور جديد',cancel:'إلغاء',sure:'متأكد بغيتي تلغي؟',with:'مع',
  waNote:'📲 غادي توصلك رسالة فالواتساب ملي يقرب دورك. تقدر تسد هاد الصفحة.',
@@ -288,6 +288,7 @@ function ticket(x){
     if(x.ahead<=x.notifyAt){h+=`<div class="alert">${t.near(x.ahead)}</div>`;if(!buzzed){buzzed=true;try{navigator.vibrate([200,100,200])}catch(e){}}}
     h+=`<div class="card c"><div class="mut">${t.yourNo}</div><div class="big">${x.no}</div><b>${esc(x.name)}</b>${det}
     <div class="tiles"><div class="tile"><b>${x.ahead}</b><span>${t.ahead}</span></div><div class="tile"><b>${fmt(x.wait)}</b><span>${t.wait}</span></div></div>
+    <div style="font-size:17px;font-weight:700;margin:8px 0 2px">${t.aheadTxt(x.ahead)}</div>${x.nowServing&&x.nowServing.length?`<div class="mut">${t.nowNo} <b>${x.nowServing.join(', ')}</b></div>`:''}
     ${x.eta?`<div class="mut">${t.atAbout} <b>${hhmm(x.eta)}</b></div>`:''}${pushNote(x)}<br><button class="s" id="cx">${t.cancel}</button></div>`;
   }else if(x.st==='srv'){h=`<div class="alert">${t.called(x.barber?esc(x.barber):'')}</div><div class="card c"><b>${esc(x.name)}</b>${det}</div>`}
   else{h=`<div class="card c"><b>${x.st==='done'?t.done:t.cancelled}</b><br><br><button id="nw">${t.newT}</button></div>`}
