@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QR — Bassim Salon</title>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+@page{size:A4;margin:0}
+*{box-sizing:border-box}
+body{margin:0;background:#ddd;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#111}
+.sheet{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:14mm 14mm;text-align:center;display:flex;flex-direction:column;align-items:center}
+.top{background:#0f1115;color:#e8b04a;border-radius:8mm;padding:7mm 6mm;width:100%;display:flex;align-items:center;gap:6mm;justify-content:center}
+.top img{width:26mm;height:26mm;border-radius:6mm}
+.top h1{margin:0;font-size:36px}.top p{margin:2mm 0 0;color:#fff;font-size:19px;font-weight:700}.top p i{color:#bbb;font-weight:400;font-style:normal;display:block;font-size:16px}
+.qr{width:108mm;height:108mm;margin:9mm 0 5mm;border:3mm solid #e8b04a;border-radius:6mm;padding:4mm}
+.qr img{width:100%;height:100%}
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;width:100%;margin-top:3mm}
+.steps div{border:1px solid #ccc;border-radius:5mm;padding:4mm;font-size:15px;font-weight:600}
+.steps b{display:block;font-size:28px;color:#e8b04a}.steps i{display:block;font-style:normal;font-weight:400;color:#666;font-size:13px;margin-top:2mm}
+.extra{margin-top:6mm;font-size:16px;background:#fff7e6;border:1px solid #e8b04a;border-radius:5mm;padding:4mm 6mm;width:100%}
+.url{direction:ltr;font-size:15px;color:#555;margin-top:5mm}
+.bar{text-align:center;margin:12px}.bar button,.bar a{font:inherit;font-weight:800;padding:12px 24px;border:0;border-radius:10px;background:#e8b04a;cursor:pointer;color:#111;text-decoration:none;margin:0 4px}
+/* business cards: 10 per A4 (85 × 55 mm) */
+.cards{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:10mm 15mm;display:grid;grid-template-columns:repeat(2,85mm);grid-auto-rows:55mm;gap:0;justify-content:center}
+.cd{border:1px dashed #bbb;display:flex;align-items:center;gap:4mm;padding:4mm;background:#0f1115;color:#fff}
+.cd img.q{width:40mm;height:40mm;background:#fff;padding:1.5mm;border-radius:2mm}
+.cd .tx{flex:1;text-align:left}.cd .tx img{width:11mm;height:11mm;border-radius:2.5mm}
+.cd b{display:block;color:#e8b04a;font-size:15px;margin:1mm 0}.cd span{display:block;font-size:10.5px;line-height:1.35}.cd span i{color:#aaa;font-style:normal}
+@media print{body{background:#fff}.bar{display:none}.sheet,.cards{margin:0}}
+</style>
+<script src="config.js"></script>
+</head>
+<body>
+<div class="bar"><button onclick="print()">🖨 Afdrukken / طبع</button><a id="sw" href="?cards=1">🪪 كارطات صغار للكليان</a></div>
+<div id="page"></div>
+<script>
+const SLUG=SALON.slug,QR='qr.svg',url=SALON.publicUrl;
+const cards=new URLSearchParams(location.search).has('cards');
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('sw').href=cards?'?':'?cards=1';document.getElementById('sw').textContent=cards?'📄 الأفيش الكبير':'🪪 كارطات صغار للكليان';
+function draw(name,booking){
+  if(cards){
+    const c=`<div class="cd"><img class="q" src="${QR}" alt="QR"><div class="tx"><img src="icons/icon-192.png" alt=""><b>${esc(name)}</b>
+      <span>📱 Scan & neem je beurt${booking?'<br>📅 of maak een afspraak':''}</span><span><i>Prenez votre tour${booking?' ou rendez-vous':''}</i></span></div></div>`;
+    document.getElementById('page').innerHTML=`<div class="cards">${c.repeat(10)}</div>`;return;
+  }
+  document.getElementById('page').innerHTML=`<div class="sheet">
+  <div class="top"><img src="icons/icon-512.png" alt=""><div><h1>${esc(name)}</h1><p>Wacht niet meer in het salon! Neem je beurt met je telefoon 📱<i>N'attendez plus au salon ! Prenez votre tour avec votre téléphone</i></p></div></div>
+  <div class="qr"><img src="${QR}" alt="QR"></div>
+  <div class="steps">
+    <div><b>1</b>Scan de code met je camera<i>Scannez le code</i></div>
+    <div><b>2</b>Vul je naam en WhatsApp-nummer in<i>Votre nom et numéro WhatsApp</i></div>
+    <div><b>3</b>Doe je ding: je krijgt een WhatsApp als je beurt eraan komt<i>Un message WhatsApp quand votre tour approche</i></div>
+  </div>
+  ${booking?`<div class="extra">📅 <b>Liever een vast uur?</b> Maak een afspraak via dezelfde code. · <i>Vous préférez une heure fixe ? Prenez rendez-vous avec le même code.</i></div>`:''}
+  <div class="extra">👨‍👦 Kom je met je kinderen of met vrienden? Voeg ze toe bij je beurt. · <i>Avec vos enfants ? Ajoutez-les à votre tour.</i></div>
+  <div class="url">${esc(url)}</div></div>`;
+}
+draw('Bassim Salon',true);
+sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking)});
+</script>
+</body>
+</html>
