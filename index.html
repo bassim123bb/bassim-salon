@@ -31,6 +31,18 @@
 .slots div{text-align:center;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--in);cursor:pointer;font-weight:700;direction:ltr}
 .slots div.on{border-color:var(--ac);background:var(--ac);color:#1b1405}
 .hrs{width:100%;font-size:13px}.hrs td{border:0;padding:2px 0;text-align:start}.hrs td+td{text-align:end;direction:ltr}.hrs tr.now td{color:var(--ac);font-weight:800}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.pf .cov{width:100%;height:140px;object-fit:cover;display:block}.pf .in{padding:12px 14px;display:flex;gap:12px;align-items:center}
+.pf .av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--card);flex:none}.pf .cov+.in .av{margin-top:-38px}
+.pf b{display:block;font-size:18px;line-height:1.3}.pf .in .mut{font-size:13px}
+.lk{display:flex;gap:6px;padding:0 10px 12px;flex-wrap:wrap}
+.lk a{flex:1 1 56px;max-width:96px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--tx);background:var(--in);border:1px solid var(--line);border-radius:12px;font-size:11px;padding:6px 2px}
+.fol .lk{justify-content:center}.fol .lk a{flex:0 1 110px}.lk svg{width:22px;height:22px;color:var(--ac)}
+.gal{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.gal img{width:130px;height:130px;object-fit:cover;border-radius:12px;flex:none;cursor:pointer}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:30;padding:10px}.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.bb{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-weight:700;min-height:48px}
+.bb.on{border-color:var(--ac);background:rgba(232,176,74,.13)}.bb i{width:11px;height:11px;border-radius:50%;background:var(--mut);flex:none}
+.bb i.g{background:var(--ok)}.bb i.y{background:var(--ac)}.bb i.r{background:var(--bad)}.bb span{flex:1}.bb small{color:var(--mut);font-weight:400;font-size:13px}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:800}
 .badge.ok{background:rgba(62,207,142,.15);color:var(--ok)}.badge.no{background:rgba(239,106,106,.15);color:var(--bad)}
 </style>
@@ -44,7 +56,7 @@
 </head>
 <body>
 <div class="wrap">
-  <div class="top"><div class="brand"><img src="icons/icon-192.png" alt=""><h1 id="salon">Bassim Salon<small id="sub"></small></h1></div>
+  <div class="top"><div class="brand"><img id="logo" src="icons/icon-192.png" alt=""><h1 id="salon">Bassim Salon<small id="sub"></small></h1></div>
     <div class="lang"><button data-l="nl">NL</button><button data-l="fr">FR</button><button data-l="ar">ع</button></div></div>
   <div id="view"></div>
 </div>
@@ -68,7 +80,9 @@ nl:{sub:'Neem je beurt van thuis',join:'🚶 Nu aanschuiven',book:'📅 Afspraak
  iosNote:'📱 iPhone: tik op ⬆️ en dan „Zet op beginscherm” om ook meldingen te krijgen.',
  apTitle:'📅 Je afspraak',apOk:'✅ Je afspraak is bevestigd!',apCancel:'Afspraak annuleren',apCancelled:'Je afspraak is geannuleerd.',apIn:'Je bent aangemeld, volg je beurt hieronder.',apNoshow:'Deze afspraak is voorbij.',
  apAt:'om',apNote:'Kom een paar minuten op voorhand. Kan je niet komen? Annuleer dan hier, zo kan iemand anders je plaats nemen.',newAp:'Nieuwe afspraak',
- pause:h=>'☕ Even pauze tot '+h+'. Je kan wel al je beurt nemen.', hours:'🕒 Openingsuren',openNow:'Nu open',closedNow:'Nu gesloten',barbers:n=>`💈 ${n} kapper${n>1?'s':''} vandaag`,
+ pause:h=>'☕ Even pauze tot '+h+'. Je kan wel al je beurt nemen.',pauseOpen:'☕ Even pauze. Je kan wel al je beurt nemen.',out:h=>'🚶 De kapper is even weg en is terug om '+h+'. Je kan wel al je beurt nemen.',outOpen:'🚶 De kapper is even weg en komt straks terug. Je kan wel al je beurt nemen.',
+ place:'Jouw plaats in de rij',numb:'Nummer',direct:b=>'✅ Meteen! Kom maar binnen'+(b?', '+b+' is vrij':'')+'.',route:'Route',callB:'Bellen',photos:'📷 Ons werk',enjoy:'💈 Geniet van je nieuwe kapsel!',follow:'Volg ons:',
+ free:'Vrij, meteen',busy0:'Bezig, niemand wacht',waitN:n=>n+' wacht'+(n>1?'en':''), hours:'🕒 Openingsuren',openNow:'Nu open',closedNow:'Nu gesloten',barbers:n=>`💈 ${n} kapper${n>1?'s':''} vandaag`,
  save:'📲 Bewaar ons op je telefoon',saveNote:'Zo neem je altijd snel een beurt of een afspraak, zonder de QR-code opnieuw te scannen.',install:'Installeren',
  iosSave:'Tik onderaan op ⬆️ (Delen) en dan op „Zet op beginscherm”.',androidSave:'Tik op ⋮ in je browser en kies „App installeren” of „Toevoegen aan startscherm”.',
  now:'nu',min:'min',h:'u',
@@ -87,7 +101,9 @@ fr:{sub:'Prenez votre tour depuis chez vous',join:'🚶 Prendre un ticket',book:
  iosNote:'📱 iPhone : touchez ⬆️ puis « Sur l\'écran d\'accueil » pour recevoir aussi les notifications.',
  apTitle:'📅 Votre rendez-vous',apOk:'✅ Votre rendez-vous est confirmé !',apCancel:'Annuler le rendez-vous',apCancelled:'Votre rendez-vous a été annulé.',apIn:'Vous êtes enregistré, suivez votre tour ci-dessous.',apNoshow:'Ce rendez-vous est passé.',
  apAt:'à',apNote:'Venez quelques minutes en avance. Vous ne pouvez pas venir ? Annulez ici pour libérer la place.',newAp:'Nouveau rendez-vous',
- pause:h=>'☕ Petite pause jusqu’à '+h+'. Vous pouvez déjà prendre votre tour.', hours:'🕒 Horaires',openNow:'Ouvert',closedNow:'Fermé',barbers:n=>`💈 ${n} coiffeur${n>1?'s':''} aujourd'hui`,
+ pause:h=>'☕ Petite pause jusqu’à '+h+'. Vous pouvez déjà prendre votre tour.',pauseOpen:'☕ Petite pause. Vous pouvez déjà prendre votre tour.',out:h=>'🚶 Le coiffeur s’est absenté, il revient à '+h+'. Vous pouvez déjà prendre votre tour.',outOpen:'🚶 Le coiffeur s’est absenté et revient bientôt. Vous pouvez déjà prendre votre tour.',
+ place:'Votre place dans la file',numb:'Numéro',direct:b=>'✅ Tout de suite ! Entrez'+(b?', '+b+' est libre':'')+'.',route:'Itinéraire',callB:'Appeler',photos:'📷 Nos coupes',enjoy:'💈 Profitez bien de votre nouvelle coupe !',follow:'Suivez-nous :',
+ free:'Libre, tout de suite',busy0:'Occupé, personne n’attend',waitN:n=>n+' en attente', hours:'🕒 Horaires',openNow:'Ouvert',closedNow:'Fermé',barbers:n=>`💈 ${n} coiffeur${n>1?'s':''} aujourd'hui`,
  save:'📲 Gardez-nous sur votre téléphone',saveNote:'Prenez un ticket ou un rendez-vous en un clic, sans rescanner le QR code.',install:'Installer',
  iosSave:'Touchez ⬆️ (Partager) puis « Sur l\'écran d\'accueil ».',androidSave:'Touchez ⋮ dans le navigateur puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».',
  now:'maintenant',min:'min',h:'h',
@@ -106,7 +122,9 @@ ar:{sub:'خود الدور ديالك من الدار',join:'🚶 خود الد�
  iosNote:'📱 فـ iPhone: ضغط على ⬆️ ثم «Sur l\'écran d\'accueil» باش توصلك حتى التنبيهات.',
  apTitle:'📅 الموعد ديالك',apOk:'✅ الموعد ديالك تأكد!',apCancel:'إلغاء الموعد',apCancelled:'تلغى الموعد ديالك.',apIn:'وصلتي وتسجلتي، تبع الدور ديالك هنا.',apNoshow:'هاد الموعد فات.',
  apAt:'على',apNote:'جي شي دقائق قبل. إلا ما قدرتيش تجي، لغي من هنا باش ياخد شي واحد آخر البلاصة.',newAp:'موعد جديد',
- pause:h=>'☕ الصالون فاستراحة حتى '+h+'. تقدر تاخد الدور ديالك دابا.', hours:'🕒 أوقات العمل',openNow:'محلول دابا',closedNow:'مسدود دابا',barbers:n=>`💈 ${n} ديال الحلاقة خدامين اليوم`,
+ pause:h=>'☕ الصالون فاستراحة حتى '+h+'. تقدر تاخد الدور ديالك دابا.',pauseOpen:'☕ الصالون فاستراحة. تقدر تاخد الدور ديالك دابا.',out:h=>'🚶 مول الصالون خرج يقضي غرض، غادي يرجع على '+h+'. تقدر تاخد الدور ديالك دابا.',outOpen:'🚶 مول الصالون خرج يقضي غرض، وغادي يرجع. تقدر تاخد الدور ديالك دابا.',
+ place:'دورك هو',numb:'النمرة ديالك',direct:b=>'✅ مباشرة! تفضل دابا'+(b?'، '+b+' خاوي':'')+'.',route:'الطريق',callB:'عيط لينا',photos:'📷 الخدمة ديالنا',enjoy:'💈 بالصحة الحسانة!',follow:'تبعنا:',
+ free:'خاوي، مباشرة',busy0:'خدام، ما كاين حد كيتسنى',waitN:n=>n+' كيتسناو', hours:'🕒 أوقات العمل',openNow:'محلول دابا',closedNow:'مسدود دابا',barbers:n=>`💈 ${n} ديال الحلاقة خدامين اليوم`,
  save:'📲 خلي الصالون فالتيليفون ديالك',saveNote:'باش تاخد الدور ولا الموعد بضغطة وحدة، بلا ما تعاود تسكاني الكود.',install:'نصب',
  iosSave:'ضغط على ⬆️ (المشاركة) ثم «Sur l\'écran d\'accueil».',androidSave:'ضغط على ⋮ فالمتصفح واختار «Installer l\'application» ولا «Ajouter à l\'écran d\'accueil».',
  now:'دابا',min:'دقيقة',h:'س',
@@ -126,6 +144,43 @@ const hhmm=ms=>new Date(ms).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2
 const dayName=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString(LOC[lang],Object.assign({timeZone:'UTC'},o));
 const addDays=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
 const wday=d=>new Date(d+'T12:00:00Z').getUTCDay();
+const IC={map:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ call:'<path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+ wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l.8-1.6-2-1-1 .8a5 5 0 0 1-1.8-1.8l.8-1-1-2z"/>',
+ ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.7" cy="7.3" r=".6"/>',
+ tt:'<path d="M13 4v10.5a3.2 3.2 0 1 1-3.2-3.2M13 4c.3 2.8 2 4.5 5 4.8"/>',
+ fb:'<path d="M14.5 8H16V5h-2a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V9a1 1 0 0 1 1-1z"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const pauseTxt=p=>p.why==='out'?(p.open?t.outOpen:t.out(p.untilHm)):(p.open?t.pauseOpen:t.pause(p.untilHm));
+// buttons: route, call, WhatsApp, Instagram, TikTok, Facebook (an empty one is not shown)
+function links(c,only,wa){
+  if(!c)return '';
+  const L=[['map',c.map,t.route],['call',c.phone&&'tel:+'+c.phone,t.callB],['wa',wa&&'https://wa.me/'+wa,'WhatsApp'],['ig',c.ig,'Instagram'],['tt',c.tt,'TikTok'],['fb',c.fb,'Facebook']].filter(x=>x[1]&&only.includes(x[0]));
+  return L.length?'<div class="lk">'+L.map(([k,u,n])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ic(k)}${n}</a>`).join('')+'</div>':'';
+}
+const placeCard=c=>c&&(c.map||c.phone)?`<div class="pf">${c.address?`<div class="in"><div>📍 ${esc(c.address)}</div></div>`:'<div style="height:12px"></div>'}${links(c,['map','call'])}</div>`:'';
+function profileCard(){
+  const p=P.profile||{},l=links(p,['map','call','wa','ig','tt','fb'],P.waPhone);
+  if(!p.cover&&!p.avatar&&!p.bio&&!p.address&&!l)return '';
+  return `<div class="pf">${p.cover?`<img class="cov" src="${esc(p.cover)}" alt="">`:''}<div class="in">${p.avatar?`<img class="av" src="${esc(p.avatar)}" alt="">`:''}<div><b>${esc(P.name)}</b>${p.bio?`<div class="mut">${esc(p.bio)}</div>`:''}${p.address?`<div class="mut">📍 ${esc(p.address)}</div>`:''}</div></div>${l}</div>`;
+}
+const galleryCard=()=>{const g=(P.profile||{}).gallery||[];return g.length?`<div class="card"><h2>${t.photos}</h2><div class="gal">${g.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div></div>`:''};
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.gal img');if(!i)return;const d=document.createElement('div');d.className='zoom';d.innerHTML='<img alt="">';d.firstChild.src=i.src;d.onclick=()=>d.remove();document.body.append(d)});
+function setAvatar(c){if(c&&c.avatar&&$('#logo').src!==c.avatar)$('#logo').src=c.avatar}
+// which barber is free: shown before taking a turn (not for appointments, not when the salon is closed)
+function barState(b){
+  if(mode==='b'||!P.openNow)return ['',''];
+  if(b.wait==null)return ['y',b.q?t.waitN(b.q):''];
+  if(b.busy||b.q)return [b.q?'r':'y',(b.q?t.waitN(b.q):t.busy0)+' · ± '+fmt(b.wait)];
+  return b.wait>0?['y','± '+fmt(b.wait)]:['g',t.free];
+}
+function drawBars(){
+  const e=$('#bars');if(!e)return;
+  if(pref&&!P.barbers.some(b=>b.id===pref))pref='';
+  const any=mode==='q'&&P.openNow&&P.newWait!=null?(P.newWait>0?'± '+fmt(P.newWait):t.now):'';
+  e.innerHTML=`<button type="button" class="bb${pref?'':' on'}" data-b="">⚡ <span>${t.any}</span><small>${any}</small></button>`+P.barbers.map(b=>{const [c,x]=barState(b);return `<button type="button" class="bb${pref===b.id?' on':''}" data-b="${b.id}">${c?`<i class="${c}"></i>`:''}<span>${esc(b.name)}</span><small>${x}</small></button>`}).join('');
+  $$('[data-b]').forEach(x=>x.onclick=()=>{pref=x.dataset.b;drawBars();if(mode==='b')loadSlots()});
+}
 const errText=j=>(j&&j.code&&t.err[j.code])||(j&&j.error)||t.err.net;
 
 const qs=new URLSearchParams(location.search);
@@ -177,26 +232,26 @@ const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json
 async function show(){
   if(tk){
     const {ok,j}=await api('/ticket/'+tk);
-    if(ok&&j.id){setName(j.salon);return ticket(j)}
+    if(ok&&j.id){setName(j.salon);setAvatar(j.contact);return ticket(j)}
     if(ok||j.error){tk=null;store.set(KEY,null)}
   }
   if(ap){
     const {ok,j}=await api('/appt/'+ap);
     if(ok&&j.id){
       if(j.ticket&&j.st==='in'){tk=j.ticket;store.set(KEY,tk);store.set(AKEY,null);ap=null;return show()}
-      if(j.st==='booked'){setName(j.salon);return appt(j)}
+      if(j.st==='booked'){setName(j.salon);setAvatar(j.contact);return appt(j)}
     }
     ap=null;store.set(AKEY,null);
   }
   const {ok,j}=await api('/public');
   if(!ok){$('#view').innerHTML=`<div class="card">${esc(errText(j))}</div>`;return}
-  P=j;setName(j.name);
+  P=j;setName(j.name);setAvatar(j.profile);
   if(!pickedLang&&!store.get('lang')&&j.lang&&j.lang!==lang){setLang(j.lang);home=null}
-  if(home&&$('#live')){$('#live').innerHTML=liveLine();return} // already drawn: only refresh the numbers
+  if(home&&$('#live')){$('#live').innerHTML=liveLine();drawBars();return} // already drawn: only refresh the numbers
   renderHome();
 }
 function setName(n){$('#salon').firstChild.textContent=n;document.title=n}
-const liveLine=()=>(P.pause?`<div class="warn" style="margin:0 0 8px">${t.pause(P.pause.untilHm)}</div>`:'')+`${t.waiting}: <b>${P.waiting}</b> · ${t.ifJoin} <b>${fmt(P.newWait)}</b>`;
+const liveLine=()=>(P.pause?`<div class="warn" style="margin:0 0 8px">${pauseTxt(P.pause)}</div>`:'')+`${t.waiting}: <b>${P.waiting}</b>`+(P.newWait==null?'':` · ${t.ifJoin} <b>${fmt(P.newWait)}</b>`);
 function hoursCard(){
   const d0=P.today,w=wday(d0),days=[1,2,3,4,5,6,0];
   return `<div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">${t.hours}</h2><span class="badge ${P.openNow?'ok':'no'}">${P.openNow?t.openNow:t.closedNow}</span></div>
@@ -205,11 +260,11 @@ function hoursCard(){
 }
 function renderHome(){
   home=1;
-  if(!P.live){$('#view').innerHTML=`<div class="card c">${t.offline}</div>`+hoursCard();return}
+  if(!P.live){$('#view').innerHTML=`<div class="card c">${t.offline}</div>`+profileCard()+hoursCard();return}
   if(!P.booking)mode='q';
   const adults=P.services.filter(s=>!s.kid),kidsS=P.services.filter(s=>s.kid);
   if(!party[0].svc||!adults.some(s=>s.id===party[0].svc))party[0].svc=(adults[0]||P.services[0]||{}).id;
-  let h=P.booking?`<div class="mode"><button data-m="q" class="${mode==='q'?'on':''}">${t.join}</button><button data-m="b" class="${mode==='b'?'on':''}">${t.book}</button></div>`:'';
+  let h=profileCard()+(P.booking?`<div class="mode"><button data-m="q" class="${mode==='q'?'on':''}">${t.join}</button><button data-m="b" class="${mode==='b'?'on':''}">${t.book}</button></div>`:'');
   h+=`<div class="card">`;
   if(mode==='q')h+=(P.open?`<div class="mut" id="live">${liveLine()}</div>`:`<div class="warn">${t.noOnline}</div>`);
   h+=`<input id="cn" placeholder="${t.name}" autocomplete="name" value="${esc(store.get('nm')||'')}">
@@ -217,14 +272,14 @@ function renderHome(){
     <label>${t.who}</label><div id="party"></div>
     <div class="add"><button id="aa">${t.addAdult}</button>${kidsS.length?`<button id="ak">${t.addKid}</button>`:''}</div>
     <div class="sum" id="sum"></div>
-    ${P.barbers.length>1?`<label>${t.barber}</label><select id="cb"><option value="">${t.any}</option>${P.barbers.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select>`:''}`;
+    ${P.barbers.length>1?`<label>${t.barber}</label><div id="bars"></div>`:''}`;
   if(mode==='b')h+=`<label>${t.day}</label><div class="days" id="days"></div><label>${t.time}</label><div id="slots"></div>`;
   h+=`<div class="err" id="er"></div><button id="go" ${mode==='q'&&!P.open?'disabled':''}>${mode==='q'?t.go:t.confirm}</button>
     ${mode==='q'?`<p class="mut">${t.goNote}</p>`:''}</div>`;
-  h+=hoursCard()+saveCard();
+  h+=galleryCard()+hoursCard()+saveCard();
   $('#view').innerHTML=h;
   $$('[data-m]').forEach(b=>b.onclick=()=>{keepForm();mode=b.dataset.m;renderHome()});
-  if($('#cb')){$('#cb').value=pref;$('#cb').onchange=e=>{pref=e.target.value;if(mode==='b')loadSlots()}}
+  drawBars();
   $('#aa').onclick=()=>{if(party.length<6){party.push({svc:adults[0].id});drawParty()}};
   if($('#ak'))$('#ak').onclick=()=>{if(party.length<6){party.push({svc:kidsS[0].id,kid:1});drawParty()}};
   drawParty();
@@ -283,15 +338,17 @@ async function submit(){
 function ticket(x){
   if(!x.push&&perm()==='granted'&&!subbing&&!autoTried&&(x.st==='wait'||x.st==='srv')){autoTried=true;subscribe(x.vapid).then(ok=>{if(ok)show()})}
   const det=`<div class="mut">${esc(x.service)}${x.people>1?' · '+x.people+' '+t.pers:''}${x.price!=null?' · '+money(x.price,x.currency):''}${x.barber?' · '+t.with+' '+esc(x.barber):''}</div>`;
-  let h=x.pause&&x.st==='wait'?`<div class="warn">${t.pause(x.pause.untilHm)}</div>`:'';
+  let h=x.pause&&x.st==='wait'?`<div class="warn">${pauseTxt(x.pause)}</div>`:'';
+  const direct=x.st==='wait'&&x.ahead===0&&x.wait===0&&!x.pause&&x.openNow!==false;
   if(x.st==='wait'){
-    if(x.ahead<=x.notifyAt){h+=`<div class="alert">${t.near(x.ahead)}</div>`;if(!buzzed){buzzed=true;try{navigator.vibrate([200,100,200])}catch(e){}}}
-    h+=`<div class="card c"><div class="mut">${t.yourNo}</div><div class="big">${x.no}</div><b>${esc(x.name)}</b>${det}
+    if(x.ahead<=x.notifyAt){h+=`<div class="alert">${direct?t.direct(x.barber?esc(x.barber):''):t.near(x.ahead)}</div>`;if(!buzzed){buzzed=true;try{navigator.vibrate([200,100,200])}catch(e){}}}
+    h+=`<div class="card c"><div class="mut">${t.place}</div><div class="big">${x.ahead+1}</div><div style="font-size:18px;font-weight:800;margin:4px 0">${t.numb}: ${x.no}</div><b>${esc(x.name)}</b>${det}
     <div class="tiles"><div class="tile"><b>${x.ahead}</b><span>${t.ahead}</span></div><div class="tile"><b>${fmt(x.wait)}</b><span>${t.wait}</span></div></div>
-    <div style="font-size:17px;font-weight:700;margin:8px 0 2px">${t.aheadTxt(x.ahead)}</div>${x.nowServing&&x.nowServing.length?`<div class="mut">${t.nowNo} <b>${x.nowServing.join(', ')}</b></div>`:''}
-    ${x.eta?`<div class="mut">${t.atAbout} <b>${hhmm(x.eta)}</b></div>`:''}${pushNote(x)}<br><button class="s" id="cx">${t.cancel}</button></div>`;
+    ${x.nowServing&&x.nowServing.length?`<div class="mut">${t.nowNo} <b>${x.nowServing.join(', ')}</b></div>`:''}
+    ${x.eta?`<div class="mut">${t.atAbout} <b>${hhmm(x.eta)}</b></div>`:''}${pushNote(x)}<br><button class="s" id="cx">${t.cancel}</button></div>`+placeCard(x.contact);
   }else if(x.st==='srv'){h=`<div class="alert">${t.called(x.barber?esc(x.barber):'')}</div><div class="card c"><b>${esc(x.name)}</b>${det}</div>`}
-  else{h=`<div class="card c"><b>${x.st==='done'?t.done:t.cancelled}</b><br><br><button id="nw">${t.newT}</button></div>`}
+  else{const fol=x.st==='done'?links(x.contact,['ig','tt','fb']):'';
+    h=`<div class="card c"><b>${x.st==='done'?t.enjoy+'<br>'+t.done:t.cancelled}</b>${fol?`<div style="margin:12px 0 6px">${t.follow}</div><div class="fol">${fol}</div>`:'<br><br>'}<button id="nw">${t.newT}</button></div>`}
   $('#view').innerHTML=h+(x.st==='done'?saveCard():'');bindSave();
   const nt=$('#nt');if(nt)nt.onclick=async()=>{nt.disabled=true;const p=await Notification.requestPermission().catch(()=>'denied');if(p==='granted')await subscribe(x.vapid);show()};
   const c=$('#cx');if(c)c.onclick=async()=>{if(!confirm(t.sure))return;await api('/cancel/'+tk,{method:'POST',body:'{}'});show()};
@@ -302,7 +359,7 @@ function appt(a,fresh){
   $('#view').innerHTML=`${fresh?`<div class="alert">${t.apOk}</div>`:''}<div class="card c"><div class="mut">${t.apTitle}</div>
     <div style="font-size:22px;font-weight:800;margin:6px 0">${esc(d)}</div><div class="big" style="font-size:48px;direction:ltr">${esc(a.time)}</div>
     <b>${esc(a.name)}</b><div class="mut">${esc(a.service)}${a.people>1?' · '+a.people+' '+t.pers:''} · ${money(a.price,a.currency)}${a.barber?' · '+t.with+' '+esc(a.barber):''}</div>
-    <div class="note">${t.apNote}</div><br><button class="s" id="ac">${t.apCancel}</button></div>${saveCard()}`;
+    <div class="note">${t.apNote}</div><br><button class="s" id="ac">${t.apCancel}</button></div>${placeCard(a.contact)}${saveCard()}`;
   bindSave();
   $('#ac').onclick=async()=>{if(!confirm(t.sure))return;await api('/apcancel/'+ap,{method:'POST',body:'{}'});ap=null;store.set(AKEY,null);home=null;show()};
 }

@@ -1,0 +1,594 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head><!--salon-app--><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bassim Salon — Kapper</title>
+<style>:root{color-scheme:dark;--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--tx:#f2f3f5;--mut:#9aa3b2;--ac:#e8b04a;--ok:#3ecf8e;--bad:#ef6a6a;--in:#11141a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+a{color:var(--ac)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:8px 0 14px}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;margin:6px 0}
+textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;font-size:14px;margin:6px 0;resize:vertical}
+input[type=checkbox]{width:auto;margin:0;accent-color:var(--ac);transform:scale(1.3)}
+button{padding:12px;border-radius:10px;border:0;background:var(--ac);color:#1b1405;font:inherit;font-weight:800;width:100%;cursor:pointer}
+button:disabled{opacity:.5}
+button.s{background:var(--in);color:var(--tx);border:1px solid var(--line);width:auto;padding:7px 11px;font-size:13px;font-weight:700}
+button.g{background:var(--ok);color:#06210f}
+a.wab{display:block;text-align:center;text-decoration:none;background:#25d366;color:#04230f;font-weight:800;border-radius:10px;padding:13px;margin-top:10px}
+a.wab.s{display:inline-block;margin:0;padding:7px 11px;font-size:13px}
+button.r{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.big{font-size:18px;padding:16px}
+.mut{color:var(--mut);font-size:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;color:var(--mut)}
+.alert{background:rgba(62,207,142,.15);border:1px solid var(--ok);color:var(--ok);padding:12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
+.warn{background:#3a2b10;border:1px solid var(--ac);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.bad{background:#3a1515;border:1px solid var(--bad);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{flex:1 1 auto;min-width:30%;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--in);cursor:pointer;text-align:center;font-size:14px}
+.chip small{display:block;color:var(--mut);font-size:11px}
+.chip.on{border-color:var(--ac);background:rgba(232,176,74,.12)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:9px 6px;font-size:14px}
+.tabs button.on{color:#1b1405;background:var(--ac);border-color:var(--ac)}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--in)}
+.q.srv{border-color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:8px 0}
+.tile{background:var(--in);border-radius:12px;padding:10px;text-align:center}
+.tile b{display:block;font-size:22px}.tile span{color:var(--mut);font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px;direction:ltr}
+.bars div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div.z{background:var(--line)}
+.axis{display:flex;gap:3px;direction:ltr}.axis span{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:600;font-size:12px}
+.ed{display:grid;gap:6px;align-items:center;margin-top:6px}
+.ed input{margin:0;padding:9px}
+.ed.svc{grid-template-columns:1fr 62px 54px 26px 26px 28px}
+details.card summary{cursor:pointer;list-style:none}details.card summary::before{content:"▸ "}details[open].card summary::before{content:"▾ "}
+.ed.bar{grid-template-columns:1fr 28px 30px}
+.x{background:transparent;color:var(--bad);border:0;padding:4px;font-size:18px;width:auto}
+.copy{display:flex;gap:6px;align-items:center}.copy input{direction:ltr;font-size:13px;margin:3px 0}
+</style>
+<meta name="theme-color" content="#e8b04a">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<style>
+.lang{display:flex;gap:4px}.lang button{width:auto;padding:5px 9px;font-size:12px;background:var(--in);color:var(--mut);border:1px solid var(--line);margin:0}
+.lang button.on{background:var(--ac);color:#1b1405;border-color:var(--ac)}
+.tabs{display:grid;grid-template-columns:1fr 1fr;margin-top:10px}@media(min-width:500px){.tabs{grid-template-columns:repeat(4,1fr)}}
+.cov{position:relative;height:150px;border-radius:14px;background:var(--in) center/cover;border:1px dashed var(--line);display:flex;align-items:center;justify-content:center;gap:8px}
+.avr{width:92px;height:92px;border-radius:50%;background:var(--in) center/cover;border:1px dashed var(--line);flex:none}
+.gal{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.gal div{aspect-ratio:1;border-radius:12px;background:var(--in) center/cover;border:1px dashed var(--line);display:flex;align-items:flex-start;justify-content:flex-end}
+.gal .x,.cov .x{background:rgba(0,0,0,.65);border-radius:50%;width:32px;height:32px;margin:4px;padding:0;line-height:1}
+.up{display:inline-block;cursor:pointer;background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 13px;font-size:13px;font-weight:700}
+tr[data-bar]{cursor:pointer}tr[data-bar] td:first-child{color:var(--ac);font-weight:700;text-decoration:underline}
+.hd{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:0;flex-wrap:wrap}.hd .r{display:flex;gap:6px;align-items:center}
+</style>
+<script>// Generated from salons/bassim-salon/salon.json — do not edit, run build-salon again.
+window.SALON={"name":"Bassim Salon","slug":"bassim-salon","publicUrl":"https://bassim123bb.github.io/bassim-salon","lang":"nl","ownerLang":"ar","api":"https://oubesueywvaiqfvoahgp.supabase.co/functions/v1/api","key":"sb_publishable_OloESKgA9qf5WvCASDA_Wg_Cdd28B8i","colors":{"accent":"#e8b04a","background":"#0f1115"}};
+window.sfetch=(u,o)=>{o=o||{};const h=Object.assign({},o.headers||{});if(SALON.key)h.apikey=SALON.key;return fetch(u,Object.assign({},o,{headers:h}))};
+(function(){const r=document.documentElement.style,c=SALON.colors||{};if(c.accent)r.setProperty('--ac',c.accent);if(c.background)r.setProperty('--bg',c.background)})();
+// Inside the Android app, links to other sites (wa.me, the salon page) open in WhatsApp / the browser.
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.Capacitor)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin===location.origin)return;e.preventDefault();location.href=u.href},true);
+</script>
+</head>
+<body>
+<div class="wrap"><div class="hd"><h1 id="ttl">✂️</h1><div class="r"><div class="lang"><button data-l="ar">ع</button><button data-l="fr">FR</button><button data-l="nl">NL</button></div><button class="s" id="snd" hidden></button><button class="s" id="out" hidden></button></div></div><div id="v"></div></div>
+<script>
+const SLUG=SALON.slug,API=SALON.api+'/s/'+SLUG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+// ---------------- languages: [Darija, Français, Nederlands] ----------------
+const LI={ar:0,fr:1,nl:2},LOC={ar:'ar-MA',fr:'fr-BE',nl:'nl-BE'};
+let LG=store.get('blang');if(!(LG in LI))LG=(SALON.ownerLang in LI)?SALON.ownerLang:'ar';
+const TR={
+  title:['لوحة الحلاق','Espace coiffeur','Kapperspaneel'],
+  nNew:['🔔 كليان جديد خدا الدور: #{0} {1}','🔔 Nouveau client : n°{0} {1}','🔔 Nieuwe klant: nr. {0} {1}'],
+  nAppt:['📅 موعد جديد: {0} على {1}','📅 Nouveau rendez-vous : {0} à {1}','📅 Nieuwe afspraak: {0} om {1}'],
+  nOn:['🔔 الصوت محلول','🔔 Son activé','🔔 Geluid aan'],nChan:['كليان جداد ومواعيد','Nouveaux clients et rendez-vous','Nieuwe klanten en afspraken'],nOff:['🔕 الصوت مسدود','🔕 Son coupé','🔕 Geluid uit'],
+  brk:['☕ استراحة','☕ Pause','☕ Pauze'],
+  outB:['🚶 خرجت نقضي غرض','🚶 Je m’absente','🚶 Ik ben even weg'],outBack:['فوقاش غادي ترجع؟','Retour quand ?','Wanneer terug?'],outH:['{0} س','{0} h','{0} u'],
+  outAt:['نرجع على هاد الساعة','Retour à cette heure','Terug om dit uur'],outNo:['ما عرفتش','Je ne sais pas','Weet ik niet'],
+  outOn:['🚶 خرجتي تقضي غرض، غادي ترجع على {0}','🚶 Absent, retour à {0}','🚶 Even weg, terug om {0}'],outOnQ:['🚶 خرجتي تقضي غرض','🚶 Vous êtes absent','🚶 Je bent even weg'],
+  outSubQ:['ملي ترجع ضغط «رجعنا للخدمة». الكليان يقدرو ياخدو الدور، ولكن ما كيبانش ليهم وقت التسنى.','À votre retour, appuyez sur « On reprend ». Les clients peuvent prendre leur tour, sans temps d’attente affiché.','Druk op « We zijn terug » als je terug bent. Klanten kunnen een beurt nemen, zonder wachttijd.'],
+  tPf:['👤 الپروفيل','👤 Profil','👤 Profiel'],pfSub:['هادشي كيبان للكليان لفوق. الخانة الخاوية ما كتبانش.','Visible en haut pour vos clients. Un champ vide n’est pas affiché.','Zichtbaar bovenaan voor je klanten. Een leeg veld wordt niet getoond.'],
+  pfCov:['تصويرة المحل','Photo du salon','Foto van het salon'],pfAv:['تصويرتك ولا اللوغو','Votre photo ou logo','Je foto of logo'],pfGal:['تصاور الحسانات (حتى 6)','Photos de vos coupes (6 max.)','Foto’s van je werk (max. 6)'],
+  pfPick:['📷 ختار تصويرة','📷 Choisir','📷 Kies foto'],pfUp:['كتطلع...','Envoi...','Uploaden...'],pfDel:['تمسح هاد التصويرة؟','Supprimer cette photo ?','Deze foto verwijderen?'],pfBad:['هاد التصويرة ما خداماش. جرب وحدة أخرى.','Cette photo ne marche pas. Essayez-en une autre.','Deze foto werkt niet. Probeer een andere.'],
+  pfBio:['جملة على الصالون','Une phrase sur le salon','Een zin over het salon'],pfAdr:['📍 العنوان','📍 Adresse','📍 Adres'],pfAdrS:['كيمشي حتى فرسالة الواتساب، مع الطريق فـ Google Maps.','Ajoutée aussi au message WhatsApp, avec l’itinéraire Google Maps.','Staat ook in het WhatsApp-bericht, met de route in Google Maps.'],
+  pfTel:['📞 نمرة التيليفون (للمكالمات)','📞 Téléphone (appels)','📞 Telefoon (bellen)'],pfSoc:['الرابط ولا غير سمية الحساب','Le lien ou le nom du compte','De link of de accountnaam'],pfSave:['حفظ الپروفيل','Enregistrer le profil','Profiel opslaan'],
+  cliT:['الكليان ديال {0}','Clients de {0}','Klanten van {0}'],cliS:['ضغط على سمية الحلاق باش تشوف الكليان ديالو. السميات كيتمسحو بوحدهم من بعد 30 يوم.','Touchez le nom d’un coiffeur pour voir ses clients. Les noms sont effacés après 30 jours.','Tik op een kapper om zijn klanten te zien. Namen worden na 30 dagen gewist.'],
+  cliN:['الكليان','Client','Klant'],cliH:['الساعة','Heure','Uur'],cliNo:['ما كاينينش سميات مسجلين فهاد المدة.','Aucun nom enregistré pour cette période.','Geen namen bewaard voor deze periode.'],
+  brkSub:['الكليان كيشوفو بلي الصالون فاستراحة، والوقت ديال التسنى كيتحسب من بعدها.','Les clients voient que le salon est en pause ; l’attente est comptée après la pause.','Klanten zien dat het salon pauze heeft; de wachttijd telt vanaf het einde van de pauze.'],
+  brkOn:['☕ الصالون فاستراحة حتى {0}','☕ Le salon est en pause jusqu’à {0}','☕ Het salon heeft pauze tot {0}'],
+  brkLeft:['بقات {0} د','encore {0} min','nog {0} min'],
+  brkEnd:['▶ رجعنا للخدمة','▶ On reprend','▶ We zijn terug'],
+  brkMore:['+15 د','+15 min','+15 min'],
+  waSend:['📲 صيفط الرسالة (قرب دورو)','📲 Envoyer le message (tour proche)','📲 Bericht sturen (bijna aan de beurt)'],
+  waPhone:['نمرة الواتساب ديال الصالون','Numéro WhatsApp du salon','WhatsApp-nummer van het salon'],
+  lApp:['تطبيق الكليان (APK)','App client (APK)','Klant-app (APK)'],
+  out:['خروج','Sortir','Afmelden'],
+  outQ:['تخرج من هاد التيليفون؟','Se déconnecter de ce téléphone ?','Afmelden op deze telefoon?'],
+  pin:['دخل PIN','Entrez le PIN','Voer de PIN in'],
+  login:['دخول','Entrer','Inloggen'],
+  now:['دابا','maintenant','nu'],min:['د','min','min'],hr:['س','h','u'],
+  tQ:['📋 الدور','📋 File','📋 Wachtrij'],tSt:['📊 الإحصائيات','📊 Statistiques','📊 Statistieken'],tSet:['⚙️ الإعدادات','⚙️ Réglages','⚙️ Instellingen'],
+  off:['⛔ الاشتراك ديال الصالون متوقف{0}. الكليان ما يقدروش ياخدو الدور. تواصل مع صاحب المنصة{1}.','⛔ L’abonnement du salon est suspendu{0}. Les clients ne peuvent pas prendre leur tour. Contactez le responsable de la plateforme{1}.','⛔ Het abonnement van het salon is gestopt{0}. Klanten kunnen geen beurt nemen. Neem contact op met de beheerder{1}.'],
+  ended:[' (سالا {0})',' (fini le {0})',' (verlopen op {0})'],
+  ending:['⏳ الاشتراك كيسالي {0}. جدد باش ما تتوقفش الخدمة.','⏳ L’abonnement se termine le {0}. Renouvelez pour ne pas être coupé.','⏳ Het abonnement loopt af op {0}. Verleng zodat alles blijft werken.'],
+  who:['شكون نتا؟','Qui êtes-vous ?','Wie ben jij?'],
+  have:['عندك دابا','Votre client actuel','Nu bij jou'],
+  since:['⏱ بدا من <b>{0} د</b> · المخطط {1} د','⏱ Commencé il y a <b>{0} min</b> · prévu {1} min','⏱ Bezig sinds <b>{0} min</b> · gepland {1} min'],
+  waCall:['📲 قولو جا دورك فواتساب','📲 Dites-lui « c’est votre tour » sur WhatsApp','📲 Zeg via WhatsApp dat het zijn beurt is'],
+  waAuto:['📲 واتساب أوتوماتيك','📲 WhatsApp automatique','📲 Automatische WhatsApp'],
+  waAgain:['عاود صيفطو بيدك','renvoyer à la main','opnieuw zelf sturen'],
+  done:['✅ سالا','✅ Terminé','✅ Klaar'],back:['↩ رجعو للائحة','↩ Remettre dans la file','↩ Terug in de rij'],
+  empty:['الكرسي ديالك خاوي','Votre fauteuil est libre','Je stoel is vrij'],
+  next:['▶ نادي على اللي موراه','▶ Appeler le suivant','▶ Volgende roepen'],
+  waiting:['كيتسناو','en attente','wachten'],doneToday:['تقادو اليوم','servis aujourd’hui','vandaag geholpen'],newWait:['تسنية جديدة','attente nouveau client','wachttijd nieuwe klant'],
+  chairs:['الكراسي','Fauteuils','Stoelen'],free:['خاوي','libre','vrij'],
+  walk:['➕ سجل كليان فالصالون','➕ Inscrire un client au salon','➕ Klant in het salon inschrijven'],
+  name:['السمية','Nom','Naam'],phoneOpt:['نمرة الواتساب ديالو (اختياري)','Son numéro WhatsApp (facultatif)','Zijn WhatsApp-nummer (optioneel)'],
+  anyB:['أي حلاق','N’importe quel coiffeur','Eender welke kapper'],
+  kid:['🧒 طفل','🧒 Enfant','🧒 Kind'],adult:['👤 مرافق','👤 Accompagnant','👤 Volwassene'],
+  addAdult:['+ مرافق كبير','+ Adulte','+ Volwassene'],addKid:['+ طفل صغير','+ Enfant','+ Kind'],
+  reg:['سجل','Inscrire','Inschrijven'],
+  openOn:['🟢 الدور أونلاين محلول — سدو','🟢 File en ligne ouverte — fermer','🟢 Online wachtrij open — sluiten'],
+  openOff:['🔴 الدور أونلاين مسدود — حلو','🔴 File en ligne fermée — ouvrir','🔴 Online wachtrij dicht — openen'],
+  appt:['📅 موعد','📅 RDV','📅 Afspraak'],
+  ahead:['قدامو {0} · تقريبا {1}','{0} devant · env. {1}','{0} voor · ong. {1}'],
+  wants:[' · بغا {0}',' · veut {0}',' · wil {0}'],likely:[' · غالبا عند {0}',' · sans doute chez {0}',' · waarschijnlijk bij {0}'],
+  noPhone:[' · بلا نمرة',' · sans numéro',' · geen nummer'],
+  start:['▶ بدا معاه','▶ Commencer','▶ Starten'],noShow:['❌ ما جاش','❌ Absent','❌ Niet gekomen'],
+  waNear:['📲 قولو قرب دورو','📲 Prévenir (tour proche)','📲 Laat weten: bijna aan de beurt'],
+  noneWait:['ما كاين حتى كليان كيتسنى.','Personne n’attend.','Er wacht niemand.'],
+  sureNo:['متأكد ما جاش؟','Sûr qu’il n’est pas venu ?','Zeker dat hij niet kwam?'],
+  kidsOf:[' (منهم {0} صغار)',' (dont {0} enfants)',' (waarvan {0} kinderen)'],
+  sms:['📩 SMS ملي يقرب','📩 SMS quand c’est proche','📩 SMS als het bijna zover is'],
+  waSent:['✔ واتساب','✔ WhatsApp','✔ WhatsApp'],waSim:['🧪 واتساب تجريبي','🧪 WhatsApp test','🧪 WhatsApp test'],waFail:['⚠ واتساب فشل','⚠ WhatsApp échoué','⚠ WhatsApp mislukt'],
+  smsSent:['✔ SMS توصل','✔ SMS reçu','✔ SMS ontvangen'],smsSim:['🧪 SMS تجريبي','🧪 SMS test','🧪 SMS test'],smsFail:['⚠ SMS فشل','⚠ SMS échoué','⚠ SMS mislukt'],
+  noAppt14:['📅 ما كاين حتى موعد فـ 14 يوم الجايين.','📅 Aucun rendez-vous dans les 14 prochains jours.','📅 Geen afspraken in de komende 14 dagen.'],
+  with:['مع {0} · ','avec {0} · ','bij {0} · '],late:['تعطل','en retard','te laat'],
+  arrived:['✅ وصل','✅ Arrivé','✅ Aangekomen'],waConf:['📲 أكد ليه فواتساب','📲 Confirmer sur WhatsApp','📲 Bevestigen via WhatsApp'],
+  cancel:['إلغاء','Annuler','Annuleren'],
+  apToday:['📅 مواعيد اليوم ({0})','📅 Rendez-vous du jour ({0})','📅 Afspraken vandaag ({0})'],
+  noApToday:['ما كاين حتى موعد اليوم.','Pas de rendez-vous aujourd’hui.','Geen afspraken vandaag.'],
+  apHelp:['ملي يوصل صاحب الموعد ضغط «✅ وصل»، كيدخل للائحة قبل الناس اللي جاو بلا موعد.','Quand le client arrive, appuyez sur « ✅ Arrivé » : il passe avant les clients sans rendez-vous.','Als de klant aankomt, druk op « ✅ Aangekomen »: hij gaat vóór de klanten zonder afspraak.'],
+  apLater:['📆 المواعيد الجاية ({0})','📆 Prochains rendez-vous ({0})','📆 Volgende afspraken ({0})'],
+  apDelQ:['تلغي هاد الموعد؟','Annuler ce rendez-vous ?','Deze afspraak annuleren?'],
+  today:['اليوم','Aujourd’hui','Vandaag'],
+  calc:['كنحسبو...','Calcul...','Berekenen...'],
+  sIn:['دخلو للائحة','inscrits','ingeschreven'],sDone:['تقادو','servis','geholpen'],sPpl:['أشخاص (مع المرافقين)','personnes (avec accompagnants)','personen (met begeleiders)'],
+  sNo:['ما جاوش','absents','niet gekomen'],sRev:['المدخول (تقريبي)','chiffre (approx.)','omzet (ongeveer)'],sAvg:['معدل التسنية','attente moyenne','gem. wachttijd'],
+  lastN:['آخر {0} يوم','{0} derniers jours','Laatste {0} dagen'],days:['{0} يوم','{0} jours','{0} dagen'],
+  sClients:['كليان تقادو','clients servis','klanten geholpen'],rev:['المدخول','chiffre','omzet'],perDay:['كليان فالنهار','clients par jour','klanten per dag'],
+  rev14:['المدخول — آخر 14 يوم','Chiffre — 14 derniers jours','Omzet — laatste 14 dagen'],clientsN:['{0} كليان','{0} clients','{0} klanten'],
+  peak:['ساعات الضغط','Heures de pointe','Drukke uren'],peakSub:['شحال من كليان كيدخل للائحة فكل ساعة','Nombre de clients inscrits par heure','Aantal klanten per uur'],
+  barbers:['الحلاقة','Coiffeurs','Kappers'],barber:['الحلاق','Coiffeur','Kapper'],clients:['كليان','Clients','Klanten'],
+  mPer:['د/كليان','min/client','min/klant'],mPpl:['د/شخص','min/pers.','min/pers.'],hrs:['ساعات','heures','uren'],
+  nothing:['مازال ما كاين والو','Rien pour l’instant','Nog niets'],
+  barHelp:['د/كليان: شحال كيدوز الحلاق مع كل كليان (من «بدا» حتى «سالا»). د/شخص: إلا جا الكليان مع ولادو كيتقسم الوقت عليهم. ساعات: مجموع الوقت اللي خدم.','min/client : temps passé par client (de « Commencer » à « Terminé »). min/pers. : divisé par le nombre de personnes (enfants compris). heures : temps de travail total.','min/klant: tijd per klant (van « Starten » tot « Klaar »). min/pers.: gedeeld door het aantal personen (kinderen inbegrepen). uren: totale werktijd.'],
+  services:['الخدمات','Services','Diensten'],service:['الخدمة','Service','Dienst'],times:['شحال من مرة','Nombre','Aantal'],
+  salon:['الصالون','Salon','Salon'],salonName:['اسم الصالون','Nom du salon','Naam van het salon'],
+  notifyAt:['صيفط الرسالة للكليان ملي يبقاو قدامو (0 = ملي يكون هو اللي جاي)','Prévenir le client quand il reste X personnes devant lui (0 = quand c’est le prochain)','Klant verwittigen als er nog X personen voor hem zijn (0 = als hij de volgende is)'],
+  cur:['العملة','Devise','Munt'],cc:['رمز البلاد ديال النمر','Indicatif des numéros','Landcode van de nummers'],
+  sLang:['لغة الصالون (صفحة الكليان، التلفزة والرسائل) — الكليان يقدر يبدلها','Langue du salon (page client, télé et messages) — le client peut la changer','Taal van het salon (klantenpagina, tv en berichten) — de klant kan ze wijzigen'],
+  booking:['الكليان يقدرو ياخدو موعد (rendez-vous) من التيليفون','Les clients peuvent prendre rendez-vous par téléphone','Klanten kunnen een afspraak maken met hun telefoon'],
+  save:['حفظ','Enregistrer','Opslaan'],
+  hoursT:['🕒 أوقات العمل','🕒 Heures d’ouverture','🕒 Openingsuren'],hoursSub:['كيبانو للكليان، وكيتحسبو بيهم المواعيد، وكيتكتبو فالرسالة.','Visibles par les clients, utilisées pour les rendez-vous et dans les messages.','Zichtbaar voor klanten, gebruikt voor afspraken en in de berichten.'],
+  saveHours:['حفظ الأوقات','Enregistrer les heures','Uren opslaan'],
+  msgs:['📩 الرسائل (SMS و واتساب)','📩 Messages (SMS et WhatsApp)','📩 Berichten (SMS en WhatsApp)'],
+  smsOff:['الـ SMS مطفيين لهاد الصالون. تواصل مع صاحب المنصة.','Les SMS sont désactivés pour ce salon. Contactez le responsable de la plateforme.','SMS staat uit voor dit salon. Neem contact op met de beheerder.'],
+  smsTest:['🧪 SMS فوضع التجربة: ما كيتصيفطوش بصح حتى يتزاد حساب Twilio فالسيرفر.','🧪 SMS en mode test : rien n’est envoyé tant qu’un compte Twilio n’est pas ajouté.','🧪 SMS in testmodus: er wordt niets verstuurd tot er een Twilio-account is toegevoegd.'],
+  msgHelp:['إلا خليتي الخانة خاوية، كتمشي رسالة واجدة <b>باللغة ديال الكليان</b> (هولندية، فرنسية ولا عربية). إلا كتبتي نص ديالك، كيمشي هو لكاع الكليان.','Laissez vide pour envoyer le message prêt <b>dans la langue du client</b> (néerlandais, français ou arabe). Si vous écrivez votre texte, il part à tous les clients.','Laat leeg om het standaardbericht <b>in de taal van de klant</b> te sturen (Nederlands, Frans of Arabisch). Schrijf je eigen tekst, dan krijgt iedereen die.'],
+  mNear:['الرسالة ملي يقرب الدور','Message quand le tour approche','Bericht als de beurt nadert'],
+  mCallOn:['صيفط رسالة ثانية ملي الحلاق يناديه','Envoyer un 2e message quand le coiffeur l’appelle','Stuur een 2e bericht als de kapper hem roept'],
+  mBook:['رسالة تأكيد الموعد','Message de confirmation du rendez-vous','Bevestigingsbericht van de afspraak'],
+  vars:['تقدر تستعمل: {name} السمية · {salon} الصالون · {ahead} شحال قدامو · {wait} الدقائق · {hours} أوقات اليوم · {barbers} عدد الحلاقة الخدامين · {people} عدد الأشخاص · {service} الخدمات · {date} {time} نهار وساعة الموعد · {barber} الحلاق · {link} رابط التتبع · {address} العنوان · {map} الطريق.',
+    'Vous pouvez utiliser : {name} nom · {salon} salon · {ahead} personnes devant · {wait} minutes · {hours} heures du jour · {barbers} coiffeurs au travail · {people} personnes · {service} services · {date} {time} jour et heure du RDV · {barber} coiffeur · {link} lien de suivi · {address} adresse · {map} itinéraire.',
+    'Je kan gebruiken: {name} naam · {salon} salon · {ahead} aantal voor hem · {wait} minuten · {hours} uren van vandaag · {barbers} kappers aan het werk · {people} personen · {service} diensten · {date} {time} dag en uur van de afspraak · {barber} kapper · {link} volglink · {address} adres · {map} route.'],
+  saveMsgs:['حفظ الرسائل','Enregistrer les messages','Berichten opslaan'],
+  svcT:['الخدمات والأثمنة','Services et prix','Diensten en prijzen'],
+  svcCols:['السمية · الثمن ({0}) · الوقت (دقائق) · 🧒 للأطفال · مفعلة','Nom · prix ({0}) · durée (min) · 🧒 enfants · actif','Naam · prijs ({0}) · duur (min) · 🧒 kinderen · actief'],
+  price:['الثمن','Prix','Prijs'],mins:['دقائق','minutes','minuten'],forKids:['للأطفال','Pour enfants','Voor kinderen'],active:['مفعلة','Actif','Actief'],
+  addSvc:['+ زيد خدمة','+ Ajouter un service','+ Dienst toevoegen'],saveSvc:['حفظ الخدمات','Enregistrer les services','Diensten opslaan'],
+  barCols:['السمية · خدام اليوم (طفيه للي غايب باش يتحسب الوقت مزيان)','Nom · travaille aujourd’hui (décochez les absents pour un temps d’attente juste)','Naam · werkt vandaag (vink afwezigen uit voor een juiste wachttijd)'],
+  barName:['سمية الحلاق','Nom du coiffeur','Naam van de kapper'],workToday:['خدام اليوم','Travaille aujourd’hui','Werkt vandaag'],
+  faster:['أسرع','plus rapide','sneller'],slower:['أبطأ','plus lent','trager'],by:['بـ','de','met'],
+  addBar:['+ زيد حلاق','+ Ajouter un coiffeur','+ Kapper toevoegen'],saveBar:['حفظ الحلاقة','Enregistrer les coiffeurs','Kappers opslaan'],
+  links:['الروابط','Liens','Links'],lClient:['رابط الكليان','Lien clients','Link voor klanten'],lBarber:['لوحة الحلاقة','Espace coiffeurs','Kapperspaneel'],lTv:['شاشة التلفزة','Écran TV','Tv-scherm'],
+  copy:['نسخ','Copier','Kopiëren'],printQr:['🖨 طبع QR للصالون','🖨 Imprimer le QR','🖨 QR afdrukken'],cards:['🪪 كارطات صغار للكليان','🪪 Petites cartes clients','🪪 Kaartjes voor klanten'],openTv:['📺 حل الشاشة','📺 Ouvrir l’écran','📺 Scherm openen'],
+  sec:['الأمان','Sécurité','Beveiliging'],
+  newPin:['PIN جديد ديالك (مول الصالون) — خليه خاوي إلا ما بغيتيش تبدلو','Votre nouveau PIN (patron) — laissez vide pour ne pas le changer','Je nieuwe PIN (eigenaar) — leeg laten om niet te wijzigen'],
+  staffPin:['PIN ديال الحلاقة (كيشوفو غير الدور، بلا إحصائيات ولا إعدادات)','PIN des coiffeurs (voient seulement la file, sans stats ni réglages)','PIN voor kappers (zien enkel de wachtrij, geen statistieken of instellingen)'],
+  hasPin:[' — كاين دابا',' — existe déjà',' — bestaat al'],noPin:[' — ما كاينش',' — aucun',' — geen'],
+  keepPin:['خليه خاوي باش يبقى كيف ما هو','Laissez vide pour le garder','Leeg laten om te behouden'],pinLen:['4 حتى 8 ديال الأرقام','4 à 8 chiffres','4 tot 8 cijfers'],
+  delPin:['حيد PIN ديال الحلاقة','Supprimer le PIN des coiffeurs','PIN voor kappers verwijderen'],
+  nochg:['ما بدلتي والو','Rien n’a changé','Niets gewijzigd'],
+  pinNote:['ملي تبدل شي PIN، كاع التيليفونات كيخرجو وخاصهم يدخلو من جديد.','Après un changement de PIN, tous les téléphones sont déconnectés.','Na een PIN-wijziging worden alle telefoons afgemeld.'],
+  reset:['مسح اللائحة ديال اليوم','Vider la file d’aujourd’hui','Wachtrij van vandaag wissen'],
+  resetQ:['غادي تمسح كاع اللائحة ديال اليوم. متأكد؟','Toute la file d’aujourd’hui sera effacée. Sûr ?','De hele wachtrij van vandaag wordt gewist. Zeker?'],
+  saved:['✔ تسجل','✔ Enregistré','✔ Opgeslagen'],
+  mpT:['🔐 ختار PIN ديالك','🔐 Choisissez votre PIN','🔐 Kies je eigen PIN'],
+  mpSub:['هادي أول مرة كتدخل. بدل الـ PIN المؤقت بـ PIN ديالك بوحدك (4 حتى 8 ديال الأرقام). هاد الـ PIN ما تعطيه لحد: بيه كتشوف الإحصائيات والإعدادات.','C’est votre première connexion. Remplacez le PIN temporaire par votre propre PIN (4 à 8 chiffres). Ne le donnez à personne : il ouvre les statistiques et les réglages.','Dit is je eerste keer. Vervang de tijdelijke PIN door je eigen PIN (4 tot 8 cijfers). Geef hem aan niemand: hij opent de statistieken en instellingen.'],
+  mpNew:['PIN جديد','Nouveau PIN','Nieuwe PIN'],mpRep:['عاود كتبو','Répétez-le','Herhaal hem'],
+  mpDiff:['الجوج ماشي بحال بحال','Les deux ne sont pas identiques','De twee zijn niet gelijk'],
+  mpGo:['حفظ ودخل','Enregistrer et entrer','Opslaan en verder'],
+  other:['🏠 صالون آخر','🏠 Autre salon','🏠 Ander salon'],
+  days7:[['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'],['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag']],
+  countries:[['بلجيكا','فرنسا','هولندا','ألمانيا','إسبانيا','المغرب'],['Belgique','France','Pays-Bas','Allemagne','Espagne','Maroc'],['België','Frankrijk','Nederland','Duitsland','Spanje','Marokko']],
+};
+// server error texts (sent in Darija) → French / Dutch
+const ERR={
+  'PIN غالط':['PIN incorrect','Verkeerde PIN'],'دخل PIN':['Entrez le PIN','Voer de PIN in'],
+  'بزاف ديال المحاولات. عاود من بعد 10 دقائق.':['Trop d’essais. Réessayez dans 10 minutes.','Te veel pogingen. Probeer over 10 minuten opnieuw.'],
+  'غير مول الصالون':['Réservé au patron','Enkel voor de eigenaar'],'ما كاينش':['Introuvable','Niet gevonden'],'طلب ماشي صحيح':['Demande invalide','Ongeldige aanvraag'],
+  'وقت السدان خاصو يكون من بعد وقت الحلان':['L’heure de fermeture doit être après l’ouverture','Sluitingsuur moet na openingsuur liggen'],
+  'هاد الموعد ماشي اليوم':['Ce rendez-vous n’est pas aujourd’hui','Deze afspraak is niet vandaag'],'هاد الموعد ما بقاش':['Ce rendez-vous n’existe plus','Deze afspraak bestaat niet meer'],
+  'كتب السمية':['Écrivez le nom','Vul de naam in'],'كتب اسم الصالون':['Écrivez le nom du salon','Vul de naam van het salon in'],'ختار شكون نتا':['Choisissez qui vous êtes','Kies wie je bent'],
+  'خاص على الأقل خدمة وحدة ديال الكبار مفعلة':['Il faut au moins un service adulte actif','Minstens één actieve dienst voor volwassenen nodig'],
+  'خاص على الأقل حلاق واحد خدام':['Il faut au moins un coiffeur au travail','Minstens één kapper moet werken'],
+  'النمرة ماشي صحيحة':['Numéro invalide','Ongeldig nummer'],'الاشتراك متوقف. تواصل مع صاحب المنصة':['Abonnement suspendu. Contactez le responsable.','Abonnement gestopt. Neem contact op met de beheerder.'],
+  'PIN ديال الحلاقة خاصو يكون مختلف على ديالك':['Le PIN des coiffeurs doit être différent du vôtre','De PIN van de kappers moet verschillen van de jouwe'],
+  'PIN خاصو يكون 4 حتى 8 ديال الأرقام':['Le PIN doit avoir 4 à 8 chiffres','De PIN moet 4 tot 8 cijfers hebben'],'خطأ فالسيرفر':['Erreur du serveur','Serverfout'],
+  'بدل PIN الأول':['Changez d’abord votre PIN','Wijzig eerst je PIN'],'بدل PIN ديالك الأول':['Changez d’abord votre PIN','Wijzig eerst je PIN'],
+  'PIN الجديد خاصو يكون مختلف على القديم':['Le nouveau PIN doit être différent de l’ancien','De nieuwe PIN moet verschillen van de oude'],
+  'ختار ساعة من بعد دابا':['Choisissez une heure plus tard','Kies een later uur'],'نمرة الواتساب ماشي صحيحة':['Numéro WhatsApp invalide','Ongeldig WhatsApp-nummer'],
+  'الرابط ماشي صحيح: Instagram':['Lien Instagram invalide','Ongeldige Instagram-link'],'الرابط ماشي صحيح: TikTok':['Lien TikTok invalide','Ongeldige TikTok-link'],'الرابط ماشي صحيح: Facebook':['Lien Facebook invalide','Ongeldige Facebook-link'],
+  'هاد التصويرة ما خداماش. جرب وحدة أخرى.':['Cette photo ne marche pas. Essayez-en une autre.','Deze foto werkt niet. Probeer een andere.'],'عندك ديجا 6 ديال التصاور. مسح وحدة الأول.':['Déjà 6 photos. Supprimez-en une d’abord.','Je hebt al 6 foto’s. Verwijder er eerst een.'],
+  'السمية ولا النمرة ماشي صحاح':['Nom ou numéro invalide','Naam of nummer ongeldig'],'اللائحة معمرة':['La file est pleine','De wachtrij is vol'],
+};
+const t=(k,...a)=>{const v=TR[k];let s=v?v[LI[LG]]:k;a.forEach((x,i)=>s=String(s).split('{'+i+'}').join(x));return s};
+const er=m=>LG==='ar'||!ERR[m]?m:ERR[m][LI[LG]-1];
+function setLang(l){if(typeof pushDone!=='undefined'&&pushDone&&LG!==l){pushDone=false;setTimeout(()=>J&&!J.mustPin&&pushInit(),0)}LG=l in LI?l:'ar';store.set('blang',LG);document.documentElement.lang=LG;document.documentElement.dir=LG==='ar'?'rtl':'ltr';
+  $$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===LG));$('#out').textContent=t('out');if($('#snd'))sndBtn();document.title=(J?J.name:'Bassim Salon')+' — '+t('title');
+  if(!J)$('#ttl').textContent='✂️ '+t('title')}
+$$('[data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l);if(J)render();else if(!tok)login()});
+
+const fmt=m=>m==null?'—':m<=0?t('now'):(m<60?m+' '+t('min'):Math.floor(m/60)+t('hr')+' '+(m%60)+t('min'));
+const dh=n=>'⁦'+Number(n||0).toLocaleString('fr-FR')+' '+((J&&J.currency)||'€')+'⁩';
+const CURS=['€','DH','$','£','CHF'];
+const CCS=[['32','🇧🇪'],['33','🇫🇷'],['31','🇳🇱'],['49','🇩🇪'],['34','🇪🇸'],['212','🇲🇦']];
+const MSG=()=>({sent:t('waSent'),simulated:t('waSim'),failed:t('waFail')});
+const SMSS=()=>({sent:t('smsSent'),simulated:t('smsSim'),failed:t('smsFail'),sending:'… SMS'});
+const ppl=x=>x.people>1?` · 👥 ${x.people}${x.kids?t('kidsOf',x.kids):''}`:'';
+const DAYS=()=>TR.days7[LI[LG]];
+const dLabel=d=>d===J.day?t('today'):new Date(d+'T12:00:00Z').toLocaleDateString(LOC[LG],{weekday:'long',day:'numeric',month:'long',timeZone:'UTC'});
+let wparty=[],apOpen=false,outOpen=false;
+// Opens the salon's own WhatsApp with the message ready: the barber only presses "send".
+const waUrl=x=>'https://wa.me/'+encodeURIComponent(x.phone)+'?text='+encodeURIComponent(x.waText||'');
+function notes(x){
+  const a=[];
+  if(J.sms)a.push(x.sms==='skip'?'':(SMSS()[x.sms]||t('sms')));
+  if(J.wa&&!J.dry&&MSG()[x.msg])a.push(MSG()[x.msg]);
+  if(x.hasPush)a.push('🔔');
+  return a.filter(Boolean).join(' · ');
+}
+let tok=store.get('tok:'+SLUG)||'',me=store.get('me:'+SLUG)||'',tab='q',J=null,period=30;
+
+async function api(a,body){
+  const r=await sfetch(API+'/'+a,{method:body?'POST':'GET',headers:{'X-Token':tok,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+  let j={};try{j=await r.json()}catch(e){}
+  if(j.error)j.error=er(j.error);
+  if(r.status===401&&a!=='login'){tok='';store.set('tok:'+SLUG,null);login(j.error);}
+  return {ok:r.ok,status:r.status,j};
+}
+async function act(a,body){const {ok,j}=await api(a,body||{});if(!ok&&j.code==='mustpin')return load(true);if(!ok&&j.error)alert(j.error);await load(true);return ok}
+function busy(){const a=document.activeElement;return (a&&['INPUT','SELECT','TEXTAREA'].includes(a.tagName))||wparty.length||($('#wn')&&$('#wn').value)}
+async function load(force){
+  if(!tok)return login();
+  if(!force&&(busy()||tab!=='q'||(J&&J.mustPin)))return;
+  const {ok,j}=await api('queue');if(!ok)return;
+  notifyNew(j);J=j;$('#out').hidden=false;$('#snd').hidden=false;$('#ttl').textContent='✂️ '+j.name;document.title=j.name+' — '+t('title');
+  if(!j.barbers.some(b=>b.id===me&&b.on)){me=(j.barbers.find(b=>b.on)||{}).id||'';store.set('me:'+SLUG,me)}
+  if(j.mustPin)return mustPin();
+  pushInit();
+  render();
+}
+function mustPin(err){
+  $('#v').innerHTML=`<div class="card"><h2>${t('mpT')}</h2><div class="mut">${t('mpSub')}</div>
+    <label>${t('mpNew')}</label><input id="m1" type="password" inputmode="numeric" autocomplete="new-password">
+    <label>${t('mpRep')}</label><input id="m2" type="password" inputmode="numeric" autocomplete="new-password">
+    <div class="err">${esc(err||'')}</div><button id="mg">${t('mpGo')}</button></div>`;
+  $('#m1').focus();
+  $('#mg').onclick=async()=>{const a=$('#m1').value,b=$('#m2').value;if(a!==b)return mustPin(t('mpDiff'));
+    const {ok,j}=await api('pins',{owner:a});if(!ok)return mustPin(j.error);tok=j.token;store.set('tok:'+SLUG,tok);flash();load(true)};
+}
+function login(err){
+  J=null;$('#out').hidden=true;$('#ttl').textContent='✂️ '+t('title');
+  $('#v').innerHTML=`<div class="card"><h2>${t('pin')}</h2><input id="pn" type="password" inputmode="numeric" autocomplete="current-password"><div class="err">${esc(err||'')}</div><button id="lg">${t('login')}</button></div>`;
+  const go=async()=>{const {ok,j}=await api('login',{pin:$('#pn').value});if(!ok)return login(j.error);tok=j.token;store.set('tok:'+SLUG,tok);load(true)};
+  $('#lg').onclick=go;$('#pn').onkeydown=e=>{if(e.key==='Enter')go()};$('#pn').focus();
+}
+$('#out').onclick=()=>{if(confirm(t('outQ'))){tok='';store.set('tok:'+SLUG,null);login()}};
+
+function render(){
+  const owner=J.role==='owner';
+  let h=owner?`<div class="tabs"><button data-t="q" class="${tab==='q'?'on':''}">${t('tQ')}</button><button data-t="st" class="${tab==='st'?'on':''}">${t('tSt')}</button><button data-t="pf" class="${tab==='pf'?'on':''}">${t('tPf')}</button><button data-t="set" class="${tab==='set'?'on':''}">${t('tSet')}</button></div>`:'';
+  if(!J.live)h+=`<div class="bad">${t('off',J.paidUntil?t('ended',J.paidUntil):'',J.contact?': <b dir="ltr">'+esc(J.contact)+'</b>':'')}</div>`;
+  else if(J.paidUntil&&daysLeft(J.paidUntil)<=5)h+=`<div class="warn">${t('ending',J.paidUntil)}</div>`;
+  $('#v').innerHTML=h+'<div id="tb"></div>';
+  $$('[data-t]').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()});
+  if(tab==='st'&&owner)return stats();
+  if(tab==='pf'&&owner)return profile();
+  if(tab==='set'&&owner)return settings();
+  tab='q';queue();
+}
+const daysLeft=d=>Math.round((new Date(d+'T23:59:59')-new Date())/864e5);
+
+// ---------------- queue ----------------
+function queue(){
+  const on=J.barbers.filter(b=>b.on),mine=J.serving.find(x=>x.barber===me),bn=id=>(J.barbers.find(b=>b.id===id)||{}).name||'';
+  let h='';
+  if(on.length>1)h+=`<div class="card"><label>${t('who')}</label><div class="chips">${on.map(b=>`<div class="chip${b.id===me?' on':''}" data-me="${b.id}">${esc(b.name)}</div>`).join('')}</div></div>`;
+  const P=J.pause;
+  h+=P?`<div class="warn" style="text-align:center"><b style="font-size:18px">${P.open?t('outOnQ'):t(P.why==='out'?'outOn':'brkOn',P.untilHm)}</b><div class="mut">${P.open?t('outSubQ'):t('brkLeft',P.left)}</div><div class="row" style="justify-content:center"><button class="s g" id="pe0">${t('brkEnd')}</button>${P.open?'':`<button class="s" id="pe15">${t('brkMore')}</button>`}</div></div>`
+    :`<div class="card" style="margin-top:0"><div class="row" style="margin:0;align-items:center"><b>${t('brk')}</b>${[15,30,45,60].map(m=>`<button class="s" data-pz="${m}">${m} ${t('min')}</button>`).join('')}</div><div class="row"><button class="s" id="ob" style="flex:1;padding:11px">${t('outB')}</button></div>
+      ${outOpen?`<div class="row"><b>${t('outBack')}</b></div><div class="row" style="margin-top:4px"><button class="s" data-po="30">30 ${t('min')}</button><button class="s" data-po="60">${t('outH',1)}</button><button class="s" data-po="120">${t('outH',2)}</button><button class="s" data-po="?">${t('outNo')}</button></div>
+        <div class="row" style="flex-wrap:nowrap"><input type="time" id="ot" style="width:auto;margin:0"><button class="s" id="oa">${t('outAt')}</button></div>`:''}
+      <div class="mut" style="margin-top:6px">${t('brkSub')}</div></div>`;
+  h+=`<div class="card q${mine?' srv':''}" style="margin-top:0">${mine?`<div class="mut">${t('have')}</div><b style="font-size:20px">#${mine.no} ${esc(mine.name)}</b> <span class="mut">${esc(mine.service)}${ppl(mine)}</span>
+    <div class="mut">${t('since',Math.max(0,Math.round((J.now-mine.ts)/6e4)),mine.mins)}</div>
+    ${mine.phone&&!J.waAuto?`<a class="wab big" href="${waUrl(mine)}" target="_blank" rel="noopener">${t('waCall')}</a>`:''}
+    ${mine.phone&&J.waAuto?`<div class="mut">${t('waAuto')}: ${MSG()[mine.msgC]||'…'} · <a href="${waUrl(mine)}" target="_blank" rel="noopener">${t('waAgain')}</a></div>`:''}
+    <div class="row"><button class="s g" data-a="done" data-id="${mine.id}">${t('done')}</button><button class="s" data-a="back" data-id="${mine.id}">${t('back')}</button></div>`:`<div class="mut">${t('empty')}</div>`}
+    <div class="row"><button class="big" id="nx">${t('next')}</button></div></div>`;
+  h+=`<div class="tiles"><div class="tile"><b>${J.waiting.length}</b><span>${t('waiting')}</span></div><div class="tile"><b>${J.today.done}</b><span>${t('doneToday')}</span></div><div class="tile"><b>${fmt(J.newWait)}</b><span>${t('newWait')}</span></div></div>`;
+  if(on.length>1)h+=`<div class="card"><h2>${t('chairs')}</h2>${on.map(b=>{const s=J.serving.find(x=>x.barber===b.id);return `<div class="row" style="justify-content:space-between;margin-top:4px"><b>${esc(b.name)}</b><span class="mut">${s?'#'+s.no+' '+esc(s.name):t('free')}</span></div>`}).join('')}</div>`;
+  h+=apptsCard();
+  const sOpt=kid=>J.services.filter(s=>s.on&&!!s.kid===!!kid).map(s=>`<option value="${s.id}">${esc(s.name)}</option>`).join('');
+  h+=`<div class="card"><h2>${t('walk')}</h2><input id="wn" placeholder="${t('name')}">
+    <input id="wp" inputmode="tel" placeholder="${t('phoneOpt')}" dir="ltr" style="text-align:${LG==='ar'?'right':'left'}">
+    <div class="two"><select id="ws">${sOpt(0)}</select>
+    <select id="wb"><option value="">${t('anyB')}</option>${on.map(b=>`<option value="${b.id}">${esc(b.name)}</option>`).join('')}</select></div>
+    <div id="wpty">${wparty.map((p,i)=>`<div class="row" style="margin-top:4px"><span class="mut">${p.kid?t('kid'):t('adult')}</span><select data-wp="${i}" style="flex:1;width:auto;margin:0">${sOpt(p.kid)}</select><button class="x" data-wx="${i}">✕</button></div>`).join('')}</div>
+    <div class="row"><button class="s" id="wad">${t('addAdult')}</button>${J.services.some(s=>s.on&&s.kid)?`<button class="s" id="wak">${t('addKid')}</button>`:''}</div>
+    <button id="wa" style="margin-top:8px">${t('reg')}</button></div>`;
+  h+=`<div class="row" style="margin:0 0 4px"><button class="s" id="op">${J.open?t('openOn'):t('openOff')}</button></div>`;
+  J.waiting.forEach(x=>{
+    h+=`<div class="q"><div class="row" style="justify-content:space-between;margin:0"><b>#${x.no} ${esc(x.name)}${x.prio?` <span class="mut">${t('appt')}</span>`:''}</b><span class="mut">${esc(x.service)}${ppl(x)}</span></div>
+    <div class="mut">${t('ahead',x.ahead,fmt(x.wait))}${x.pref?t('wants',esc(bn(x.pref))):(on.length>1&&x.barber?t('likely',esc(bn(x.barber))):'')}
+    ${x.phone?` · <a href="tel:+${x.phone}" dir="ltr">+${x.phone}</a>${notes(x)?' · '+notes(x):''}`:t('noPhone')}</div>
+    <div class="row"><button class="s" data-a="start" data-id="${x.id}">${t('start')}</button><button class="s" data-a="skip" data-id="${x.id}">${t('noShow')}</button></div>${x.phone&&x.near?`<a class="wab" href="${waUrl(x)}" target="_blank" rel="noopener">${t('waSend')}</a>`:''}</div>`});
+  if(!J.waiting.length)h+=`<div class="card mut">${t('noneWait')}</div>`;
+  $('#tb').innerHTML=h;
+  $$('[data-me]').forEach(c=>c.onclick=()=>{me=c.dataset.me;store.set('me:'+SLUG,me);render()});
+  $$('[data-a]').forEach(b=>b.onclick=()=>{if(b.dataset.a==='skip'&&!confirm(t('sureNo')))return;act(b.dataset.a+'/'+b.dataset.id,{barber:me})});
+  $('#nx').onclick=()=>act('next',{barber:me});
+  $('#op').onclick=()=>act('open',{open:!J.open});
+  $$('[data-pz]').forEach(b=>b.onclick=()=>act('pause',{mins:+b.dataset.pz}));
+  if($('#pe0'))$('#pe0').onclick=()=>act('pause',{mins:0});
+  if($('#pe15'))$('#pe15').onclick=()=>act('pause',{mins:J.pause.left+15,why:J.pause.why});
+  const out=b=>{outOpen=false;act('pause',Object.assign({why:'out'},b))};
+  if($('#ob'))$('#ob').onclick=()=>{outOpen=!outOpen;render()};
+  $$('[data-po]').forEach(b=>b.onclick=()=>out(b.dataset.po==='?'?{open:true}:{mins:+b.dataset.po}));
+  if($('#oa'))$('#oa').onclick=()=>{const v=$('#ot').value;if(v)out({at:v});else $('#ot').focus()};
+  $$('[data-wp]').forEach(x=>{const p=wparty[+x.dataset.wp];if(p.svc)x.value=p.svc;else p.svc=x.value;x.onchange=()=>p.svc=x.value});
+  const keepW=()=>{const a=$('#wn').value,b=$('#wp').value,c=$('#ws').value,d=$('#wb').value;render();$('#wn').value=a;$('#wp').value=b;$('#ws').value=c;$('#wb').value=d};
+  $$('[data-wx]').forEach(x=>x.onclick=()=>{wparty.splice(+x.dataset.wx,1);keepW()});
+  $('#wad').onclick=()=>{if(wparty.length<5){wparty.push({kid:0});keepW()}};
+  if($('#wak'))$('#wak').onclick=()=>{if(wparty.length<5){wparty.push({kid:1});keepW()}};
+  bindAppts();
+  $('#wa').onclick=async()=>{
+    const n=$('#wn').value.trim(),p=$('#wp').value.trim();if(!n)return $('#wn').focus();
+    const {ok,j}=await api('walkin',{name:n,phone:p,svc:$('#ws').value,pref:$('#wb').value,more:wparty.map(x=>x.svc)});
+    if(!ok)return alert(j.error);
+    wparty=[];$('#wn').value='';$('#wp').value='';document.activeElement.blur();load(true);
+  };
+}
+
+// ---------------- appointments ----------------
+function apptsCard(){
+  const A=J.appts||[],td=A.filter(a=>a.day===J.day&&a.st==='booked'),later=A.filter(a=>a.day>J.day&&a.st==='booked');
+  if(!A.length)return J.booking?`<div class="card mut">${t('noAppt14')}</div>`:'';
+  const row=(a,today)=>{const late=today&&a.time<hm(J.nowMin-10);return `<div class="q"><div class="row" style="justify-content:space-between;margin:0"><b><span dir="ltr">${a.time}</span> · ${esc(a.name)}</b><span class="mut">${esc(a.service)}${ppl(a)}</span></div>
+    <div class="mut">${a.barber?t('with',esc(a.barber)):''}<a href="tel:+${a.phone}" dir="ltr">+${a.phone}</a>${late?` · <span style="color:var(--bad)">${t('late')}</span>`:''}</div>
+    <div class="row">${today?`<button class="s g" data-ap="checkin" data-id="${a.id}">${t('arrived')}</button>`:''}<a class="wab s" href="${waUrl(a)}" target="_blank" rel="noopener">${t('waConf')}</a>
+    ${today?`<button class="s" data-ap="apnoshow" data-id="${a.id}">${t('noShow')}</button>`:`<button class="s" data-ap="apdel" data-id="${a.id}">${t('cancel')}</button>`}</div></div>`};
+  let h=`<div class="card"><h2>${t('apToday',td.length)}</h2>${td.map(a=>row(a,1)).join('')||`<div class="mut">${t('noApToday')}</div>`}
+    <div class="mut" style="margin-top:6px">${t('apHelp')}</div></div>`;
+  if(later.length){
+    const by={};later.forEach(a=>(by[a.day]=by[a.day]||[]).push(a));
+    h+=`<details class="card" id="apd" ${apOpen?'open':''}><summary><b>${t('apLater',later.length)}</b></summary>${Object.entries(by).map(([d,l])=>`<div style="margin-top:10px"><b>${esc(dLabel(d))}</b>${l.map(a=>row(a,0)).join('')}</div>`).join('')}</details>`;
+  }
+  return h;
+}
+const hm=n=>String(Math.floor(Math.max(0,n)/60)).padStart(2,'0')+':'+String(Math.max(0,n)%60).padStart(2,'0');
+function bindAppts(){
+  const d=$('#apd');if(d)d.ontoggle=()=>apOpen=d.open;
+  $$('[data-ap]').forEach(b=>b.onclick=()=>{const a=b.dataset.ap;if(a!=='checkin'&&!confirm(a==='apdel'?t('apDelQ'):t('sureNo')))return;act(a+'/'+b.dataset.id,{})});
+}
+
+// ---------------- stats (owner) ----------------
+async function stats(){
+  $('#tb').innerHTML=`<div class="card mut">${t('calc')}</div>`;
+  const {ok,j}=await api('stats?n='+period);if(!ok)return;
+  const T=J.today,s=j.tot,max=a=>Math.max(1,...a);
+  const last=j.days.slice(-14),mr=max(last.map(d=>d.rev)),mh=max(j.hours.slice(8,24));
+  let h=`<div class="card"><h2>${t('today')}</h2><div class="tiles">
+    <div class="tile"><b>${T.n}</b><span>${t('sIn')}</span></div><div class="tile"><b>${T.done}</b><span>${t('sDone')}</span></div><div class="tile"><b>${T.people||0}</b><span>${t('sPpl')}</span></div>
+    <div class="tile"><b>${T.noshow}</b><span>${t('sNo')}</span></div><div class="tile"><b>${dh(T.rev)}</b><span>${t('sRev')}</span></div>
+    <div class="tile"><b>${T.avgWait} ${t('min')}</b><span>${t('sAvg')}</span></div></div></div>
+  <div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2>${t('lastN',period)}</h2>
+    <select id="pr" style="width:auto;margin:0">${[7,30,90].map(n=>`<option ${n===period?'selected':''} value="${n}">${t('days',n)}</option>`).join('')}</select></div>
+    <div class="tiles"><div class="tile"><b>${s.done}</b><span>${t('sClients')}</span></div><div class="tile"><b>${dh(s.rev)}</b><span>${t('rev')}</span></div>
+    <div class="tile"><b>${s.n?Math.round(s.noshow*100/s.n):0}%</b><span>${t('sNo')}</span></div><div class="tile"><b>${s.avgWait} ${t('min')}</b><span>${t('sAvg')}</span></div>
+    <div class="tile"><b>${Math.round(s.done/period*10)/10}</b><span>${t('perDay')}</span></div></div></div>
+  <div class="card"><h2>${t('rev14')}</h2><div class="bars">${last.map(d=>`<div class="${d.rev?'':'z'}" style="height:${d.rev/mr*100}%" title="${d.d}: ${dh(d.rev)} · ${t('clientsN',d.done)}"></div>`).join('')}</div>
+    <div class="axis">${last.map(d=>`<span>${+d.d.slice(8)}</span>`).join('')}</div></div>
+  <div class="card"><h2>${t('peak')}</h2><div class="mut">${t('peakSub')}</div><div class="bars">${j.hours.slice(8,24).map((v,i)=>`<div class="${v?'':'z'}" style="height:${v/mh*100}%" title="${i+8}h: ${v}"></div>`).join('')}</div>
+    <div class="axis">${j.hours.slice(8,24).map((v,i)=>`<span>${i+8}</span>`).join('')}</div></div>
+  <div class="card"><h2>${t('barbers')}</h2><table><tr><th>${t('barber')}</th><th>${t('clients')}</th><th>${t('rev')}</th><th>${t('mPer')}</th><th>${t('mPpl')}</th><th>${t('hrs')}</th></tr>${j.bar.map(b=>`<tr data-bar="${esc(b.id)}"><td>${esc(b.name)}</td><td>${b.n}</td><td>${dh(b.rev)}</td><td>${b.avg??'—'}</td><td>${b.per??'—'}</td><td>${b.hrs||0}</td></tr>`).join('')||`<tr><td class="mut" colspan="6">${t('nothing')}</td></tr>`}</table>
+    <div id="cl"></div><div class="mut" style="margin-top:6px">${t('cliS')}</div><div class="mut" style="margin-top:6px">${t('barHelp')}</div></div>
+  <div class="card"><h2>${t('services')}</h2><table><tr><th>${t('service')}</th><th>${t('times')}</th></tr>${j.svc.map(x=>`<tr><td>${esc(x.name)}</td><td>${x.n}</td></tr>`).join('')||`<tr><td class="mut" colspan="2">${t('nothing')}</td></tr>`}</table></div>`;
+  $('#tb').innerHTML=h;
+  $('#pr').onchange=e=>{period=+e.target.value;stats()};
+  let shown='';
+  $$('[data-bar]').forEach(r=>r.onclick=()=>{
+    const id=r.dataset.bar;if(shown===id){shown='';$('#cl').innerHTML='';return}shown=id;
+    const L=(j.clients||[]).filter(c=>c.b===id),by={};L.forEach(c=>(by[c.d]=by[c.d]||[]).push(c));
+    $('#cl').innerHTML=`<h2 style="margin-top:14px">${t('cliT',esc((j.bar.find(b=>b.id===id)||{}).name))} (${L.length})</h2>`+(L.length?Object.entries(by).map(([d,l])=>`<div style="margin-top:8px"><b>${esc(dLabel(d))}</b><table><tr><th>${t('cliN')}</th><th>${t('cliH')}</th><th>${t('service')}</th><th>${t('price')}</th><th>${t('min')}</th></tr>${l.map(c=>`<tr><td>${esc(c.n)}${c.k>1?' 👥'+c.k:''}</td><td><span dir="ltr">${esc(c.t)}</span></td><td>${esc(c.s)}</td><td>${dh(c.p)}</td><td>${c.m}</td></tr>`).join('')}</table></div>`).join(''):`<div class="mut">${t('cliNo')}</div>`);
+  });
+}
+
+// ---------------- profile (owner): photos, address, phone, social links ----------------
+// The phone makes the picture small before sending (about 100-250 KB), turned the right way up.
+async function small(file,w,h){
+  const u=URL.createObjectURL(file);
+  try{
+    const i=new Image();await new Promise((ok,no)=>{i.onload=ok;i.onerror=no;i.src=u});
+    let sw=i.naturalWidth,sh=i.naturalHeight,sx=0,sy=0,dw,dh;
+    if(h){const r=Math.min(sw/w,sh/h),cw=w*r,ch=h*r;sx=(sw-cw)/2;sy=(sh-ch)/2;sw=cw;sh=ch;const k=Math.min(1,1/r);dw=w*k;dh=h*k}
+    else{const k=Math.min(1,w/Math.max(sw,sh));dw=sw*k;dh=sh*k}
+    const c=document.createElement('canvas');c.width=Math.round(dw);c.height=Math.round(dh);const g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(i,sx,sy,sw,sh,0,0,c.width,c.height);
+    return c.toDataURL('image/jpeg',.8);
+  }finally{URL.revokeObjectURL(u)}
+}
+function profile(){
+  const p=J.profile||{},g=p.gallery||[],bg=u=>u?`style="background-image:url('${esc(u)}');border-style:solid"`:'';
+  const pick=s=>`<label class="up"><span>${t('pfPick')}</span><input type="file" accept="image/*" data-up="${s}" hidden></label>`;
+  const inp=(id,l,v,ph,x)=>`<label>${l}</label><input id="${id}" value="${esc(v||'')}" placeholder="${esc(ph||'')}" ${x||''}>`;
+  const D='dir="ltr"',tel='inputmode="tel" dir="ltr"';
+  $('#tb').innerHTML=`<div class="card"><h2>${t('tPf')}</h2><div class="mut" style="margin-bottom:8px">${t('pfSub')}</div>
+    <label>${t('pfCov')}</label><div class="cov" ${bg(p.cover)}>${pick('cover')}${p.cover?'<button class="x" data-del="cover">✕</button>':''}</div>
+    <label style="display:block;margin-top:12px">${t('pfAv')}</label><div class="row" style="margin:0"><div class="avr" ${bg(p.avatar)}></div>${pick('avatar')}${p.avatar?'<button class="x" data-del="avatar">✕</button>':''}</div>
+    <div class="err" id="fe"></div></div>
+  <div class="card">${inp('fb0',t('pfBio'),p.bio,'','maxlength="160"')}
+    ${inp('fa',t('pfAdr'),p.address,'Kerkstraat 1, 2000 Antwerpen','maxlength="160"')}<div class="mut">${t('pfAdrS')}</div>
+    ${inp('ft',t('pfTel'),p.phone?'+'+p.phone:'','+32 3 123 45 67',tel)}${inp('fw','💬 '+t('waPhone'),J.waPhone?'+'+J.waPhone:'','+32 470 12 34 56',tel)}
+    ${inp('fi','📸 Instagram',p.ig,t('pfSoc'),D)}${inp('fk','🎵 TikTok',p.tt,t('pfSoc'),D)}${inp('ff','👍 Facebook',p.fb,t('pfSoc'),D)}
+    <div class="err" id="fs"></div><button id="fv">${t('pfSave')}</button></div>
+  <div class="card"><h2>${t('pfGal')}</h2><div class="gal">${g.map(u=>`<div ${bg(u)}><button class="x" data-del="gallery" data-u="${esc(u)}">✕</button></div>`).join('')}</div>
+    ${g.length<6?`<div class="row">${pick('gallery')}</div>`:''}<div class="err" id="fg"></div></div>`;
+  // what is typed but not saved yet stays when a photo is added
+  const F=['fb0','fa','ft','fw','fi','fk','ff'],again=async()=>{const v=F.map(i=>$('#'+i).value),q=await api('queue').catch(()=>({}));if(q.ok)J=q.j;profile();F.forEach((i,n)=>$('#'+i).value=v[n])};
+  $$('[data-up]').forEach(i=>i.onchange=async()=>{
+    const f=i.files[0],s=i.dataset.up,e=$(s==='gallery'?'#fg':'#fe'),l=i.previousElementSibling;if(!f)return;
+    e.textContent='';l.textContent=t('pfUp');$$('[data-up]').forEach(x=>x.disabled=true);
+    let d='';try{d=await (s==='cover'?small(f,1200,600):s==='avatar'?small(f,400,400):small(f,1080))}catch(x){}
+    const r=d?await api('photo',{slot:s,data:d}).catch(()=>({ok:false,j:{}})):{ok:false,j:{error:t('pfBad')}};
+    await again();if(r.ok)flash();else $(s==='gallery'?'#fg':'#fe').textContent=r.j.error||t('pfBad');
+  });
+  $$('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm(t('pfDel')))return;const r=await api('photo',{slot:b.dataset.del,del:b.dataset.u||'1'});if(!r.ok)alert(r.j.error);again()});
+  $('#fv').onclick=async()=>{
+    const {ok,j}=await api('profile',{bio:$('#fb0').value,address:$('#fa').value,phone:$('#ft').value,waPhone:$('#fw').value,ig:$('#fi').value,tt:$('#fk').value,fb:$('#ff').value});
+    if(!ok){$('#fs').textContent=j.error;return}
+    const q=await api('queue');if(q.ok)J=q.j;profile();flash();
+  };
+}
+
+// ---------------- settings (owner) ----------------
+function settings(){
+  const link=p=>(J.publicUrl||SALON.publicUrl||'')+p,CN=TR.countries[LI[LG]];
+  const svcRow=s=>`<div class="ed svc" data-row="svc" data-id="${esc(s.id||'')}"><input data-k="name" value="${esc(s.name)}" placeholder="${t('service')}"><input data-k="price" type="number" step="0.5" value="${s.price}" title="${t('price')}"><input data-k="mins" type="number" value="${s.mins}" title="${t('mins')}"><input data-k="kid" type="checkbox" ${s.kid?'checked':''} title="${t('forKids')}"><input data-k="on" type="checkbox" ${s.on?'checked':''} title="${t('active')}"><button class="x" data-del>✕</button></div>`;
+  const barRow=b=>`<div class="ed bar" data-row="bar" data-id="${esc(b.id||'')}"><input data-k="name" value="${esc(b.name)}" placeholder="${t('barName')}"><input data-k="on" type="checkbox" ${b.on?'checked':''} title="${t('workToday')}"><button class="x" data-del>✕</button></div>`;
+  let h=`<div class="card"><h2>${t('salon')}</h2><label>${t('salonName')}</label><input id="sn" value="${esc(J.name)}">
+    <label>${t('notifyAt')}</label><input id="sf" type="number" min="0" max="10" value="${J.notifyAt}">
+    <div class="two"><div><label>${t('cur')}</label><select id="sc">${CURS.map(c=>`<option ${c===J.currency?'selected':''}>${c}</option>`).join('')}</select></div>
+    <div><label>${t('cc')}</label><select id="scc">${CCS.map(([v,f],i)=>`<option value="${v}" ${v===J.cc?'selected':''}>${f} +${v} ${CN[i]}</option>`).join('')}</select></div></div>
+    <label>${t('sLang')}</label><select id="sl">${[['nl','🇧🇪 Nederlands'],['fr','🇧🇪 Français'],['ar','العربية']].map(([v,l])=>`<option value="${v}" ${v===J.lang?'selected':''}>${l}</option>`).join('')}</select>
+    <label><input type="checkbox" id="sbk" ${J.booking?'checked':''}> ${t('booking')}</label>
+    <div class="err" id="se0"></div><button id="ss">${t('save')}</button></div>
+  <div class="card"><h2>${t('hoursT')}</h2><div class="mut">${t('hoursSub')}</div>
+    ${[1,2,3,4,5,6,0].map(d=>{const x=J.hours[d]||{};return `<div class="ed" style="grid-template-columns:28px 1fr 90px 90px" data-hr="${d}"><input type="checkbox" data-k="on" ${x.on?'checked':''}><span>${DAYS()[d]}</span><input type="time" data-k="from" value="${x.from||'09:00'}"><input type="time" data-k="to" value="${x.to||'19:00'}"></div>`}).join('')}
+    <div class="err" id="he"></div><button id="hv">${t('saveHours')}</button></div>
+  <div class="card"><h2>${t('msgs')}</h2>
+    ${!J.sms?`<div class="warn">${t('smsOff')}</div>`:!J.smsLive?`<div class="warn">${t('smsTest')}</div>`:''}
+    <div class="mut">${t('msgHelp')}</div>
+    <label>${t('mNear')}</label><textarea id="mn" rows="5" dir="auto" placeholder="${esc(J.defMsg.near)}">${esc(J.smsNear)}</textarea>
+    <label><input type="checkbox" id="mco" ${J.smsCallOn?'checked':''}> ${t('mCallOn')}</label>
+    <textarea id="mc" rows="4" dir="auto" placeholder="${esc(J.defMsg.call)}">${esc(J.smsCall)}</textarea>
+    <label>${t('mBook')}</label><textarea id="mb" rows="5" dir="auto" placeholder="${esc(J.defMsg.book)}">${esc(J.smsBook)}</textarea>
+    <div class="mut">${esc(t('vars'))}</div>
+    <div class="err" id="me"></div><button id="ms">${t('saveMsgs')}</button></div>
+  <div class="card"><h2>${t('svcT')}</h2><div class="mut">${t('svcCols',esc(J.currency))}</div><div id="svcs">${J.services.map(svcRow).join('')}</div>
+    <div class="row"><button class="s" id="sa">${t('addSvc')}</button></div><div class="err" id="se"></div><button id="sv">${t('saveSvc')}</button></div>
+  <div class="card"><h2>${t('barbers')}</h2><div class="mut">${t('barCols')}</div><div id="bars">${J.barbers.map(barRow).join('')}</div>
+    <div class="mut" style="margin-top:6px">${J.barbers.filter(b=>b.speed!==1).map(b=>esc(b.name)+': '+(b.speed<1?t('faster'):t('slower'))+' '+t('by')+' '+Math.abs(Math.round((1-b.speed)*100))+'%').join(' · ')}</div>
+    <div class="row"><button class="s" id="ba">${t('addBar')}</button></div><div class="err" id="be"></div><button id="bv">${t('saveBar')}</button></div>
+  <div class="card"><h2>${t('links')}</h2>
+    <label>${t('lClient')}</label><div class="copy"><input readonly value="${link('')}"><button class="s" data-c>${t('copy')}</button></div>
+    <label>${t('lTv')}</label><div class="copy"><input readonly value="${link('/tv.html')}"><button class="s" data-c>${t('copy')}</button></div>
+    <div class="row"><a href="qr.html"><button class="s">${t('printQr')}</button></a><a href="qr.html?cards=1"><button class="s">${t('cards')}</button></a><a href="tv.html"><button class="s">${t('openTv')}</button></a></div></div>
+  <div class="card"><h2>${t('sec')}</h2>
+    <label>${t('newPin')}</label><input id="po" type="password" inputmode="numeric">
+    <label>${t('staffPin')}${J.hasStaffPin?t('hasPin'):t('noPin')}</label><input id="ps" type="password" inputmode="numeric" placeholder="${J.hasStaffPin?t('keepPin'):t('pinLen')}">
+    ${J.hasStaffPin?`<label><input type="checkbox" id="pd"> ${t('delPin')}</label>`:''}
+    <div class="err" id="pe"></div><button id="pv">${t('save')}</button><div class="mut">${t('pinNote')}</div></div>
+  <div class="card"><button class="r" id="rs">${t('reset')}</button></div>`;
+  $('#tb').innerHTML=h;
+  const bindDel=()=>$$('[data-del]').forEach(b=>b.onclick=()=>b.parentElement.remove());bindDel();
+  $('#sa').onclick=()=>{$('#svcs').insertAdjacentHTML('beforeend',svcRow({name:'',price:0,mins:20,on:true}));bindDel()};
+  $('#hv').onclick=()=>{const hs=[];$$('[data-hr]').forEach(r=>{const o={};r.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.type==='checkbox'?i.checked:i.value);hs[+r.dataset.hr]=o});saveTo('settings',{hours:hs},'#he')};
+  $('#ba').onclick=()=>{$('#bars').insertAdjacentHTML('beforeend',barRow({name:'',on:true}));bindDel()};
+  const rows=k=>$$(`[data-row="${k}"]`).map(r=>{const o={id:r.dataset.id};r.querySelectorAll('[data-k]').forEach(i=>o[i.dataset.k]=i.type==='checkbox'?i.checked:i.value);return o});
+  const saveTo=async(a,body,err)=>{const {ok,j}=await api(a,body);if(!ok){$(err).textContent=j.error;return false}const q=await api('queue');J=q.j;settings();flash();return true};
+  $('#ss').onclick=()=>saveTo('settings',{name:$('#sn').value,notifyAt:$('#sf').value,currency:$('#sc').value,cc:$('#scc').value,lang:$('#sl').value,booking:$('#sbk').checked},'#se0');
+  $('#ms').onclick=()=>saveTo('settings',{smsNear:$('#mn').value,smsCall:$('#mc').value,smsBook:$('#mb').value,smsCallOn:$('#mco').checked},'#me');
+  $('#sv').onclick=()=>saveTo('services',{list:rows('svc')},'#se');
+  $('#bv').onclick=()=>saveTo('barbers',{list:rows('bar')},'#be');
+  $('#pv').onclick=async()=>{
+    const b={};if($('#po').value)b.owner=$('#po').value;if($('#ps').value)b.staff=$('#ps').value;if($('#pd')&&$('#pd').checked)b.staff='';
+    if(!Object.keys(b).length){$('#pe').textContent=t('nochg');return}
+    const {ok,j}=await api('pins',b);if(!ok){$('#pe').textContent=j.error;return}
+    tok=j.token;store.set('tok:'+SLUG,tok);load(true);flash();
+  };
+  $$('[data-c]').forEach(b=>b.onclick=()=>{const i=b.previousElementSibling;i.select();try{navigator.clipboard.writeText(i.value)}catch(e){document.execCommand('copy')}b.textContent='✔'});
+  $('#rs').onclick=()=>{if(confirm(t('resetQ')))act('reset')};
+}
+// ---------------- alert: a client took a turn online / booked ----------------
+// Rings while this app is open on the screen (the salon phone or tablet at the counter).
+let seen=null,seenAp=null,actx=null,mute=store.get('mute:'+SLUG)==='1';
+const unlockAudio=()=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume()}catch(e){}};
+document.addEventListener('click',unlockAudio,true);document.addEventListener('touchstart',unlockAudio,true);
+function ring(){
+  try{navigator.vibrate&&navigator.vibrate([300,150,300,150,300])}catch(e){}
+  if(mute||!actx)return;
+  try{[0,0.22,0.44].forEach((d,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='sine';o.frequency.value=i===1?1175:880;
+    g.gain.setValueAtTime(0.0001,actx.currentTime+d);g.gain.exponentialRampToValueAtTime(0.5,actx.currentTime+d+0.02);g.gain.exponentialRampToValueAtTime(0.0001,actx.currentTime+d+0.2);
+    o.connect(g).connect(actx.destination);o.start(actx.currentTime+d);o.stop(actx.currentTime+d+0.22)})}catch(e){}
+}
+function banner(txt){const d=document.createElement('div');d.className='alert';d.style.cssText='position:fixed;top:10px;left:10px;right:10px;max-width:520px;margin:auto;z-index:20;background:#0d2b1c;border:2px solid #3ddc84;color:#5ef0a0;padding:14px;border-radius:14px;font-size:17px;font-weight:800;text-align:center;box-shadow:0 8px 30px #000a';d.textContent=txt;d.onclick=()=>d.remove();document.body.append(d);setTimeout(()=>d.remove(),9000)}
+function notifyNew(j){
+  const ids=new Set((j.waiting||[]).concat(j.serving||[]).map(x=>x.id)),aps=new Set((j.appts||[]).map(a=>a.id));
+  if(seen){
+    const fresh=(j.waiting||[]).filter(x=>!seen.has(x.id)&&x.src==='web');
+    const freshAp=(j.appts||[]).filter(a=>!seenAp.has(a.id)&&a.st==='booked');
+    fresh.forEach(x=>banner(t('nNew',x.no,x.name)));
+    freshAp.forEach(a=>banner(t('nAppt',a.name,(a.day===j.day?'':dLabel(a.day)+' ')+a.time)));
+    if(fresh.length||freshAp.length)ring();
+  }
+  seen=ids;seenAp=aps;
+}
+// Push (Firebase) inside the Android app: rings even when the phone is locked or the app is closed.
+let pushDone=false;
+async function pushInit(){
+  const PN=window.Capacitor&&Capacitor.Plugins&&Capacitor.Plugins.PushNotifications;
+  if(!PN||!(SALON.push||(window.APP&&APP.push))||pushDone)return;pushDone=true;
+  try{
+    let p=await PN.checkPermissions();if(p.receive!=='granted')p=await PN.requestPermissions();if(p.receive!=='granted')return;
+    try{await PN.createChannel({id:'turns',name:t('nChan'),description:t('nChan'),importance:5,visibility:1,vibration:true,lights:true})}catch(e){}
+    await PN.addListener('registration',r=>{if(r&&r.value&&store.get('ptok:'+SLUG)!==r.value+LG)api('pushreg',{token:r.value,lang:LG}).then(x=>{if(x.ok)store.set('ptok:'+SLUG,r.value+LG)})});
+    await PN.addListener('pushNotificationActionPerformed',()=>{tab='q';load(true)});
+    await PN.addListener('pushNotificationReceived',()=>load(true)); // app open: the in-app ring + banner shows it
+    await PN.register();
+  }catch(e){console.log('push',e)}
+}
+function sndBtn(){$('#snd').textContent=mute?t('nOff'):t('nOn')}
+$('#snd').onclick=()=>{mute=!mute;store.set('mute:'+SLUG,mute?'1':null);sndBtn();if(!mute){unlockAudio();ring()}};
+function flash(){const d=document.createElement('div');d.className='alert';d.style.cssText='position:fixed;bottom:12px;left:12px;right:12px;max-width:500px;margin:auto;z-index:9';d.textContent=t('saved');document.body.append(d);setTimeout(()=>d.remove(),1500)}
+
+setLang(LG);sndBtn();load(true);setInterval(()=>{if(!document.hidden)load(false)},10000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)load(false)});
+</script>
+</body>
+</html>

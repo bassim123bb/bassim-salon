@@ -42,9 +42,9 @@ const $=s=>document.querySelector(s);
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let last={},ac=null,first=true,lg='nl';
 const TX={
- nl:{s1:'📱 Neem je beurt met je telefoon',s2:'Scan de code, vul je naam en nummer in<br>en krijg een WhatsApp als je beurt eraan komt',s3:'Nu aan het wachten',min:'min',free:'Vrij',next:'Volgende',closed:'🔒 online gesloten',none:'Niemand wacht',off:'Tijdelijk geen beurten',say:(n,b)=>'Nummer '+n+(b?', bij '+b:', kom maar'),voice:'nl-BE',hours:'Vandaag open',pause:'☕ Even pauze tot',ppl:'pers.',appt:'📅'},
- fr:{s1:'📱 Prenez votre tour avec votre téléphone',s2:'Scannez le code, entrez votre nom et numéro<br>et recevez un WhatsApp quand votre tour approche',s3:'En attente',min:'min',free:'Libre',next:'Suivants',closed:'🔒 en ligne fermé',none:'Personne n’attend',off:'Service temporairement arrêté',say:(n,b)=>'Numéro '+n+(b?', chez '+b:', c’est à vous'),voice:'fr-BE',hours:'Ouvert aujourd’hui',pause:'☕ Petite pause jusqu’à',ppl:'pers.',appt:'📅'},
- ar:{s1:'📱 خود الدور من التيليفون',s2:'سكاني الكود، كتب سميتك ونمرتك،<br>وغادي توصلك رسالة ملي يقرب دورك',s3:'دابا كيتسناو',min:'د',free:'خاوي',next:'اللي جايين',closed:'🔒 الدور أونلاين مسدود',none:'ما كاين حد كيتسنى',off:'الخدمة متوقفة مؤقتا',say:(n,b)=>'النمرة '+n+(b?'، عند '+b:'، تفضل'),voice:'ar-MA',hours:'أوقات اليوم',pause:'☕ استراحة حتى',ppl:'أشخاص',appt:'📅'}};
+ nl:{s1:'📱 Neem je beurt met je telefoon',s2:'Scan de code, vul je naam en nummer in<br>en krijg een WhatsApp als je beurt eraan komt',s3:'Nu aan het wachten',min:'min',free:'Vrij',next:'Volgende',closed:'🔒 online gesloten',none:'Niemand wacht',off:'Tijdelijk geen beurten',say:(n,b)=>'Nummer '+n+(b?', bij '+b:', kom maar'),voice:'nl-BE',hours:'Vandaag open',pause:'☕ Even pauze tot',out:'🚶 Terug om',soon:'🚶 Zo terug',ppl:'pers.',appt:'📅'},
+ fr:{s1:'📱 Prenez votre tour avec votre téléphone',s2:'Scannez le code, entrez votre nom et numéro<br>et recevez un WhatsApp quand votre tour approche',s3:'En attente',min:'min',free:'Libre',next:'Suivants',closed:'🔒 en ligne fermé',none:'Personne n’attend',off:'Service temporairement arrêté',say:(n,b)=>'Numéro '+n+(b?', chez '+b:', c’est à vous'),voice:'fr-BE',hours:'Ouvert aujourd’hui',pause:'☕ Petite pause jusqu’à',out:'🚶 De retour à',soon:'🚶 De retour bientôt',ppl:'pers.',appt:'📅'},
+ ar:{s1:'📱 خود الدور من التيليفون',s2:'سكاني الكود، كتب سميتك ونمرتك،<br>وغادي توصلك رسالة ملي يقرب دورك',s3:'دابا كيتسناو',min:'د',free:'خاوي',next:'اللي جايين',closed:'🔒 الدور أونلاين مسدود',none:'ما كاين حد كيتسنى',off:'الخدمة متوقفة مؤقتا',say:(n,b)=>'النمرة '+n+(b?'، عند '+b:'، تفضل'),voice:'ar-MA',hours:'أوقات اليوم',pause:'☕ استراحة حتى',out:'🚶 غادي نرجعو على',soon:'🚶 غادي نرجعو من بعد شوية',ppl:'أشخاص',appt:'📅'}};
 let X=TX.nl;
 function beep(){if(!ac)return;[0,.25].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?660:880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.4);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.4)})}
 function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=X.voice;speechSynthesis.speak(u)}catch(e){}}
@@ -54,7 +54,7 @@ async function load(){
   let j;try{j=await (await sfetch(API+'/board')).json()}catch(e){return}
   if(j.lang!==lg||first){lg=j.lang||'nl';X=TX[lg]||TX.nl;document.documentElement.lang=lg;document.documentElement.dir=lg==='ar'?'rtl':'ltr';$('#s1').textContent=X.s1;$('#s2').innerHTML=X.s2;$('#s3').textContent=X.s3}
   $('#nm').innerHTML='<img src="icons/icon-192.png" style="height:3.4vw;vertical-align:middle;border-radius:.8vw;margin:0 .6vw"> '+esc(j.name);document.title=j.name;
-  $('#wt').textContent=j.waiting+(j.newWait!=null?' · ± '+j.newWait+' '+X.min:'');$('#s4').textContent=j.pause?X.pause+' '+j.pause.untilHm:'🕒 '+X.hours+': '+j.hours;
+  $('#wt').textContent=j.waiting+(j.newWait!=null?' · ± '+j.newWait+' '+X.min:'');$('#s4').textContent=j.pause?(j.pause.open?X.soon:(j.pause.why==='out'?X.out:X.pause)+' '+j.pause.untilHm):'🕒 '+X.hours+': '+j.hours;
   if(!j.live){$('#main').innerHTML='<div class="off">'+X.off+'</div>';return}
   const called=[];
   let h=`<div class="chairs">${j.barbers.map(b=>{

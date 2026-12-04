@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head><!--salon-app--><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bassim Salon — TV</title>
+<style>:root{color-scheme:dark;--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--tx:#f2f3f5;--mut:#9aa3b2;--ac:#e8b04a;--ok:#3ecf8e;--bad:#ef6a6a;--in:#11141a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+a{color:var(--ac)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:8px 0 14px}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;margin:6px 0}
+textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;font-size:14px;margin:6px 0;resize:vertical}
+input[type=checkbox]{width:auto;margin:0;accent-color:var(--ac);transform:scale(1.3)}
+button{padding:12px;border-radius:10px;border:0;background:var(--ac);color:#1b1405;font:inherit;font-weight:800;width:100%;cursor:pointer}
+button:disabled{opacity:.5}
+button.s{background:var(--in);color:var(--tx);border:1px solid var(--line);width:auto;padding:7px 11px;font-size:13px;font-weight:700}
+button.g{background:var(--ok);color:#06210f}
+a.wab{display:block;text-align:center;text-decoration:none;background:#25d366;color:#04230f;font-weight:800;border-radius:10px;padding:13px;margin-top:10px}
+a.wab.s{display:inline-block;margin:0;padding:7px 11px;font-size:13px}
+button.r{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.big{font-size:18px;padding:16px}
+.mut{color:var(--mut);font-size:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;color:var(--mut)}
+.alert{background:rgba(62,207,142,.15);border:1px solid var(--ok);color:var(--ok);padding:12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
+.warn{background:#3a2b10;border:1px solid var(--ac);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.bad{background:#3a1515;border:1px solid var(--bad);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{flex:1 1 auto;min-width:30%;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--in);cursor:pointer;text-align:center;font-size:14px}
+.chip small{display:block;color:var(--mut);font-size:11px}
+.chip.on{border-color:var(--ac);background:rgba(232,176,74,.12)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:9px 6px;font-size:14px}
+.tabs button.on{color:#1b1405;background:var(--ac);border-color:var(--ac)}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--in)}
+.q.srv{border-color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:8px 0}
+.tile{background:var(--in);border-radius:12px;padding:10px;text-align:center}
+.tile b{display:block;font-size:22px}.tile span{color:var(--mut);font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px;direction:ltr}
+.bars div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div.z{background:var(--line)}
+.axis{display:flex;gap:3px;direction:ltr}.axis span{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:600;font-size:12px}
+.ed{display:grid;gap:6px;align-items:center;margin-top:6px}
+.ed input{margin:0;padding:9px}
+.ed.svc{grid-template-columns:1fr 62px 54px 26px 26px 28px}
+details.card summary{cursor:pointer;list-style:none}details.card summary::before{content:"▸ "}details[open].card summary::before{content:"▾ "}
+.ed.bar{grid-template-columns:1fr 28px 30px}
+.x{background:transparent;color:var(--bad);border:0;padding:4px;font-size:18px;width:auto}
+.copy{display:flex;gap:6px;align-items:center}.copy input{direction:ltr;font-size:13px;margin:3px 0}
+</style>
+<link rel="icon" href="icons/icon-192.png">
+<style>
+html,body{height:100%;overflow:hidden}
+body{font-size:1.6vw}
+.tv{display:grid;grid-template-columns:1fr 26vw;gap:2vw;height:100%;padding:2vw}
+.hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5vw}
+.hd h1{font-size:3vw;margin:0}.clock{font-size:3vw;font-weight:800;color:var(--mut);direction:ltr}
+.chairs{display:grid;grid-template-columns:repeat(auto-fit,minmax(18vw,1fr));gap:1.5vw;margin-bottom:2vw}
+.chair{background:var(--card);border:2px solid var(--line);border-radius:1.5vw;padding:1.5vw;text-align:center;transition:.3s}
+.chair.flash{border-color:var(--ok);box-shadow:0 0 3vw rgba(62,207,142,.5)}
+.chair .n{font-size:7vw;font-weight:900;color:var(--ac);line-height:1.1}
+.chair .who{font-size:2vw;font-weight:700}.chair .bn{color:var(--mut);font-size:1.6vw}
+.next{background:var(--card);border-radius:1.5vw;padding:1.5vw}
+.next h2{font-size:2vw;color:var(--mut);margin:0 0 1vw}
+.nx{display:grid;grid-template-columns:repeat(4,1fr);gap:1vw}
+.nx div{background:var(--in);border-radius:1vw;padding:1vw;text-align:center}
+.nx b{display:block;font-size:3.4vw;color:var(--tx);line-height:1.1}.nx span{color:var(--mut);font-size:1.4vw}
+.side{background:#fff;color:#111;border-radius:1.5vw;padding:2vw;text-align:center;display:flex;flex-direction:column;justify-content:center}
+.side img{width:100%;image-rendering:pixelated}
+.side h2{font-size:2.2vw;margin:0 0 1vw}.side p{margin:.5vw 0;font-size:1.6vw}.side .w{font-size:2.6vw;font-weight:900}
+#go{position:fixed;inset:0;background:rgba(0,0,0,.85);display:flex;align-items:center;justify-content:center;flex-direction:column;cursor:pointer;font-size:2.5vw;z-index:9}
+.off{font-size:3vw;text-align:center;margin-top:10vw}
+</style>
+<script>// Generated from salons/bassim-salon/salon.json — do not edit, run build-salon again.
+window.SALON={"name":"Bassim Salon","slug":"bassim-salon","publicUrl":"https://bassim123bb.github.io/bassim-salon","lang":"nl","ownerLang":"ar","api":"https://oubesueywvaiqfvoahgp.supabase.co/functions/v1/api","key":"sb_publishable_OloESKgA9qf5WvCASDA_Wg_Cdd28B8i","colors":{"accent":"#e8b04a","background":"#0f1115"}};
+window.sfetch=(u,o)=>{o=o||{};const h=Object.assign({},o.headers||{});if(SALON.key)h.apikey=SALON.key;return fetch(u,Object.assign({},o,{headers:h}))};
+(function(){const r=document.documentElement.style,c=SALON.colors||{};if(c.accent)r.setProperty('--ac',c.accent);if(c.background)r.setProperty('--bg',c.background)})();
+// Inside the Android app, links to other sites (wa.me, the salon page) open in WhatsApp / the browser.
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.Capacitor)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin===location.origin)return;e.preventDefault();location.href=u.href},true);
+</script>
+</head>
+<body>
+<div id="go"><div>📺 كليكي هنا باش تبدا الشاشة · Klik om te starten</div><div class="mut" style="font-size:1.5vw">(كيتفعل الصوت والشاشة الكاملة)</div></div>
+<div class="tv">
+  <div><div class="hd"><h1 id="nm">✂️</h1><div class="clock" id="ck"></div></div><div id="main"></div></div>
+  <div class="side"><h2 id="s1"></h2><img src="qr.svg" alt="QR"><p id="s2"></p><p id="s3"></p><div class="w" id="wt">—</div><p id="s4" style="color:#666"></p></div>
+</div>
+<script>
+const API=SALON.api+'/s/'+SALON.slug;
+const $=s=>document.querySelector(s);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let last={},ac=null,first=true,lg='nl';
+const TX={
+ nl:{s1:'📱 Neem je beurt met je telefoon',s2:'Scan de code, vul je naam en nummer in<br>en krijg een WhatsApp als je beurt eraan komt',s3:'Nu aan het wachten',min:'min',free:'Vrij',next:'Volgende',closed:'🔒 online gesloten',none:'Niemand wacht',off:'Tijdelijk geen beurten',say:(n,b)=>'Nummer '+n+(b?', bij '+b:', kom maar'),voice:'nl-BE',hours:'Vandaag open',pause:'☕ Even pauze tot',out:'🚶 Terug om',soon:'🚶 Zo terug',ppl:'pers.',appt:'📅'},
+ fr:{s1:'📱 Prenez votre tour avec votre téléphone',s2:'Scannez le code, entrez votre nom et numéro<br>et recevez un WhatsApp quand votre tour approche',s3:'En attente',min:'min',free:'Libre',next:'Suivants',closed:'🔒 en ligne fermé',none:'Personne n’attend',off:'Service temporairement arrêté',say:(n,b)=>'Numéro '+n+(b?', chez '+b:', c’est à vous'),voice:'fr-BE',hours:'Ouvert aujourd’hui',pause:'☕ Petite pause jusqu’à',out:'🚶 De retour à',soon:'🚶 De retour bientôt',ppl:'pers.',appt:'📅'},
+ ar:{s1:'📱 خود الدور من التيليفون',s2:'سكاني الكود، كتب سميتك ونمرتك،<br>وغادي توصلك رسالة ملي يقرب دورك',s3:'دابا كيتسناو',min:'د',free:'خاوي',next:'اللي جايين',closed:'🔒 الدور أونلاين مسدود',none:'ما كاين حد كيتسنى',off:'الخدمة متوقفة مؤقتا',say:(n,b)=>'النمرة '+n+(b?'، عند '+b:'، تفضل'),voice:'ar-MA',hours:'أوقات اليوم',pause:'☕ استراحة حتى',out:'🚶 غادي نرجعو على',soon:'🚶 غادي نرجعو من بعد شوية',ppl:'أشخاص',appt:'📅'}};
+let X=TX.nl;
+function beep(){if(!ac)return;[0,.25].forEach((d,i)=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=i?660:880;o.connect(g);g.connect(ac.destination);g.gain.setValueAtTime(.3,ac.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d+.4);o.start(ac.currentTime+d);o.stop(ac.currentTime+d+.4)})}
+function say(t){try{const u=new SpeechSynthesisUtterance(t);u.lang=X.voice;speechSynthesis.speak(u)}catch(e){}}
+$('#go').onclick=async()=>{$('#go').remove();try{ac=new AudioContext()}catch(e){}try{await document.documentElement.requestFullscreen()}catch(e){}try{await navigator.wakeLock.request('screen')}catch(e){}};
+setInterval(()=>{$('#ck').textContent=new Date().toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'})},1000);
+async function load(){
+  let j;try{j=await (await sfetch(API+'/board')).json()}catch(e){return}
+  if(j.lang!==lg||first){lg=j.lang||'nl';X=TX[lg]||TX.nl;document.documentElement.lang=lg;document.documentElement.dir=lg==='ar'?'rtl':'ltr';$('#s1').textContent=X.s1;$('#s2').innerHTML=X.s2;$('#s3').textContent=X.s3}
+  $('#nm').innerHTML='<img src="icons/icon-192.png" style="height:3.4vw;vertical-align:middle;border-radius:.8vw;margin:0 .6vw"> '+esc(j.name);document.title=j.name;
+  $('#wt').textContent=j.waiting+(j.newWait!=null?' · ± '+j.newWait+' '+X.min:'');$('#s4').textContent=j.pause?(j.pause.open?X.soon:(j.pause.why==='out'?X.out:X.pause)+' '+j.pause.untilHm):'🕒 '+X.hours+': '+j.hours;
+  if(!j.live){$('#main').innerHTML='<div class="off">'+X.off+'</div>';return}
+  const called=[];
+  let h=`<div class="chairs">${j.barbers.map(b=>{
+    const s=b.serving,k=s?s.no:null,isNew=!first&&k&&last[b.id]!==k;if(isNew)called.push({no:k,b:b.name});last[b.id]=k;
+    return `<div class="chair${isNew?' flash':''}"><div class="bn">${esc(b.name)}</div>${s?`<div class="n">${s.no}</div><div class="who">${esc(s.name)}${s.people>1?' · 👥'+s.people:''}</div>`:'<div class="n" style="color:var(--line)">—</div><div class="who mut">'+X.free+'</div>'}</div>`}).join('')}</div>`;
+  h+=`<div class="next"><h2>${X.next} ${j.open?'':'· '+X.closed}</h2><div class="nx">${j.next.map(t=>`<div><b>${t.no}</b><span>${t.appt?X.appt+' ':''}${esc(t.name)}${t.people>1?' · 👥'+t.people:''}${t.barber&&j.barbers.length>1?' · '+esc(t.barber):''}</span></div>`).join('')||'<span class="mut">'+X.none+'</span>'}</div></div>`;
+  $('#main').innerHTML=h;first=false;
+  if(called.length){beep();called.forEach(c=>say(X.say(c.no,j.barbers.length>1?c.b:'')));setTimeout(()=>document.querySelectorAll('.flash').forEach(e=>e.classList.remove('flash')),6000)}
+}
+load();setInterval(load,10000);
+</script>
+</body>
+</html>

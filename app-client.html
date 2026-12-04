@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="nl" dir="ltr">
+<head><!--salon-app--><meta name="robots" content="noindex">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bassim Salon</title>
+<style>:root{color-scheme:dark;--bg:#0f1115;--card:#1a1d24;--line:#2a2f3a;--tx:#f2f3f5;--mut:#9aa3b2;--ac:#e8b04a;--ok:#3ecf8e;--bad:#ef6a6a;--in:#11141a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,"Segoe UI",Tahoma,sans-serif;line-height:1.6}
+a{color:var(--ac)}
+.wrap{max-width:520px;margin:0 auto;padding:14px}
+h1{font-size:21px;margin:8px 0 14px}h2{font-size:16px;margin:0 0 8px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+input,select{width:100%;padding:12px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;margin:6px 0}
+textarea{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);background:var(--in);color:var(--tx);font:inherit;font-size:14px;margin:6px 0;resize:vertical}
+input[type=checkbox]{width:auto;margin:0;accent-color:var(--ac);transform:scale(1.3)}
+button{padding:12px;border-radius:10px;border:0;background:var(--ac);color:#1b1405;font:inherit;font-weight:800;width:100%;cursor:pointer}
+button:disabled{opacity:.5}
+button.s{background:var(--in);color:var(--tx);border:1px solid var(--line);width:auto;padding:7px 11px;font-size:13px;font-weight:700}
+button.g{background:var(--ok);color:#06210f}
+a.wab{display:block;text-align:center;text-decoration:none;background:#25d366;color:#04230f;font-weight:800;border-radius:10px;padding:13px;margin-top:10px}
+a.wab.s{display:inline-block;margin:0;padding:7px 11px;font-size:13px}
+button.r{background:transparent;color:var(--bad);border:1px solid var(--bad)}
+button.big{font-size:18px;padding:16px}
+.mut{color:var(--mut);font-size:12px}
+.err{color:var(--bad);font-size:13px;min-height:18px}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+label{font-size:12px;color:var(--mut)}
+.alert{background:rgba(62,207,142,.15);border:1px solid var(--ok);color:var(--ok);padding:12px;border-radius:12px;font-weight:800;margin-bottom:12px;text-align:center}
+.warn{background:#3a2b10;border:1px solid var(--ac);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.bad{background:#3a1515;border:1px solid var(--bad);padding:9px 11px;border-radius:10px;font-size:13px;margin-bottom:10px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0}
+.chip{flex:1 1 auto;min-width:30%;padding:9px 10px;border-radius:12px;border:1px solid var(--line);background:var(--in);cursor:pointer;text-align:center;font-size:14px}
+.chip small{display:block;color:var(--mut);font-size:11px}
+.chip.on{border-color:var(--ac);background:rgba(232,176,74,.12)}
+.tabs{display:flex;gap:6px;margin-bottom:12px}
+.tabs button{background:var(--card);color:var(--mut);border:1px solid var(--line);padding:9px 6px;font-size:14px}
+.tabs button.on{color:#1b1405;background:var(--ac);border-color:var(--ac)}
+.q{border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:8px;background:var(--in)}
+.q.srv{border-color:var(--ok)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(100px,1fr));gap:8px;margin:8px 0}
+.tile{background:var(--in);border-radius:12px;padding:10px;text-align:center}
+.tile b{display:block;font-size:22px}.tile span{color:var(--mut);font-size:12px}
+.bars{display:flex;align-items:flex-end;gap:3px;height:110px;margin-top:8px;direction:ltr}
+.bars div{flex:1;background:var(--ac);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+.bars div.z{background:var(--line)}
+.axis{display:flex;gap:3px;direction:ltr}.axis span{flex:1;text-align:center;font-size:10px;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:6px 4px;border-bottom:1px solid var(--line);text-align:right}th{color:var(--mut);font-weight:600;font-size:12px}
+.ed{display:grid;gap:6px;align-items:center;margin-top:6px}
+.ed input{margin:0;padding:9px}
+.ed.svc{grid-template-columns:1fr 62px 54px 26px 26px 28px}
+details.card summary{cursor:pointer;list-style:none}details.card summary::before{content:"▸ "}details[open].card summary::before{content:"▾ "}
+.ed.bar{grid-template-columns:1fr 28px 30px}
+.x{background:transparent;color:var(--bad);border:0;padding:4px;font-size:18px;width:auto}
+.copy{display:flex;gap:6px;align-items:center}.copy input{direction:ltr;font-size:13px;margin:3px 0}
+</style>
+<style>
+.wrap{max-width:460px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:6px 0 12px}
+.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px}
+.brand h1{margin:0;font-size:20px}.brand small{display:block;color:var(--mut);font-size:12px;font-weight:400}
+.lang{display:flex;gap:4px}.lang button{width:auto;padding:5px 9px;font-size:12px;background:var(--in);color:var(--mut);border:1px solid var(--line)}
+.lang button.on{background:var(--ac);color:#1b1405;border-color:var(--ac)}
+.big{font-size:64px;font-weight:800;color:var(--ac);line-height:1}.c{text-align:center}
+.note{background:var(--in);border:1px solid var(--line);border-radius:12px;padding:10px;font-size:13px;margin-top:10px;text-align:start}
+.note.ok{border-color:var(--ok);color:var(--ok)}
+.mode{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
+.mode button{background:var(--card);color:var(--tx);border:1px solid var(--line);padding:12px 6px}
+.mode button.on{background:var(--ac);color:#1b1405;border-color:var(--ac)}
+.who{border:1px solid var(--line);border-radius:12px;padding:8px 10px;margin-top:8px;background:var(--in)}
+.who .hd{display:flex;justify-content:space-between;align-items:center;font-weight:700;font-size:14px}
+.who select{margin:6px 0 0}
+.add{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}
+.add button{background:var(--in);color:var(--tx);border:1px dashed var(--ac);font-size:14px;padding:10px}
+.sum{display:flex;justify-content:space-between;background:rgba(232,176,74,.1);border:1px solid var(--ac);border-radius:12px;padding:10px;margin:10px 0;font-weight:700;font-size:14px}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px;margin:6px 0}
+.days div{flex:0 0 auto;min-width:62px;text-align:center;padding:8px 6px;border-radius:12px;border:1px solid var(--line);background:var(--in);cursor:pointer;font-size:12px}
+.days div b{display:block;font-size:18px}.days div.on{border-color:var(--ac);background:rgba(232,176,74,.15)}.days div.off{opacity:.35;cursor:default}
+.slots{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:6px 0}
+.slots div{text-align:center;padding:9px 0;border-radius:10px;border:1px solid var(--line);background:var(--in);cursor:pointer;font-weight:700;direction:ltr}
+.slots div.on{border-color:var(--ac);background:var(--ac);color:#1b1405}
+.hrs{width:100%;font-size:13px}.hrs td{border:0;padding:2px 0;text-align:start}.hrs td+td{text-align:end;direction:ltr}.hrs tr.now td{color:var(--ac);font-weight:800}
+.pf{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;margin-bottom:12px}
+.pf .cov{width:100%;height:140px;object-fit:cover;display:block}.pf .in{padding:12px 14px;display:flex;gap:12px;align-items:center}
+.pf .av{width:64px;height:64px;border-radius:50%;object-fit:cover;border:3px solid var(--card);flex:none}.pf .cov+.in .av{margin-top:-38px}
+.pf b{display:block;font-size:18px;line-height:1.3}.pf .in .mut{font-size:13px}
+.lk{display:flex;gap:6px;padding:0 10px 12px;flex-wrap:wrap}
+.lk a{flex:1 1 56px;max-width:96px;min-height:54px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;text-decoration:none;color:var(--tx);background:var(--in);border:1px solid var(--line);border-radius:12px;font-size:11px;padding:6px 2px}
+.fol .lk{justify-content:center}.fol .lk a{flex:0 1 110px}.lk svg{width:22px;height:22px;color:var(--ac)}
+.gal{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}.gal img{width:130px;height:130px;object-fit:cover;border-radius:12px;flex:none;cursor:pointer}
+.zoom{position:fixed;inset:0;background:rgba(0,0,0,.92);display:flex;align-items:center;justify-content:center;z-index:30;padding:10px}.zoom img{max-width:100%;max-height:100%;border-radius:10px}
+.bb{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-weight:700;min-height:48px}
+.bb.on{border-color:var(--ac);background:rgba(232,176,74,.13)}.bb i{width:11px;height:11px;border-radius:50%;background:var(--mut);flex:none}
+.bb i.g{background:var(--ok)}.bb i.y{background:var(--ac)}.bb i.r{background:var(--bad)}.bb span{flex:1}.bb small{color:var(--mut);font-weight:400;font-size:13px}
+.badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:800}
+.badge.ok{background:rgba(62,207,142,.15);color:var(--ok)}.badge.no{background:rgba(239,106,106,.15);color:var(--bad)}
+</style>
+<meta name="theme-color" content="#0f1115">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<script>// Generated from salons/bassim-salon/salon.json — do not edit, run build-salon again.
+window.SALON={"name":"Bassim Salon","slug":"bassim-salon","publicUrl":"https://bassim123bb.github.io/bassim-salon","lang":"nl","ownerLang":"ar","api":"https://oubesueywvaiqfvoahgp.supabase.co/functions/v1/api","key":"sb_publishable_OloESKgA9qf5WvCASDA_Wg_Cdd28B8i","colors":{"accent":"#e8b04a","background":"#0f1115"}};
+window.sfetch=(u,o)=>{o=o||{};const h=Object.assign({},o.headers||{});if(SALON.key)h.apikey=SALON.key;return fetch(u,Object.assign({},o,{headers:h}))};
+(function(){const r=document.documentElement.style,c=SALON.colors||{};if(c.accent)r.setProperty('--ac',c.accent);if(c.background)r.setProperty('--bg',c.background)})();
+// Inside the Android app, links to other sites (wa.me, the salon page) open in WhatsApp / the browser.
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('a[href]');if(!a||!window.Capacitor)return;let u;try{u=new URL(a.href,location.href)}catch(x){return}if(u.origin===location.origin)return;e.preventDefault();location.href=u.href},true);
+</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><div class="brand"><img id="logo" src="icons/icon-192.png" alt=""><h1 id="salon">Bassim Salon<small id="sub"></small></h1></div>
+    <div class="lang"><button data-l="nl">NL</button><button data-l="fr">FR</button><button data-l="ar">ع</button></div></div>
+  <div id="view"></div>
+</div>
+<script>
+const SLUG=SALON.slug,API=SALON.api+'/s/'+SLUG,KEY='tk:'+SLUG,AKEY='ap:'+SLUG;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store={get:k=>{try{return localStorage.getItem(k)}catch(e){return null}},set:(k,v)=>{try{v==null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){}}};
+
+// ---------------- texts ----------------
+const T={
+nl:{sub:'Neem je beurt van thuis',join:'🚶 Nu aanschuiven',book:'📅 Afspraak maken',waiting:'Nu aan het wachten',ifJoin:'Als je nu aanschuift: ±',name:'Je naam',phone:'Je WhatsApp-nummer',
+ who:'Wie komt er?',me:'Ik',adult:'Volwassene',kid:'Kind',addAdult:'+ Volwassene',addKid:'+ Kind',pers:'pers.',barber:'Kapper',any:'Eender wie (snelst)',
+ go:'Neem mijn beurt',goNote:'Wacht niet in het salon: neem je beurt en doe ondertussen je ding. Je krijgt een WhatsApp-bericht zodra je beurt eraan komt.',
+ day:'Kies een dag',time:'Kies een uur',noSlots:'Geen vrije uren meer op deze dag.',closedDay:'Gesloten',confirm:'Bevestig mijn afspraak',pickTime:'Kies eerst een uur',
+ today:'Vandaag',tomorrow:'Morgen',yourNo:'Jouw nummer',nowNo:'✂️ Nu aan de beurt: nummer',aheadTxt:n=>n===0?'🎉 Jij bent de volgende!':n===1?'Er is nog 1 persoon voor jou.':'Er zijn nog '+n+' personen voor jou.',ahead:'voor jou',wait:'wachttijd',atAbout:'Je bent ongeveer aan de beurt om',
+ near:a=>a?`🔔 Je beurt komt eraan! Nog ${a} voor jou.`:'🔔 Jij bent de volgende!',called:b=>`✂️ Het is jouw beurt! ${b?'Ga naar '+b:'Kom maar binnen'}.`,
+ done:'Bedankt en tot de volgende keer! 🙏',cancelled:'Je beurt is geannuleerd.',newT:'Nieuwe beurt',cancel:'Annuleren',sure:'Ben je zeker dat je wil annuleren?',with:'bij',
+ waNote:'📲 Je krijgt een WhatsApp-bericht wanneer je beurt eraan komt. Je mag deze pagina gerust sluiten.',
+ pushOn:'🔔 Meldingen staan aan: je telefoon laat het ook weten.',pushBtn:'🔔 Zet ook meldingen aan op deze telefoon',
+ iosNote:'📱 iPhone: tik op ⬆️ en dan „Zet op beginscherm” om ook meldingen te krijgen.',
+ apTitle:'📅 Je afspraak',apOk:'✅ Je afspraak is bevestigd!',apCancel:'Afspraak annuleren',apCancelled:'Je afspraak is geannuleerd.',apIn:'Je bent aangemeld, volg je beurt hieronder.',apNoshow:'Deze afspraak is voorbij.',
+ apAt:'om',apNote:'Kom een paar minuten op voorhand. Kan je niet komen? Annuleer dan hier, zo kan iemand anders je plaats nemen.',newAp:'Nieuwe afspraak',
+ pause:h=>'☕ Even pauze tot '+h+'. Je kan wel al je beurt nemen.',pauseOpen:'☕ Even pauze. Je kan wel al je beurt nemen.',out:h=>'🚶 De kapper is even weg en is terug om '+h+'. Je kan wel al je beurt nemen.',outOpen:'🚶 De kapper is even weg en komt straks terug. Je kan wel al je beurt nemen.',
+ place:'Jouw plaats in de rij',numb:'Nummer',direct:b=>'✅ Meteen! Kom maar binnen'+(b?', '+b+' is vrij':'')+'.',route:'Route',callB:'Bellen',photos:'📷 Ons werk',enjoy:'💈 Geniet van je nieuwe kapsel!',follow:'Volg ons:',
+ free:'Vrij, meteen',busy0:'Bezig, niemand wacht',waitN:n=>n+' wacht'+(n>1?'en':''), hours:'🕒 Openingsuren',openNow:'Nu open',closedNow:'Nu gesloten',barbers:n=>`💈 ${n} kapper${n>1?'s':''} vandaag`,
+ save:'📲 Bewaar ons op je telefoon',saveNote:'Zo neem je altijd snel een beurt of een afspraak, zonder de QR-code opnieuw te scannen.',install:'Installeren',
+ iosSave:'Tik onderaan op ⬆️ (Delen) en dan op „Zet op beginscherm”.',androidSave:'Tik op ⋮ in je browser en kies „App installeren” of „Toevoegen aan startscherm”.',
+ now:'nu',min:'min',h:'u',
+ err:{off:'Dit salon neemt tijdelijk geen beurten.',closed:'Het salon neemt nu geen beurten online.',bad:'Controleer je naam en je nummer.',rate:'Te veel pogingen. Probeer later opnieuw.',
+  full:'De wachtrij is vol.',slot:'Dit uur is net genomen. Kies een ander uur.',many:'Je hebt al te veel afspraken.',nobook:'Dit salon neemt geen afspraken.',net:'Geen verbinding. Probeer opnieuw.'},
+ offline:'Dit salon neemt tijdelijk geen beurten. Neem rechtstreeks contact op met het salon.',noOnline:'🔒 Het salon neemt nu geen beurten online. Probeer later opnieuw, of maak een afspraak.'},
+fr:{sub:'Prenez votre tour depuis chez vous',join:'🚶 Prendre un ticket',book:'📅 Prendre rendez-vous',waiting:'En attente',ifJoin:'Si vous venez maintenant : ~',name:'Votre nom',phone:'Votre numéro WhatsApp',
+ who:'Qui vient ?',me:'Moi',adult:'Adulte',kid:'Enfant',addAdult:'+ Adulte',addKid:'+ Enfant',pers:'pers.',barber:'Coiffeur',any:'Peu importe (le plus rapide)',
+ go:'Prendre mon tour',goNote:'N\'attendez plus au salon : prenez votre tour et faites vos courses. Vous recevrez un message WhatsApp quand votre tour approche.',
+ day:'Choisissez un jour',time:'Choisissez une heure',noSlots:'Plus d\'heures libres ce jour-là.',closedDay:'Fermé',confirm:'Confirmer mon rendez-vous',pickTime:'Choisissez d\'abord une heure',
+ today:'Aujourd\'hui',tomorrow:'Demain',yourNo:'Votre numéro',nowNo:'✂️ En ce moment : numéro',aheadTxt:n=>n===0?'🎉 Vous êtes le prochain !':n===1?'Encore 1 personne avant vous.':'Encore '+n+' personnes avant vous.',ahead:'avant vous',wait:'attente',atAbout:'Votre tour vers',
+ near:a=>a?`🔔 Votre tour approche ! Encore ${a} avant vous.`:'🔔 Vous êtes le prochain !',called:b=>`✂️ C'est votre tour ! ${b?'Allez chez '+b:'Entrez'}.`,
+ done:'Merci et à bientôt ! 🙏',cancelled:'Votre tour a été annulé.',newT:'Nouveau ticket',cancel:'Annuler',sure:'Voulez-vous vraiment annuler ?',with:'avec',
+ waNote:'📲 Vous recevrez un message WhatsApp quand votre tour approche. Vous pouvez fermer cette page.',
+ pushOn:'🔔 Notifications activées sur ce téléphone.',pushBtn:'🔔 Activer aussi les notifications sur ce téléphone',
+ iosNote:'📱 iPhone : touchez ⬆️ puis « Sur l\'écran d\'accueil » pour recevoir aussi les notifications.',
+ apTitle:'📅 Votre rendez-vous',apOk:'✅ Votre rendez-vous est confirmé !',apCancel:'Annuler le rendez-vous',apCancelled:'Votre rendez-vous a été annulé.',apIn:'Vous êtes enregistré, suivez votre tour ci-dessous.',apNoshow:'Ce rendez-vous est passé.',
+ apAt:'à',apNote:'Venez quelques minutes en avance. Vous ne pouvez pas venir ? Annulez ici pour libérer la place.',newAp:'Nouveau rendez-vous',
+ pause:h=>'☕ Petite pause jusqu’à '+h+'. Vous pouvez déjà prendre votre tour.',pauseOpen:'☕ Petite pause. Vous pouvez déjà prendre votre tour.',out:h=>'🚶 Le coiffeur s’est absenté, il revient à '+h+'. Vous pouvez déjà prendre votre tour.',outOpen:'🚶 Le coiffeur s’est absenté et revient bientôt. Vous pouvez déjà prendre votre tour.',
+ place:'Votre place dans la file',numb:'Numéro',direct:b=>'✅ Tout de suite ! Entrez'+(b?', '+b+' est libre':'')+'.',route:'Itinéraire',callB:'Appeler',photos:'📷 Nos coupes',enjoy:'💈 Profitez bien de votre nouvelle coupe !',follow:'Suivez-nous :',
+ free:'Libre, tout de suite',busy0:'Occupé, personne n’attend',waitN:n=>n+' en attente', hours:'🕒 Horaires',openNow:'Ouvert',closedNow:'Fermé',barbers:n=>`💈 ${n} coiffeur${n>1?'s':''} aujourd'hui`,
+ save:'📲 Gardez-nous sur votre téléphone',saveNote:'Prenez un ticket ou un rendez-vous en un clic, sans rescanner le QR code.',install:'Installer',
+ iosSave:'Touchez ⬆️ (Partager) puis « Sur l\'écran d\'accueil ».',androidSave:'Touchez ⋮ dans le navigateur puis « Installer l\'application » ou « Ajouter à l\'écran d\'accueil ».',
+ now:'maintenant',min:'min',h:'h',
+ err:{off:'Ce salon ne prend pas de tickets pour le moment.',closed:'Le salon ne prend pas de tickets en ligne maintenant.',bad:'Vérifiez votre nom et votre numéro.',rate:'Trop d\'essais. Réessayez plus tard.',
+  full:'La file est complète.',slot:'Cette heure vient d\'être prise. Choisissez-en une autre.',many:'Vous avez déjà trop de rendez-vous.',nobook:'Ce salon ne prend pas de rendez-vous.',net:'Pas de connexion. Réessayez.'},
+ offline:'Ce salon ne prend pas de tickets pour le moment. Contactez directement le salon.',noOnline:'🔒 Le salon ne prend pas de tickets en ligne maintenant. Réessayez plus tard ou prenez rendez-vous.'},
+ar:{sub:'خود الدور ديالك من الدار',join:'🚶 خود الدور دابا',book:'📅 خود موعد',waiting:'كيتسناو دابا',ifJoin:'إلا دخلتي دابا تقريبا',name:'سميتك',phone:'نمرة الواتساب ديالك',
+ who:'شكون جاي؟',me:'أنا',adult:'واحد كبير',kid:'طفل صغير',addAdult:'+ واحد كبير',addKid:'+ طفل صغير',pers:'أشخاص',barber:'الحلاق',any:'أي واحد (الأسرع)',
+ go:'خود الدور',goNote:'ما تبقاش تسنى فالصالون: خود الدور ومشي دير شغالك. غادي توصلك رسالة فالواتساب ملي يقرب دورك.',
+ day:'ختار النهار',time:'ختار الساعة',noSlots:'ما بقاش وقت خاوي فهاد النهار.',closedDay:'مسدود',confirm:'أكد الموعد',pickTime:'ختار الساعة الأول',
+ today:'اليوم',tomorrow:'غدا',yourNo:'نمرة الدور ديالك',nowNo:'✂️ دابا عند الحلاق: النمرة',aheadTxt:n=>n===0?'🎉 نتا اللي جاي!':n===1?'بقا قدامك شخص واحد.':'بقاو قدامك '+n+' ديال الناس.',ahead:'قدامك',wait:'تسنى تقريبا',atAbout:'دورك تقريبا على الساعة',
+ near:a=>a?`🔔 قرب دورك! بقاو قدامك ${a} غير.`:'🔔 نتا اللي جاي!',called:b=>`✂️ جا دورك دابا! ${b?'سير عند '+b:'تفضل'}.`,
+ done:'شكرا! نتمناو نشوفوك قريب 🙏',cancelled:'تلغى الدور ديالك.',newT:'دور جديد',cancel:'إلغاء',sure:'متأكد بغيتي تلغي؟',with:'مع',
+ waNote:'📲 غادي توصلك رسالة فالواتساب ملي يقرب دورك. تقدر تسد هاد الصفحة.',
+ pushOn:'🔔 التنبيهات مفعلة فهاد التيليفون.',pushBtn:'🔔 فعل التنبيهات حتى فهاد التيليفون',
+ iosNote:'📱 فـ iPhone: ضغط على ⬆️ ثم «Sur l\'écran d\'accueil» باش توصلك حتى التنبيهات.',
+ apTitle:'📅 الموعد ديالك',apOk:'✅ الموعد ديالك تأكد!',apCancel:'إلغاء الموعد',apCancelled:'تلغى الموعد ديالك.',apIn:'وصلتي وتسجلتي، تبع الدور ديالك هنا.',apNoshow:'هاد الموعد فات.',
+ apAt:'على',apNote:'جي شي دقائق قبل. إلا ما قدرتيش تجي، لغي من هنا باش ياخد شي واحد آخر البلاصة.',newAp:'موعد جديد',
+ pause:h=>'☕ الصالون فاستراحة حتى '+h+'. تقدر تاخد الدور ديالك دابا.',pauseOpen:'☕ الصالون فاستراحة. تقدر تاخد الدور ديالك دابا.',out:h=>'🚶 مول الصالون خرج يقضي غرض، غادي يرجع على '+h+'. تقدر تاخد الدور ديالك دابا.',outOpen:'🚶 مول الصالون خرج يقضي غرض، وغادي يرجع. تقدر تاخد الدور ديالك دابا.',
+ place:'دورك هو',numb:'النمرة ديالك',direct:b=>'✅ مباشرة! تفضل دابا'+(b?'، '+b+' خاوي':'')+'.',route:'الطريق',callB:'عيط لينا',photos:'📷 الخدمة ديالنا',enjoy:'💈 بالصحة الحسانة!',follow:'تبعنا:',
+ free:'خاوي، مباشرة',busy0:'خدام، ما كاين حد كيتسنى',waitN:n=>n+' كيتسناو', hours:'🕒 أوقات العمل',openNow:'محلول دابا',closedNow:'مسدود دابا',barbers:n=>`💈 ${n} ديال الحلاقة خدامين اليوم`,
+ save:'📲 خلي الصالون فالتيليفون ديالك',saveNote:'باش تاخد الدور ولا الموعد بضغطة وحدة، بلا ما تعاود تسكاني الكود.',install:'نصب',
+ iosSave:'ضغط على ⬆️ (المشاركة) ثم «Sur l\'écran d\'accueil».',androidSave:'ضغط على ⋮ فالمتصفح واختار «Installer l\'application» ولا «Ajouter à l\'écran d\'accueil».',
+ now:'دابا',min:'دقيقة',h:'س',
+ err:{off:'الخدمة متوقفة مؤقتا فهاد الصالون.',closed:'الصالون ما كيقبلش الدور أونلاين دابا.',bad:'تأكد من السمية والنمرة.',rate:'بزاف ديال المحاولات. عاود من بعد.',
+  full:'اللائحة معمرة.',slot:'هاد الساعة تاخدات دابا. ختار ساعة أخرى.',many:'عندك ديجا بزاف ديال المواعيد.',nobook:'هاد الصالون ما كياخدش المواعيد.',net:'ما كاينش الإنترنت. عاود.'},
+ offline:'الخدمة متوقفة مؤقتا. تواصل مع الصالون مباشرة.',noOnline:'🔒 الصالون ما كيقبلش الدور أونلاين دابا. عاود من بعد ولا خود موعد.'}};
+const LOC={nl:'nl-BE',fr:'fr-BE',ar:'ar-MA'};
+let lang=store.get('lang')||((navigator.language||'').slice(0,2)==='fr'?'fr':(navigator.language||'').slice(0,2)==='ar'?'ar':'');
+let t=T[lang]||T.nl;const pickedLang=!!lang; // otherwise: the salon's own language
+function setLang(l,save){lang=T[l]?l:'nl';t=T[lang];if(save)store.set('lang',lang);document.documentElement.lang=lang;document.documentElement.dir=lang==='ar'?'rtl':'ltr';
+  $$('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));$('#sub').textContent=t.sub}
+$$('[data-l]').forEach(b=>b.onclick=()=>{setLang(b.dataset.l,true);home=null;show()});
+const ltr=x=>'⁦'+x+'⁩';
+const money=(n,c)=>ltr((Math.round(n*100)/100).toLocaleString(LOC[lang])+' '+(c||'€'));
+const fmt=m=>m==null?'—':m<=0?t.now:(m<60?m+' '+t.min:Math.floor(m/60)+' '+t.h+' '+(m%60)+' '+t.min);
+const hhmm=ms=>new Date(ms).toLocaleTimeString('fr-BE',{hour:'2-digit',minute:'2-digit'});
+const dayName=(d,o)=>new Date(d+'T12:00:00Z').toLocaleDateString(LOC[lang],Object.assign({timeZone:'UTC'},o));
+const addDays=(d,n)=>new Date(Date.parse(d+'T12:00:00Z')+n*864e5).toISOString().slice(0,10);
+const wday=d=>new Date(d+'T12:00:00Z').getUTCDay();
+const IC={map:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+ call:'<path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+ wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l.8-1.6-2-1-1 .8a5 5 0 0 1-1.8-1.8l.8-1-1-2z"/>',
+ ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.7" cy="7.3" r=".6"/>',
+ tt:'<path d="M13 4v10.5a3.2 3.2 0 1 1-3.2-3.2M13 4c.3 2.8 2 4.5 5 4.8"/>',
+ fb:'<path d="M14.5 8H16V5h-2a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V9a1 1 0 0 1 1-1z"/>'};
+const ic=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const pauseTxt=p=>p.why==='out'?(p.open?t.outOpen:t.out(p.untilHm)):(p.open?t.pauseOpen:t.pause(p.untilHm));
+// buttons: route, call, WhatsApp, Instagram, TikTok, Facebook (an empty one is not shown)
+function links(c,only,wa){
+  if(!c)return '';
+  const L=[['map',c.map,t.route],['call',c.phone&&'tel:+'+c.phone,t.callB],['wa',wa&&'https://wa.me/'+wa,'WhatsApp'],['ig',c.ig,'Instagram'],['tt',c.tt,'TikTok'],['fb',c.fb,'Facebook']].filter(x=>x[1]&&only.includes(x[0]));
+  return L.length?'<div class="lk">'+L.map(([k,u,n])=>`<a href="${esc(u)}" target="_blank" rel="noopener">${ic(k)}${n}</a>`).join('')+'</div>':'';
+}
+const placeCard=c=>c&&(c.map||c.phone)?`<div class="pf">${c.address?`<div class="in"><div>📍 ${esc(c.address)}</div></div>`:'<div style="height:12px"></div>'}${links(c,['map','call'])}</div>`:'';
+function profileCard(){
+  const p=P.profile||{},l=links(p,['map','call','wa','ig','tt','fb'],P.waPhone);
+  if(!p.cover&&!p.avatar&&!p.bio&&!p.address&&!l)return '';
+  return `<div class="pf">${p.cover?`<img class="cov" src="${esc(p.cover)}" alt="">`:''}<div class="in">${p.avatar?`<img class="av" src="${esc(p.avatar)}" alt="">`:''}<div><b>${esc(P.name)}</b>${p.bio?`<div class="mut">${esc(p.bio)}</div>`:''}${p.address?`<div class="mut">📍 ${esc(p.address)}</div>`:''}</div></div>${l}</div>`;
+}
+const galleryCard=()=>{const g=(P.profile||{}).gallery||[];return g.length?`<div class="card"><h2>${t.photos}</h2><div class="gal">${g.map(u=>`<img src="${esc(u)}" alt="" loading="lazy">`).join('')}</div></div>`:''};
+document.addEventListener('click',e=>{const i=e.target.closest&&e.target.closest('.gal img');if(!i)return;const d=document.createElement('div');d.className='zoom';d.innerHTML='<img alt="">';d.firstChild.src=i.src;d.onclick=()=>d.remove();document.body.append(d)});
+function setAvatar(c){if(c&&c.avatar&&$('#logo').src!==c.avatar)$('#logo').src=c.avatar}
+// which barber is free: shown before taking a turn (not for appointments, not when the salon is closed)
+function barState(b){
+  if(mode==='b'||!P.openNow)return ['',''];
+  if(b.wait==null)return ['y',b.q?t.waitN(b.q):''];
+  if(b.busy||b.q)return [b.q?'r':'y',(b.q?t.waitN(b.q):t.busy0)+' · ± '+fmt(b.wait)];
+  return b.wait>0?['y','± '+fmt(b.wait)]:['g',t.free];
+}
+function drawBars(){
+  const e=$('#bars');if(!e)return;
+  if(pref&&!P.barbers.some(b=>b.id===pref))pref='';
+  const any=mode==='q'&&P.openNow&&P.newWait!=null?(P.newWait>0?'± '+fmt(P.newWait):t.now):'';
+  e.innerHTML=`<button type="button" class="bb${pref?'':' on'}" data-b="">⚡ <span>${t.any}</span><small>${any}</small></button>`+P.barbers.map(b=>{const [c,x]=barState(b);return `<button type="button" class="bb${pref===b.id?' on':''}" data-b="${b.id}">${c?`<i class="${c}"></i>`:''}<span>${esc(b.name)}</span><small>${x}</small></button>`}).join('');
+  $$('[data-b]').forEach(x=>x.onclick=()=>{pref=x.dataset.b;drawBars();if(mode==='b')loadSlots()});
+}
+const errText=j=>(j&&j.code&&t.err[j.code])||(j&&j.error)||t.err.net;
+
+const qs=new URLSearchParams(location.search);
+if(qs.get('t'))store.set(KEY,qs.get('t'));if(qs.get('a'))store.set(AKEY,qs.get('a'));
+let tk=store.get(KEY),ap=store.get(AKEY),buzzed=false,subbing=false,autoTried=false;
+let P=null,home=null,mode='q',party=[{svc:''}],pref='',bday='',btime='',slotReq=0;
+
+// ---------------- phone notifications (web push) ----------------
+const pushOK=false; // no push server: the salon sends a WhatsApp message instead (wa.me)
+const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const perm=()=>pushOK?Notification.permission:'unsupported';
+function b64u(s){const p='='.repeat((4-s.length%4)%4),r=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(r,c=>c.charCodeAt(0))}
+async function subscribe(key){
+  if(subbing||!pushOK||perm()!=='granted'||!key||!tk)return false;
+  subbing=true;
+  try{
+    const reg=await navigator.serviceWorker.ready;
+    const old=await reg.pushManager.getSubscription();if(old)await old.unsubscribe();
+    const s=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(key)});
+    const {ok}=await api('/push/'+tk,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({sub:s.toJSON()})});
+    return ok;
+  }catch(e){console.warn(e);return false}finally{subbing=false}
+}
+function pushNote(x){
+  let h=x.hasPhone?`<div class="note ok">${t.waNote}</div>`:'';
+  if(x.waPhone)h+=`<a class="wab" href="https://wa.me/${encodeURIComponent(x.waPhone)}" target="_blank" rel="noopener">💬 WhatsApp ${esc(x.salon)}</a>`;
+  if(x.push)return h+`<div class="note ok">${t.pushOn}</div>`;
+  if(isIOS&&!standalone)return h+`<div class="note">${t.iosNote}</div>`;
+  if(!pushOK||perm()==='denied')return h;
+  return h+`<button class="s" id="nt" style="margin-top:10px;width:100%">${t.pushBtn}</button>`;
+}
+
+// ---------------- install ("keep the salon on your phone") ----------------
+let deferred=null;
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('#inst');if(b)b.hidden=false});
+function saveCard(){
+  if(standalone)return '';
+  return `<div class="card"><h2>${t.save}</h2><div class="mut">${t.saveNote}</div>
+    <button class="g" id="inst" style="margin-top:8px" ${deferred?'':'hidden'}>${t.install}</button>
+    <div class="mut" id="insth" style="margin-top:6px">${isIOS?t.iosSave:t.androidSave}</div></div>`;
+}
+function bindSave(){const b=$('#inst');if(b)b.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;b.hidden=true}}
+
+async function api(u,o){try{const r=await sfetch(API+u,o);let j={};try{j=await r.json()}catch(e){}return {ok:r.ok,j}}catch(e){return {ok:false,j:{code:'net'}}}}
+const post=(u,b)=>api(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});
+
+// ---------------- main ----------------
+async function show(){
+  if(tk){
+    const {ok,j}=await api('/ticket/'+tk);
+    if(ok&&j.id){setName(j.salon);setAvatar(j.contact);return ticket(j)}
+    if(ok||j.error){tk=null;store.set(KEY,null)}
+  }
+  if(ap){
+    const {ok,j}=await api('/appt/'+ap);
+    if(ok&&j.id){
+      if(j.ticket&&j.st==='in'){tk=j.ticket;store.set(KEY,tk);store.set(AKEY,null);ap=null;return show()}
+      if(j.st==='booked'){setName(j.salon);setAvatar(j.contact);return appt(j)}
+    }
+    ap=null;store.set(AKEY,null);
+  }
+  const {ok,j}=await api('/public');
+  if(!ok){$('#view').innerHTML=`<div class="card">${esc(errText(j))}</div>`;return}
+  P=j;setName(j.name);setAvatar(j.profile);
+  if(!pickedLang&&!store.get('lang')&&j.lang&&j.lang!==lang){setLang(j.lang);home=null}
+  if(home&&$('#live')){$('#live').innerHTML=liveLine();drawBars();return} // already drawn: only refresh the numbers
+  renderHome();
+}
+function setName(n){$('#salon').firstChild.textContent=n;document.title=n}
+const liveLine=()=>(P.pause?`<div class="warn" style="margin:0 0 8px">${pauseTxt(P.pause)}</div>`:'')+`${t.waiting}: <b>${P.waiting}</b>`+(P.newWait==null?'':` · ${t.ifJoin} <b>${fmt(P.newWait)}</b>`);
+function hoursCard(){
+  const d0=P.today,w=wday(d0),days=[1,2,3,4,5,6,0];
+  return `<div class="card"><div class="row" style="justify-content:space-between;margin:0"><h2 style="margin:0">${t.hours}</h2><span class="badge ${P.openNow?'ok':'no'}">${P.openNow?t.openNow:t.closedNow}</span></div>
+    <table class="hrs">${days.map(i=>{const h=P.hours[i],dn=dayName(addDays(d0,(i-w+7)%7),{weekday:'long'});return `<tr class="${i===w?'now':''}"><td>${esc(dn)}</td><td>${h?h.from+' – '+h.to:t.closedDay}</td></tr>`}).join('')}</table>
+    <div class="mut" style="margin-top:6px">${t.barbers(P.barbersOn)}</div></div>`;
+}
+function renderHome(){
+  home=1;
+  if(!P.live){$('#view').innerHTML=`<div class="card c">${t.offline}</div>`+profileCard()+hoursCard();return}
+  if(!P.booking)mode='q';
+  const adults=P.services.filter(s=>!s.kid),kidsS=P.services.filter(s=>s.kid);
+  if(!party[0].svc||!adults.some(s=>s.id===party[0].svc))party[0].svc=(adults[0]||P.services[0]||{}).id;
+  let h=profileCard()+(P.booking?`<div class="mode"><button data-m="q" class="${mode==='q'?'on':''}">${t.join}</button><button data-m="b" class="${mode==='b'?'on':''}">${t.book}</button></div>`:'');
+  h+=`<div class="card">`;
+  if(mode==='q')h+=(P.open?`<div class="mut" id="live">${liveLine()}</div>`:`<div class="warn">${t.noOnline}</div>`);
+  h+=`<input id="cn" placeholder="${t.name}" autocomplete="name" value="${esc(store.get('nm')||'')}">
+    <input id="cp" inputmode="tel" placeholder="${t.phone} (${ltr(P.cc==='32'?'0470 12 34 56':'+'+P.cc)})" autocomplete="tel" dir="ltr" value="${esc(store.get('ph')||'')}">
+    <label>${t.who}</label><div id="party"></div>
+    <div class="add"><button id="aa">${t.addAdult}</button>${kidsS.length?`<button id="ak">${t.addKid}</button>`:''}</div>
+    <div class="sum" id="sum"></div>
+    ${P.barbers.length>1?`<label>${t.barber}</label><div id="bars"></div>`:''}`;
+  if(mode==='b')h+=`<label>${t.day}</label><div class="days" id="days"></div><label>${t.time}</label><div id="slots"></div>`;
+  h+=`<div class="err" id="er"></div><button id="go" ${mode==='q'&&!P.open?'disabled':''}>${mode==='q'?t.go:t.confirm}</button>
+    ${mode==='q'?`<p class="mut">${t.goNote}</p>`:''}</div>`;
+  h+=galleryCard()+hoursCard()+saveCard();
+  $('#view').innerHTML=h;
+  $$('[data-m]').forEach(b=>b.onclick=()=>{keepForm();mode=b.dataset.m;renderHome()});
+  drawBars();
+  $('#aa').onclick=()=>{if(party.length<6){party.push({svc:adults[0].id});drawParty()}};
+  if($('#ak'))$('#ak').onclick=()=>{if(party.length<6){party.push({svc:kidsS[0].id,kid:1});drawParty()}};
+  drawParty();
+  if(mode==='b')drawDays();
+  $('#go').onclick=submit;
+  bindSave();
+}
+function keepForm(){if($('#cn')){store.set('nm',$('#cn').value.trim()||null);store.set('ph',$('#cp').value.trim()||null)}}
+function svcOpts(kid,sel){return P.services.filter(s=>!!s.kid===!!kid).map(s=>`<option value="${s.id}" ${s.id===sel?'selected':''}>${esc(s.name)} · ${money(s.price,P.currency)} · ${s.mins} ${t.min}</option>`).join('')}
+function drawParty(){
+  $('#party').innerHTML=party.map((p,i)=>`<div class="who"><div class="hd"><span>${i===0?'👤 '+t.me:(p.kid?'🧒 '+t.kid:'👤 '+t.adult)+' '+(i+1)}</span>${i?`<button class="x" data-rm="${i}">✕</button>`:''}</div>
+    <select data-p="${i}">${svcOpts(p.kid,p.svc)}</select></div>`).join('');
+  $$('[data-rm]').forEach(b=>b.onclick=()=>{party.splice(+b.dataset.rm,1);drawParty()});
+  $$('[data-p]').forEach(s=>s.onchange=()=>{party[+s.dataset.p].svc=s.value;drawSum();if(mode==='b')loadSlots()});
+  drawSum();if(mode==='b'&&bday)loadSlots();
+}
+function drawSum(){
+  const ss=party.map(p=>P.services.find(s=>s.id===p.svc)).filter(Boolean);
+  const m=ss.reduce((a,s)=>a+s.mins,0),pr=ss.reduce((a,s)=>a+ +s.price,0);
+  $('#sum').innerHTML=`<span>${party.length} ${t.pers} · ± ${m} ${t.min}</span><span>${money(pr,P.currency)}</span>`;
+}
+function drawDays(){
+  const out=[];
+  for(let i=0;i<=P.maxDays;i++){const d=addDays(P.today,i),open=!!P.hours[wday(d)];out.push({d,open,i})}
+  if(!bday||!out.some(x=>x.d===bday&&x.open))bday=(out.find(x=>x.open)||{}).d||'';
+  $('#days').innerHTML=out.map(x=>`<div class="${x.open?'':'off'}${x.d===bday?' on':''}" data-d="${x.open?x.d:''}">${x.i===0?t.today:x.i===1?t.tomorrow:esc(dayName(x.d,{weekday:'short'}))}<b>${+x.d.slice(8)}</b>${x.open?esc(dayName(x.d,{month:'short'})):t.closedDay}</div>`).join('');
+  $$('[data-d]').forEach(e=>e.onclick=()=>{if(!e.dataset.d)return;bday=e.dataset.d;btime='';$$('[data-d]').forEach(x=>x.classList.toggle('on',x===e));loadSlots()});
+  loadSlots();
+}
+async function loadSlots(){
+  if(!$('#slots'))return;
+  const n=++slotReq,more=party.slice(1).map(p=>p.svc).join(',');
+  const {ok,j}=await api(`/slots?day=${bday}&svc=${encodeURIComponent(party[0].svc)}&more=${encodeURIComponent(more)}&pref=${encodeURIComponent(pref)}&lang=${lang}`);
+  if(n!==slotReq||!$('#slots'))return;
+  const sl=ok?j.slots:[];if(!sl.includes(btime))btime='';
+  $('#slots').innerHTML=sl.length?`<div class="slots">${sl.map(s=>`<div class="${s===btime?'on':''}" data-s="${s}">${s}</div>`).join('')}</div>`:`<div class="note">${t.noSlots}</div>`;
+  $$('[data-s]').forEach(e=>e.onclick=()=>{btime=e.dataset.s;$$('[data-s]').forEach(x=>x.classList.toggle('on',x===e));$('#er').textContent=''});
+}
+async function submit(){
+  const name=$('#cn').value.trim(),phone=$('#cp').value.trim();
+  if(!name)return $('#cn').focus();if(!phone)return $('#cp').focus();
+  keepForm();
+  const body={name,phone,svc:party[0].svc,more:party.slice(1).map(p=>p.svc),pref,lang};
+  if(mode==='b'){
+    if(!btime){$('#er').textContent=t.pickTime;return}
+    $('#go').disabled=true;const {ok,j}=await post('/book',Object.assign(body,{day:bday,time:btime}));$('#go').disabled=false;
+    if(!ok){$('#er').textContent=errText(j);if(j.code==='slot')loadSlots();return}
+    ap=j.id;store.set(AKEY,ap);home=null;return appt(j,true);
+  }
+  const askP=pushOK&&perm()==='default'&&!(isIOS&&!standalone)?Notification.requestPermission().catch(()=>{}):null;
+  $('#go').disabled=true;const {ok,j}=await post('/join',body);$('#go').disabled=false;
+  if(!ok){$('#er').textContent=errText(j);return}
+  tk=j.id;store.set(KEY,tk);home=null;
+  if(askP)await askP;await subscribe(j.vapid);show();
+}
+function ticket(x){
+  if(!x.push&&perm()==='granted'&&!subbing&&!autoTried&&(x.st==='wait'||x.st==='srv')){autoTried=true;subscribe(x.vapid).then(ok=>{if(ok)show()})}
+  const det=`<div class="mut">${esc(x.service)}${x.people>1?' · '+x.people+' '+t.pers:''}${x.price!=null?' · '+money(x.price,x.currency):''}${x.barber?' · '+t.with+' '+esc(x.barber):''}</div>`;
+  let h=x.pause&&x.st==='wait'?`<div class="warn">${pauseTxt(x.pause)}</div>`:'';
+  const direct=x.st==='wait'&&x.ahead===0&&x.wait===0&&!x.pause&&x.openNow!==false;
+  if(x.st==='wait'){
+    if(x.ahead<=x.notifyAt){h+=`<div class="alert">${direct?t.direct(x.barber?esc(x.barber):''):t.near(x.ahead)}</div>`;if(!buzzed){buzzed=true;try{navigator.vibrate([200,100,200])}catch(e){}}}
+    h+=`<div class="card c"><div class="mut">${t.place}</div><div class="big">${x.ahead+1}</div><div style="font-size:18px;font-weight:800;margin:4px 0">${t.numb}: ${x.no}</div><b>${esc(x.name)}</b>${det}
+    <div class="tiles"><div class="tile"><b>${x.ahead}</b><span>${t.ahead}</span></div><div class="tile"><b>${fmt(x.wait)}</b><span>${t.wait}</span></div></div>
+    ${x.nowServing&&x.nowServing.length?`<div class="mut">${t.nowNo} <b>${x.nowServing.join(', ')}</b></div>`:''}
+    ${x.eta?`<div class="mut">${t.atAbout} <b>${hhmm(x.eta)}</b></div>`:''}${pushNote(x)}<br><button class="s" id="cx">${t.cancel}</button></div>`+placeCard(x.contact);
+  }else if(x.st==='srv'){h=`<div class="alert">${t.called(x.barber?esc(x.barber):'')}</div><div class="card c"><b>${esc(x.name)}</b>${det}</div>`}
+  else{const fol=x.st==='done'?links(x.contact,['ig','tt','fb']):'';
+    h=`<div class="card c"><b>${x.st==='done'?t.enjoy+'<br>'+t.done:t.cancelled}</b>${fol?`<div style="margin:12px 0 6px">${t.follow}</div><div class="fol">${fol}</div>`:'<br><br>'}<button id="nw">${t.newT}</button></div>`}
+  $('#view').innerHTML=h+(x.st==='done'?saveCard():'');bindSave();
+  const nt=$('#nt');if(nt)nt.onclick=async()=>{nt.disabled=true;const p=await Notification.requestPermission().catch(()=>'denied');if(p==='granted')await subscribe(x.vapid);show()};
+  const c=$('#cx');if(c)c.onclick=async()=>{if(!confirm(t.sure))return;await api('/cancel/'+tk,{method:'POST',body:'{}'});show()};
+  const n=$('#nw');if(n)n.onclick=()=>{tk=null;buzzed=false;store.set(KEY,null);home=null;show()};
+}
+function appt(a,fresh){
+  const d=dayName(a.day,{weekday:'long',day:'numeric',month:'long'});
+  $('#view').innerHTML=`${fresh?`<div class="alert">${t.apOk}</div>`:''}<div class="card c"><div class="mut">${t.apTitle}</div>
+    <div style="font-size:22px;font-weight:800;margin:6px 0">${esc(d)}</div><div class="big" style="font-size:48px;direction:ltr">${esc(a.time)}</div>
+    <b>${esc(a.name)}</b><div class="mut">${esc(a.service)}${a.people>1?' · '+a.people+' '+t.pers:''} · ${money(a.price,a.currency)}${a.barber?' · '+t.with+' '+esc(a.barber):''}</div>
+    <div class="note">${t.apNote}</div><br><button class="s" id="ac">${t.apCancel}</button></div>${placeCard(a.contact)}${saveCard()}`;
+  bindSave();
+  $('#ac').onclick=async()=>{if(!confirm(t.sure))return;await api('/apcancel/'+ap,{method:'POST',body:'{}'});ap=null;store.set(AKEY,null);home=null;show()};
+}
+setLang(lang||'nl');show();
+setInterval(()=>{if(document.hidden)return;const a=document.activeElement;if(a&&['INPUT','SELECT'].includes(a.tagName))return;if(mode==='b'&&home&&!tk&&!ap)return;show()},15000);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!(mode==='b'&&home))show()});
+</script>
+</body>
+</html>
