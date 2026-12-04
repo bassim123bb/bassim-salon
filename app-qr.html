@@ -9,17 +9,17 @@
 @page{size:A4;margin:0}
 *{box-sizing:border-box}
 body{margin:0;background:#ddd;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#111}
-.sheet{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:14mm 14mm;text-align:center;display:flex;flex-direction:column;align-items:center}
-.top{background:#0f1115;color:#e8b04a;border-radius:8mm;padding:7mm 6mm;width:100%;display:flex;align-items:center;gap:6mm;justify-content:center}
-.top img{width:26mm;height:26mm;border-radius:6mm}
-.top h1{margin:0;font-size:36px}.top p{margin:2mm 0 0;color:#fff;font-size:19px;font-weight:700}.top p i{color:#bbb;font-weight:400;font-style:normal;display:block;font-size:16px}
-.qr{width:108mm;height:108mm;margin:9mm 0 5mm;border:3mm solid #e8b04a;border-radius:6mm;padding:4mm}
-.qr img{width:100%;height:100%}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm;width:100%;margin-top:3mm}
-.steps div{border:1px solid #ccc;border-radius:5mm;padding:4mm;font-size:15px;font-weight:600}
-.steps b{display:block;font-size:28px;color:#e8b04a}.steps i{display:block;font-style:normal;font-weight:400;color:#666;font-size:13px;margin-top:2mm}
-.extra{margin-top:6mm;font-size:16px;background:#fff7e6;border:1px solid #e8b04a;border-radius:5mm;padding:4mm 6mm;width:100%}
-.url{direction:ltr;font-size:15px;color:#555;margin-top:5mm}
+.sheet{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden}
+.ps{position:absolute;left:6mm;top:6mm;width:198mm;height:284mm;color:#fff;text-align:center;overflow:hidden;direction:ltr}
+.ps>svg{position:absolute;inset:0;width:198mm;height:284mm}.ps .in{position:relative;height:100%;padding:13mm 16mm 12mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.ps .av{width:25mm;height:25mm;border-radius:50%;object-fit:cover;border:1mm solid #dcae55;display:block;margin:0 auto 2mm}
+.ps h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:38pt;line-height:1.05;color:#f0cf86;overflow-wrap:anywhere}.ps .sc{display:block;width:76mm;height:9mm;margin:2mm auto 0}
+.ps .h{font-size:20pt;font-weight:800;line-height:1.2}.ps .h span{color:#f0cf86;display:block;font-size:28pt}.ps .h2{font-size:14pt;font-weight:600;margin-top:1.6mm;line-height:1.25}.ps .h3{font-size:18pt;font-weight:700;margin-top:1.4mm;line-height:1.35}
+.ps .q{width:96mm;height:96mm;background:#fffdf8;border:1.6mm solid #dcae55;border-radius:5mm;padding:4.5mm;display:block;margin:0 auto}
+.ps .sm{font-size:17pt;font-weight:800;letter-spacing:2.4mm;margin:3mm -2.4mm 0 0;color:#f0cf86}.ps .na{font-size:11pt;color:#e6dcc6;margin-top:1mm}
+.ps .ft{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:.4mm solid #dcae55;padding-top:4mm;font-size:12pt;line-height:1.35}.ps .ft>div{padding:0 4mm}.ps .ft>div+div{border-left:.3mm solid #8a6a30}
+.ps .ft strong{display:block;color:#f0cf86;font-size:10.5pt;letter-spacing:.3mm;margin-bottom:1mm}.ps .ft .t{font-size:18pt;font-weight:800;color:#f0cf86;margin-top:1.5mm;white-space:nowrap}
+.ps .ft table{margin:0 auto;border-collapse:collapse}.ps .ft td{padding:.2mm 2mm;text-align:left;white-space:nowrap;vertical-align:top}.ps .ft i{display:block;font-style:normal;font-size:9pt;color:#cfc3a8;margin-top:-.5mm}
 .bar{text-align:center;margin:12px}.bar button,.bar a{font:inherit;font-weight:800;padding:12px 24px;border:0;border-radius:10px;background:#e8b04a;cursor:pointer;color:#111;text-decoration:none;margin:0 4px}
 /* business cards: 10 per A4 (85 × 55 mm) */
 .cards{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden}
@@ -54,17 +54,26 @@ const SLUG=SALON.slug,QR='qr.svg',url=SALON.publicUrl;
 const cards=new URLSearchParams(location.search).has('cards');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('sw').href=cards?'?':'?cards=1';document.getElementById('sw').textContent=cards?'📄 الأفيش الكبير':'🪪 كارطات صغار للكليان';
-function draw(name,booking,prof,wa){
+const DEFS='<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a8"/><stop offset=".35" stop-color="#d09a3c"/><stop offset=".6" stop-color="#f3d58c"/><stop offset="1" stop-color="#b27a24"/></linearGradient><radialGradient id="bk" cx=".7" cy=".35" r=".9"><stop offset="0" stop-color="#2c2417"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient>';
+// deco fan for a corner (r0 = smallest radius)
+const fans=(r0,m=3)=>(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" opacity=".5">${[0,1,2,3].map(n=>1+(m-1)*n/3).map(k=>`<path d="M${r0*k} 0A${r0*k} ${r0*k} 0 0 1 0 ${r0*k}" stroke-width="${r0*.07}"/>`).join('')}${[15,30,45,60,75].map(d=>{const k=d*Math.PI/180;return `<path d="M${r0*Math.cos(k)} ${r0*Math.sin(k)}L${m*r0*Math.cos(k)} ${m*r0*Math.sin(k)}" stroke-width="${r0*.05}"/>`}).join('')}</g>`;
+const scis='<svg class="sc" viewBox="0 0 30 3.6" fill="none" stroke="#dcae55" stroke-width=".3" stroke-linecap="round"><path d="M0 1.800H10.500M19.5 1.800H30"/><circle cx="12.8" cy=".9" r=".65"/><circle cx="12.8" cy="2.7" r=".65"/><path d="M13.4 1.200L18.2 3M13.4 2.400L18.2 .6"/></svg>';
+// opening hours, the same days together: "Ma – Za / Lu – Sa  09:00 – 19:00"
+function hoursRows(H){
+  const N=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'],R=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],o=[1,2,3,4,5,6,0],g=[];
+  o.forEach(d=>{const x=H[d]?H[d].from+' – '+H[d].to:'',l=g[g.length-1];l&&l.x===x?l.b=d:g.push({a:d,b:d,x})});
+  const two=(L,l)=>l.a===l.b?L[l.a]:L[l.a]+' – '+L[l.b].toLowerCase();
+  return g.map(l=>`<tr><td>${two(N,l)}<i>${two(R,l)}</i></td><td>${l.x||'gesloten<i>fermé</i>'}</td></tr>`).join('');
+}
+function draw(name,booking,prof,wa,hours){
+  const p=prof||{},tel=String(p.phone||wa||''),cc=(/^(32|33|31|49|34|212)/.exec(tel)||[''])[0],r=tel.slice(cc.length);
+  const nice=tel?'+'+cc+' '+(r.length===9?r.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4'):r):'';
   if(cards){
-    // decoration of one card (85 × 55 mm): deco frame, corner fans
-    const fan=(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" opacity=".5">${[3,5,7,9].map(r=>`<path d="M${r} 0A${r} ${r} 0 0 1 0 ${r}" stroke-width=".22"/>`).join('')}${[15,30,45,60,75].map(d=>{const k=d*Math.PI/180;return `<path d="M${3*Math.cos(k)} ${3*Math.sin(k)}L${9*Math.cos(k)} ${9*Math.sin(k)}" stroke-width=".16"/>`}).join('')}</g>`;
-    const deco=`<svg viewBox="0 0 85 55"><defs><linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a8"/><stop offset=".35" stop-color="#d09a3c"/><stop offset=".6" stop-color="#f3d58c"/><stop offset="1" stop-color="#b27a24"/></linearGradient><radialGradient id="bk" cx=".7" cy=".35" r=".9"><stop offset="0" stop-color="#2c2417"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient></defs>
+    const fan=fans(3);
+    const deco=`<svg viewBox="0 0 85 55"><defs>${DEFS}</defs>
       <rect width="85" height="55" fill="url(#bk)"/><g fill="none" stroke="url(#gd)">${fan(3,3,0)}${fan(82,3,90)}${fan(82,52,180)}${fan(3,52,270)}
       <path stroke-width=".55" d="M6.5 3H78.500A3.5 3.5 0 0 0 82 6.500V48.500A3.5 3.5 0 0 0 78.5 52H6.500A3.5 3.5 0 0 0 3 48.500V6.500A3.5 3.5 0 0 0 6.5 3Z"/></g>
       <g fill="url(#gd)"><path d="M42.5 1.900l1.4 1.1-1.4 1.1-1.4-1.100z"/><path d="M42.5 50.900l1.4 1.1-1.4 1.1-1.4-1.100z"/></g></svg>`;
-    const scis='<svg class="sc" viewBox="0 0 30 3.6" fill="none" stroke="#dcae55" stroke-width=".3" stroke-linecap="round"><path d="M0 1.800H10.500M19.5 1.800H30"/><circle cx="12.8" cy=".9" r=".65"/><circle cx="12.8" cy="2.7" r=".65"/><path d="M13.4 1.200L18.2 3M13.4 2.400L18.2 .6"/></svg>';
-    const p=prof||{},tel=String(p.phone||wa||''),cc=(/^(32|33|31|49|34|212)/.exec(tel)||[''])[0],r=tel.slice(cc.length);
-    const nice=tel?'+'+cc+' '+(r.length===9?r.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4'):r):'';
     const c=`<div class="cd">${deco}<div class="l"><img class="q" src="${QR}" alt="QR"><em>SCAN ME</em></div><div class="tx"><img class="av" src="${esc(p.avatar||'icons/icon-192.png')}" alt=""><b class="${name.length>14?'lg':''}">${esc(name)}</b>${scis}
       <p>Neem je beurt${booking?' of afspraak':''}</p><p>Prenez votre tour${booking?' ou RDV':''}</p><p dir="rtl">خود الدور${booking?' ولا موعد':''}</p>
       ${p.address?`<small>${esc(p.address)}</small>`:''}${nice?`<small><strong>${esc(nice)}</strong></small>`:''}</div></div>`;
@@ -72,20 +81,19 @@ function draw(name,booking,prof,wa){
     const mk=[20,105,190].map(x=>[2,289].map(y=>`<i class="mk" style="left:${x-.1}mm;top:${y}mm;width:.2mm;height:5mm"></i>`).join('')).join('')+[0,1,2,3,4,5].map(n=>[10,195].map(x=>`<i class="mk" style="top:${10.5+55*n-.1}mm;left:${x}mm;height:.2mm;width:5mm"></i>`).join('')).join('');
     document.getElementById('page').innerHTML=`<div class="cards"><div class="bl"></div>${mk}<div class="gr">${c.repeat(10)}</div></div>`;return;
   }
-  document.getElementById('page').innerHTML=`<div class="sheet">
-  <div class="top"><img src="icons/icon-512.png" alt=""><div><h1>${esc(name)}</h1><p>Wacht niet meer in het salon! Neem je beurt met je telefoon 📱<i>N'attendez plus au salon ! Prenez votre tour avec votre téléphone</i></p></div></div>
-  <div class="qr"><img src="${QR}" alt="QR"></div>
-  <div class="steps">
-    <div><b>1</b>Scan de code met je camera<i>Scannez le code</i></div>
-    <div><b>2</b>Vul je naam en WhatsApp-nummer in<i>Votre nom et numéro WhatsApp</i></div>
-    <div><b>3</b>Doe je ding: je krijgt een WhatsApp als je beurt eraan komt<i>Un message WhatsApp quand votre tour approche</i></div>
-  </div>
-  ${booking?`<div class="extra">📅 <b>Liever een vast uur?</b> Maak een afspraak via dezelfde code. · <i>Vous préférez une heure fixe ? Prenez rendez-vous avec le même code.</i></div>`:''}
-  <div class="extra">👨‍👦 Kom je met je kinderen of met vrienden? Voeg ze toe bij je beurt. · <i>Avec vos enfants ? Ajoutez-les à votre tour.</i></div>
-  <div class="url">${esc(url)}</div></div>`;
+  const f=fans(8.6,2.1),deco=`<svg viewBox="0 0 198 284"><defs>${DEFS}</defs><rect width="198" height="284" rx="3" fill="url(#bk)"/><g fill="none" stroke="url(#gd)">${f(6,6,0)}${f(192,6,90)}${f(192,278,180)}${f(6,278,270)}
+    <path stroke-width="1.2" d="M15 6H183A9 9 0 0 0 192 15V269A9 9 0 0 0 183 278H15A9 9 0 0 0 6 269V15A9 9 0 0 0 15 6Z"/></g><g fill="url(#gd)"><path d="M99 3l3.6 3-3.6 3-3.6-3z"/><path d="M99 275l3.6 3-3.6 3-3.6-3z"/></g></svg>`;
+  document.getElementById('page').innerHTML=`<div class="sheet"><div class="ps">${deco}<div class="in">
+    <div><img class="av" src="${esc(p.avatar||'icons/icon-512.png')}" alt=""><h1>${esc(name)}</h1>${scis}</div>
+    <div><div class="h"><span>Zijn we er niet?</span> Scan en neem je beurt${booking?' of maak een afspraak':''}!</div>
+      <div class="h2">Nous ne sommes pas là ? Scannez et prenez votre tour${booking?' ou rendez-vous':''} !</div>
+      <div class="h3" dir="rtl">ما لقيتيناش؟ سكاني وخود الدور${booking?' ولا موعد':''}!</div></div>
+    <div><img class="q" src="${QR}" alt="QR"><div class="sm">SCAN ME</div><div class="na">Geen app nodig · Sans application · <span dir="rtl">بلا تطبيق</span></div></div>
+    <div class="ft">${hours?`<div><strong>OPENINGSUREN · HORAIRES</strong><table>${hoursRows(hours)}</table></div>`:'<div></div>'}<div><strong>ADRES · ADRESSE</strong>${esc(p.address||'')}${nice?`<div class="t">${esc(nice)}</div>`:''}</div></div>
+  </div></div></div>`;
 }
 draw('Bassim Salon',true);
-sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone);document.body.dataset.ready='1'});
+sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone,j.hours);document.body.dataset.ready='1'});
 </script>
 </body>
 </html>
