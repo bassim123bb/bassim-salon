@@ -22,11 +22,15 @@ body{margin:0;background:#ddd;font-family:system-ui,"Segoe UI",Tahoma,sans-serif
 .url{direction:ltr;font-size:15px;color:#555;margin-top:5mm}
 .bar{text-align:center;margin:12px}.bar button,.bar a{font:inherit;font-weight:800;padding:12px 24px;border:0;border-radius:10px;background:#e8b04a;cursor:pointer;color:#111;text-decoration:none;margin:0 4px}
 /* business cards: 10 per A4 (85 × 55 mm) */
-.cards{width:210mm;min-height:297mm;margin:10px auto;background:#fff;padding:10mm 15mm;display:grid;grid-template-columns:repeat(2,85mm);grid-auto-rows:55mm;gap:0;justify-content:center}
-.cd{border:1px dashed #bbb;display:flex;align-items:center;gap:4mm;padding:4mm;background:#0f1115;color:#fff}
-.cd img.q{width:40mm;height:40mm;background:#fff;padding:1.5mm;border-radius:2mm}
-.cd .tx{flex:1;text-align:left}.cd .tx img{width:11mm;height:11mm;border-radius:2.5mm}
-.cd b{display:block;color:#e8b04a;font-size:15px;margin:1mm 0}.cd span{display:block;font-size:10.5px;line-height:1.35}.cd span i{color:#aaa;font-style:normal}
+.cards{width:210mm;height:296mm;margin:10px auto;background:#fff;padding:10.5mm 20mm;display:grid;grid-template-columns:repeat(2,85mm);grid-template-rows:repeat(5,55mm);overflow:hidden}
+.cd{outline:.2mm dashed #b5b5b5;display:flex;align-items:center;gap:3.5mm;padding:4mm 4mm 4mm 4.5mm;position:relative;overflow:hidden;direction:ltr;color:#15171b}
+.cd::before{content:"";position:absolute;left:0;top:0;bottom:0;width:1.8mm;background:#d99a2b}
+.cd .l{flex:none;width:35mm;text-align:center}.cd .q{width:35mm;height:35mm;display:block}.cd .l em{display:block;font-style:normal;font-weight:800;font-size:8pt;letter-spacing:.6mm;margin-top:1mm}
+.cd .tx{flex:1;min-width:0}.cd .nm{display:flex;align-items:center;gap:2mm;margin-bottom:1.6mm}.cd .nm img{width:11.5mm;height:11.5mm;border-radius:50%;object-fit:cover;flex:none}
+.cd b{font-size:12.5pt;line-height:1.1;overflow-wrap:anywhere}.cd b.lg{font-size:9.5pt}
+.cd p{margin:0 0 .7mm;font-size:7.6pt;line-height:1.25;font-weight:700}.cd p[dir=rtl]{text-align:left;font-size:8.4pt}
+.cd small{display:block;font-size:6.6pt;line-height:1.3;color:#454a52;margin-top:.5mm;overflow-wrap:anywhere}.cd hr{border:0;border-top:.25mm solid #d99a2b;margin:1.2mm 0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 @media print{body{background:#fff}.bar{display:none}.sheet,.cards{margin:0}}
 </style>
 <script>// Generated from salons/bassim-salon/salon.json — do not edit, run build-salon again.
@@ -45,10 +49,13 @@ const SLUG=SALON.slug,QR='qr.svg',url=SALON.publicUrl;
 const cards=new URLSearchParams(location.search).has('cards');
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('sw').href=cards?'?':'?cards=1';document.getElementById('sw').textContent=cards?'📄 الأفيش الكبير':'🪪 كارطات صغار للكليان';
-function draw(name,booking){
+function draw(name,booking,prof,wa){
   if(cards){
-    const c=`<div class="cd"><img class="q" src="${QR}" alt="QR"><div class="tx"><img src="icons/icon-192.png" alt=""><b>${esc(name)}</b>
-      <span>📱 Scan & neem je beurt${booking?'<br>📅 of maak een afspraak':''}</span><span><i>Prenez votre tour${booking?' ou rendez-vous':''}</i></span></div></div>`;
+    const p=prof||{},tel=String(p.phone||wa||''),cc=SALON.cc&&tel.startsWith(SALON.cc)?SALON.cc:(/^(32|33|31|49|34|212)/.exec(tel)||[''])[0],r=tel.slice(cc.length);
+    const nice=tel?'+'+cc+' '+(r.length===9?r.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4'):r):'';
+    const c=`<div class="cd"><div class="l"><img class="q" src="${QR}" alt="QR"><em>SCAN ME</em></div><div class="tx"><div class="nm"><img src="${esc(p.avatar||'icons/icon-192.png')}" alt=""><b class="${name.length>13?'lg':''}">${esc(name)}</b></div>
+      <p>Neem je beurt${booking?' of afspraak':''}</p><p>Prenez votre tour${booking?' ou RDV':''}</p><p dir="rtl">خود الدور${booking?' ولا موعد':''}</p>
+      ${p.address||nice?'<hr>':''}${p.address?`<small>${esc(p.address)}</small>`:''}${nice?`<small><strong>${esc(nice)}</strong></small>`:''}</div></div>`;
     document.getElementById('page').innerHTML=`<div class="cards">${c.repeat(10)}</div>`;return;
   }
   document.getElementById('page').innerHTML=`<div class="sheet">
@@ -64,7 +71,7 @@ function draw(name,booking){
   <div class="url">${esc(url)}</div></div>`;
 }
 draw('Bassim Salon',true);
-sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking)});
+sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone);document.body.dataset.ready='1'});
 </script>
 </body>
 </html>
