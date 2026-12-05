@@ -43,6 +43,18 @@
 .bb{display:flex;align-items:center;gap:10px;width:100%;text-align:start;background:var(--in);color:var(--tx);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:6px;font-weight:700;min-height:48px}
 .bb.on{border-color:var(--ac);background:rgba(232,176,74,.13)}.bb i{width:11px;height:11px;border-radius:50%;background:var(--mut);flex:none}
 .bb i.g{background:var(--ok)}.bb i.y{background:var(--ac)}.bb i.r{background:var(--bad)}.bb span{flex:1}.bb small{color:var(--mut);font-weight:400;font-size:13px}
+.ib{display:flex;align-items:center;gap:10px;background:linear-gradient(90deg,rgba(232,176,74,.2),rgba(232,176,74,.06));border:1px solid var(--ac);border-radius:14px;padding:10px 12px;margin-bottom:12px}
+.ib img{width:40px;height:40px;border-radius:10px;flex:none}.ib div{flex:1;font-size:13px;line-height:1.35}.ib b{display:block;font-size:14px}
+.ib button{width:auto;padding:9px 12px;font-size:13px}.ib .x{color:var(--mut)}
+.gd{position:fixed;inset:0;background:rgba(5,6,8,.98);z-index:40;overflow-y:auto;padding:16px 14px 110px}
+.gd .w{max-width:420px;margin:0 auto}.gd h2{font-size:19px;margin:6px 0 4px;padding:0 44px;text-align:center}.gd .sub{text-align:center;color:var(--mut);font-size:13px;margin-bottom:12px}
+.st{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;margin-bottom:10px}
+.st svg{width:96px;height:118px;flex:none}.st .n{display:inline-flex;width:26px;height:26px;border-radius:50%;background:var(--ac);color:#1b1405;font-weight:900;align-items:center;justify-content:center;margin-bottom:4px}
+.st p{margin:0;font-size:15px;line-height:1.4;font-weight:600}.st small{display:block;color:var(--mut);font-weight:400;font-size:12px;margin-top:3px}
+.gd .cl{position:fixed;top:10px;right:12px;width:auto;background:var(--card);color:var(--tx);border:1px solid var(--line);border-radius:50%;width:40px;height:40px;padding:0;font-size:18px}
+.dn{position:fixed;left:0;right:0;bottom:6px;text-align:center;color:var(--ac);font-weight:800;font-size:14px;z-index:41;pointer-events:none}
+.dn i{display:block;font-style:normal;font-size:34px;line-height:1;animation:bob 1s ease-in-out infinite}@keyframes bob{50%{transform:translateY(8px)}}
+.lnk{display:flex;gap:6px}.lnk input{direction:ltr;font-size:13px;margin:0}.lnk button{width:auto;white-space:nowrap}
 .badge{display:inline-block;padding:2px 9px;border-radius:20px;font-size:12px;font-weight:800}
 .badge.ok{background:rgba(62,207,142,.15);color:var(--ok)}.badge.no{background:rgba(239,106,106,.15);color:var(--bad)}
 </style>
@@ -81,6 +93,9 @@ nl:{sub:'Neem je beurt van thuis',join:'🚶 Nu aanschuiven',book:'📅 Afspraak
  apTitle:'📅 Je afspraak',apOk:'✅ Je afspraak is bevestigd!',apCancel:'Afspraak annuleren',apCancelled:'Je afspraak is geannuleerd.',apIn:'Je bent aangemeld, volg je beurt hieronder.',apNoshow:'Deze afspraak is voorbij.',
  apAt:'om',apNote:'Kom een paar minuten op voorhand. Kan je niet komen? Annuleer dan hier, zo kan iemand anders je plaats nemen.',newAp:'Nieuwe afspraak',
  pause:h=>'☕ Even pauze tot '+h+'. Je kan wel al je beurt nemen.',pauseOpen:'☕ Even pauze. Je kan wel al je beurt nemen.',out:h=>'🚶 De kapper is even weg en is terug om '+h+'. Je kan wel al je beurt nemen.',outOpen:'🚶 De kapper is even weg en komt straks terug. Je kan wel al je beurt nemen.',
+ ios:{bar:n=>'Zet '+n+' op je iPhone',barS:'Zo heb je ons altijd bij de hand. 3 tikken.',show:'Toon hoe',title:n=>'Zet '+n+' op je beginscherm',sub:'Eén keer doen, daarna staat het icoon altijd op je iPhone.',
+  s1:'Tik onderaan op ⬆️ (Delen).',s1b:'Zie je geen ⬆️? Tik eerst op ⋯ rechtsonder.',s2:'Scroll naar beneden en tik op:',menu:'Zet op beginscherm',s3:'Tik rechtsboven op „Voeg toe”. Klaar!',s3b:'Tik voortaan gewoon op het icoon.',add:'Voeg toe',arrow:'Hier onderaan',
+  app:'Je opent deze pagina in een andere app. Het icoon werkt alleen vanuit Safari.',open:'Open deze pagina in Safari:',openS:'Tik op ⋯ en kies „Openen in Safari”, of kopieer de link en plak hem in Safari.',copy:'Kopieer',copied:'✔ Gekopieerd'},
  shut:'🌙 Het salon is nu gesloten. Maak een afspraak: een beurt van vandaag vervalt om middernacht.',place:'Jouw plaats in de rij',numb:'Nummer',direct:b=>'✅ Meteen! Kom maar binnen'+(b?', '+b+' is vrij':'')+'.',route:'Route',callB:'Bellen',photos:'📷 Ons werk',enjoy:'💈 Geniet van je nieuwe kapsel!',follow:'Volg ons:',
  free:'Vrij, meteen',busy0:'Bezig, niemand wacht',waitN:n=>n+' wacht'+(n>1?'en':''), hours:'🕒 Openingsuren',openNow:'Nu open',closedNow:'Nu gesloten',barbers:n=>`💈 ${n} kapper${n>1?'s':''} vandaag`,
  save:'📲 Bewaar ons op je telefoon',saveNote:'Zo neem je altijd snel een beurt of een afspraak, zonder de QR-code opnieuw te scannen.',install:'Installeren',
@@ -102,6 +117,9 @@ fr:{sub:'Prenez votre tour depuis chez vous',join:'🚶 Prendre un ticket',book:
  apTitle:'📅 Votre rendez-vous',apOk:'✅ Votre rendez-vous est confirmé !',apCancel:'Annuler le rendez-vous',apCancelled:'Votre rendez-vous a été annulé.',apIn:'Vous êtes enregistré, suivez votre tour ci-dessous.',apNoshow:'Ce rendez-vous est passé.',
  apAt:'à',apNote:'Venez quelques minutes en avance. Vous ne pouvez pas venir ? Annulez ici pour libérer la place.',newAp:'Nouveau rendez-vous',
  pause:h=>'☕ Petite pause jusqu’à '+h+'. Vous pouvez déjà prendre votre tour.',pauseOpen:'☕ Petite pause. Vous pouvez déjà prendre votre tour.',out:h=>'🚶 Le coiffeur s’est absenté, il revient à '+h+'. Vous pouvez déjà prendre votre tour.',outOpen:'🚶 Le coiffeur s’est absenté et revient bientôt. Vous pouvez déjà prendre votre tour.',
+ ios:{bar:n=>'Mettez '+n+' sur votre iPhone',barS:'Toujours à portée de main. 3 touches.',show:'Montrer',title:n=>'Ajoutez '+n+' à l’écran d’accueil',sub:'Une seule fois : ensuite l’icône reste toujours sur votre iPhone.',
+  s1:'Touchez ⬆️ (Partager) en bas.',s1b:'Pas de ⬆️ ? Touchez d’abord ⋯ en bas à droite.',s2:'Descendez et touchez :',menu:'Sur l’écran d’accueil',s3:'Touchez « Ajouter » en haut à droite. C’est fait !',s3b:'Ensuite, touchez simplement l’icône.',add:'Ajouter',arrow:'Ici en bas',
+  app:'Cette page est ouverte dans une autre application. L’icône ne marche que depuis Safari.',open:'Ouvrez cette page dans Safari :',openS:'Touchez ⋯ puis « Ouvrir dans Safari », ou copiez le lien et collez-le dans Safari.',copy:'Copier',copied:'✔ Copié'},
  shut:'🌙 Le salon est fermé. Prenez rendez-vous : un ticket d’aujourd’hui est effacé à minuit.',place:'Votre place dans la file',numb:'Numéro',direct:b=>'✅ Tout de suite ! Entrez'+(b?', '+b+' est libre':'')+'.',route:'Itinéraire',callB:'Appeler',photos:'📷 Nos coupes',enjoy:'💈 Profitez bien de votre nouvelle coupe !',follow:'Suivez-nous :',
  free:'Libre, tout de suite',busy0:'Occupé, personne n’attend',waitN:n=>n+' en attente', hours:'🕒 Horaires',openNow:'Ouvert',closedNow:'Fermé',barbers:n=>`💈 ${n} coiffeur${n>1?'s':''} aujourd'hui`,
  save:'📲 Gardez-nous sur votre téléphone',saveNote:'Prenez un ticket ou un rendez-vous en un clic, sans rescanner le QR code.',install:'Installer',
@@ -123,6 +141,9 @@ ar:{sub:'خود الدور ديالك من الدار',join:'🚶 خود الد�
  apTitle:'📅 الموعد ديالك',apOk:'✅ الموعد ديالك تأكد!',apCancel:'إلغاء الموعد',apCancelled:'تلغى الموعد ديالك.',apIn:'وصلتي وتسجلتي، تبع الدور ديالك هنا.',apNoshow:'هاد الموعد فات.',
  apAt:'على',apNote:'جي شي دقائق قبل. إلا ما قدرتيش تجي، لغي من هنا باش ياخد شي واحد آخر البلاصة.',newAp:'موعد جديد',
  pause:h=>'☕ الصالون فاستراحة حتى '+h+'. تقدر تاخد الدور ديالك دابا.',pauseOpen:'☕ الصالون فاستراحة. تقدر تاخد الدور ديالك دابا.',out:h=>'🚶 مول الصالون خرج يقضي غرض، غادي يرجع على '+h+'. تقدر تاخد الدور ديالك دابا.',outOpen:'🚶 مول الصالون خرج يقضي غرض، وغادي يرجع. تقدر تاخد الدور ديالك دابا.',
+ ios:{bar:n=>'دير '+n+' فالـ iPhone ديالك',barS:'باش نكونو عندك ديما. 3 ضغطات.',show:'وريني كيفاش',title:n=>'زيد '+n+' للشاشة ديال التيليفون',sub:'كتديرها مرة وحدة، ومن بعد كتبقى الأيقونة ديما فالـ iPhone.',
+  s1:'ضغط على ⬆️ (المشاركة) لتحت.',s1b:'ما لقيتيش ⬆️؟ ضغط الأول على ⋯ لتحت على اليمين.',s2:'نزل لتحت وضغط على:',menu:'إضافة إلى الشاشة الرئيسية',s3:'ضغط «إضافة» لفوق على اليمين. صافي!',s3b:'من دابا، غير ضغط على الأيقونة.',add:'إضافة',arrow:'هنا لتحت',
+  app:'حليتي هاد الصفحة من تطبيق آخر. الأيقونة كتخدم غير من Safari.',open:'حل هاد الصفحة فـ Safari:',openS:'ضغط على ⋯ وختار «Ouvrir dans Safari»، ولا كوپي الرابط وحطو فـ Safari.',copy:'كوپي',copied:'✔ تكوپا'},
  shut:'🌙 الصالون مسدود دابا. خود موعد، حيت الدور ديال اليوم كيتمسح مع نص الليل.',place:'دورك هو',numb:'النمرة ديالك',direct:b=>'✅ مباشرة! تفضل دابا'+(b?'، '+b+' خاوي':'')+'.',route:'الطريق',callB:'عيط لينا',photos:'📷 الخدمة ديالنا',enjoy:'💈 بالصحة الحسانة!',follow:'تبعنا:',
  free:'خاوي، مباشرة',busy0:'خدام، ما كاين حد كيتسنى',waitN:n=>n+' كيتسناو', hours:'🕒 أوقات العمل',openNow:'محلول دابا',closedNow:'مسدود دابا',barbers:n=>`💈 ${n} ديال الحلاقة خدامين اليوم`,
  save:'📲 خلي الصالون فالتيليفون ديالك',saveNote:'باش تاخد الدور ولا الموعد بضغطة وحدة، بلا ما تعاود تسكاني الكود.',install:'نصب',
@@ -190,6 +211,9 @@ let P=null,home=null,mode='q',party=[{svc:''}],pref='',bday='',btime='',slotReq=
 
 // ---------------- phone notifications (web push) ----------------
 const pushOK=false; // no push server: the salon sends a WhatsApp message instead (wa.me)
+// iPhone: no APK. The client keeps the salon as an icon from Safari ("Add to Home Screen"); we show him how, with pictures.
+// Inside Instagram, Facebook, TikTok, WhatsApp… or Chrome on iPhone that does not work: first open the page in Safari.
+const inApp=/FBAN|FBAV|Instagram|Snapchat|TikTok|musical_ly|Bytedance|WhatsApp|Messenger|Line\/|GSA\/|CriOS|FxiOS|EdgiOS/i.test(navigator.userAgent);
 const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
 const perm=()=>pushOK?Notification.permission:'unsupported';
@@ -217,11 +241,39 @@ function pushNote(x){
 // ---------------- install ("keep the salon on your phone") ----------------
 let deferred=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;const b=$('#inst');if(b)b.hidden=false});
+function iosBar(){
+  if(!isIOS||standalone||store.get('iosHide'))return '';
+  return `<div class="ib"><img src="${esc(($('#logo')||{}).src||'icons/icon-192.png')}" alt=""><div><b>${esc(t.ios.bar(P?P.name:''))}</b>${t.ios.barS}</div><button data-ios>${t.ios.show}</button><button class="x" id="ibx">✕</button></div>`;
+}
+function iosGuide(){
+  const i=t.ios,name=P?P.name:document.title,logo=esc(($('#logo')||{}).src||'icons/icon-192.png'),G='#e8b04a',d=document.createElement('div');d.className='gd';
+  const ph=x=>`<svg viewBox="0 0 96 118"><rect x="1" y="1" width="94" height="116" rx="14" fill="#11141a" stroke="#2a2f3a" stroke-width="2"/>${x}</svg>`;
+  const s1=ph(`<rect x="10" y="12" width="76" height="8" rx="4" fill="#2a2f3a"/><rect x="10" y="26" width="76" height="52" rx="6" fill="#1a1d24"/><rect x="1" y="88" width="94" height="29" rx="0" fill="#1f232b"/>
+    <path d="M14 102l5-5m-5 5l5 5" stroke="#9aa3b2" stroke-width="2" fill="none"/><path d="M32 97l5 5-5 5" stroke="#9aa3b2" stroke-width="2" fill="none"/>
+    <circle cx="48" cy="102" r="11" fill="none" stroke="${G}" stroke-width="2.5"/><path d="M48 106V95m-4 4l4-4 4 4M43 101v6h10v-6" stroke="${G}" stroke-width="1.8" fill="none"/>
+    <rect x="62" y="97" width="9" height="10" rx="1.5" fill="none" stroke="#9aa3b2" stroke-width="1.6"/><circle cx="83" cy="102" r="1.3" fill="#9aa3b2"/><circle cx="79" cy="102" r="1.3" fill="#9aa3b2"/><circle cx="87" cy="102" r="1.3" fill="#9aa3b2"/>`);
+  const s2=ph(`<rect x="8" y="14" width="80" height="94" rx="10" fill="#1f232b"/>${['','',''].map((_,k)=>`<rect x="14" y="${22+k*16}" width="68" height="11" rx="3" fill="#2a2f3a"/>`).join('')}
+    <rect x="11" y="70" width="74" height="20" rx="5" fill="rgba(232,176,74,.18)" stroke="${G}" stroke-width="2"/><rect x="69" y="75" width="10" height="10" rx="2" fill="none" stroke="${G}" stroke-width="1.6"/><path d="M74 77v6m-3-3h6" stroke="${G}" stroke-width="1.6"/>
+    <rect x="16" y="77" width="44" height="6" rx="3" fill="${G}"/><rect x="14" y="96" width="68" height="8" rx="3" fill="#2a2f3a"/>`);
+  const s3=ph(`${[0,1,2].map(r=>[0,1,2].map(c=>r===1&&c===1?'':`<rect x="${14+c*25}" y="${16+r*28}" width="18" height="18" rx="5" fill="#2a2f3a"/>`).join('')).join('')}
+    <rect x="37" y="42" width="22" height="22" rx="6" fill="none" stroke="${G}" stroke-width="2.5"/><image href="${logo}" x="39" y="44" width="18" height="18" clip-path="inset(0 round 4px)"/>
+    <rect x="30" y="68" width="36" height="6" rx="3" fill="${G}"/><rect x="28" y="100" width="40" height="5" rx="2.5" fill="#2a2f3a"/>`);
+  d.innerHTML=inApp?`<div class="w"><h2>🧭 Safari</h2><div class="sub">${i.app}</div><div class="st" style="display:block"><p>${i.open}</p>
+      <div class="lnk" style="margin:10px 0"><input readonly value="${esc(location.href.split('?')[0])}"><button id="cp">${i.copy}</button></div><small>${i.openS}</small></div></div><button class="cl">✕</button>`
+    :`<div class="w"><h2>${esc(i.title(name))}</h2><div class="sub">${i.sub}</div>
+      <div class="st">${s1}<div><span class="n">1</span><p>${i.s1}<small>${i.s1b}</small></p></div></div>
+      <div class="st">${s2}<div><span class="n">2</span><p>${i.s2}<br><span style="color:var(--ac)">⊞ „${i.menu}”</span></p></div></div>
+      <div class="st">${s3}<div><span class="n">3</span><p>${i.s3}<small>${i.s3b}</small></p></div></div></div>
+      <button class="cl">✕</button><div class="dn">${i.arrow}<i>⬇</i></div>`;
+  document.body.append(d);d.querySelector('.cl').onclick=()=>d.remove();
+  const c=d.querySelector('#cp');if(c)c.onclick=()=>{const x=d.querySelector('input');x.select();try{navigator.clipboard.writeText(x.value)}catch(e){document.execCommand('copy')}c.textContent=i.copied};
+}
+document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-ios]');if(b)iosGuide();if(e.target.id==='ibx'){store.set('iosHide','1');const x=e.target.closest('.ib');if(x)x.remove()}});
 function saveCard(){
   if(standalone)return '';
   return `<div class="card"><h2>${t.save}</h2><div class="mut">${t.saveNote}</div>
     <button class="g" id="inst" style="margin-top:8px" ${deferred?'':'hidden'}>${t.install}</button>
-    <div class="mut" id="insth" style="margin-top:6px">${isIOS?t.iosSave:t.androidSave}</div></div>`;
+    ${isIOS?`<button style="margin-top:8px" data-ios>📲 ${t.ios.show}</button>`:`<div class="mut" id="insth" style="margin-top:6px">${t.androidSave}</div>`}</div>`;
 }
 function bindSave(){const b=$('#inst');if(b)b.onclick=async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice.catch(()=>{});deferred=null;b.hidden=true}}
 
@@ -268,7 +320,7 @@ function renderHome(){
   if(!P.booking)mode='q';
   const adults=P.services.filter(s=>!s.kid),kidsS=P.services.filter(s=>s.kid);
   if(!party[0].svc||!adults.some(s=>s.id===party[0].svc))party[0].svc=(adults[0]||P.services[0]||{}).id;
-  let h=profileCard()+(P.booking?`<div class="mode"><button data-m="q" class="${mode==='q'?'on':''}">${t.join}</button><button data-m="b" class="${mode==='b'?'on':''}">${t.book}</button></div>`:'');
+  let h=iosBar()+profileCard()+(P.booking?`<div class="mode"><button data-m="q" class="${mode==='q'?'on':''}">${t.join}</button><button data-m="b" class="${mode==='b'?'on':''}">${t.book}</button></div>`:'');
   h+=`<div class="card">`;
   if(mode==='q')h+=(P.open?`<div class="mut" id="live">${liveLine()}</div>`:`<div class="warn">${t.noOnline}</div>`);
   h+=`<input id="cn" placeholder="${t.name}" autocomplete="name" value="${esc(store.get('nm')||'')}">
