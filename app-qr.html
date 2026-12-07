@@ -18,40 +18,45 @@ body{margin:0;background:#ddd;font-family:system-ui,"Segoe UI",Tahoma,sans-serif
 .sheet{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden;break-after:page}.sheet:last-child{break-after:auto}
 .sheet .tag{position:absolute;top:2.5mm;left:0;right:0;text-align:center;font-size:7pt;color:#888;letter-spacing:.5mm}
 svg.bg{position:absolute;inset:0;width:100%;height:100%}
-/* ---------- business cards 85 × 55 mm, 10 per A4, front page + back page ---------- */
-.sheet .bl{position:absolute;left:17.5mm;top:8mm;width:175mm;height:280mm;background:#0b0b0c}
+/* ---------- business cards 85 × 55 mm, 10 per A4: page 1 = gold side, page 2 = black side ---------- */
+.sheet .bl{position:absolute;left:17.5mm;top:8mm;width:175mm;height:280mm;background:#0e0e0f}.sheet .bl.g{background:#b98b3e}
 .sheet .gr{position:absolute;left:20mm;top:10.5mm;display:grid;grid-template-columns:repeat(2,85mm);grid-template-rows:repeat(5,55mm)}
 .sheet .mk{position:absolute;background:#666}
-.cd{position:relative;width:85mm;height:55mm;overflow:hidden;color:#e8e3d9;direction:ltr}
-.cd>div{position:relative}
-.f{display:flex;align-items:center;padding:0 5mm 0 4mm}
-.f .fl{flex:none;width:27mm;text-align:center}.f .mono{width:23mm;height:23mm;display:block;margin:0 auto}
-.role{font-size:4.9pt;letter-spacing:.65mm;color:#c9a253;margin-top:.6mm;white-space:nowrap}
-.vl{position:relative;flex:none;width:.25mm;height:36mm;margin:0 4.5mm 0 3mm;background:linear-gradient(transparent,#c9a253 18%,#c9a253 82%,transparent)}
-.f .fr{flex:1;min-width:0}
-.nm{font-family:Corm,Georgia,serif;font-weight:300;font-size:17pt;line-height:1;color:#dcb86e;overflow-wrap:anywhere}.nm.lg{font-size:13pt}
-.ph{font-size:8pt;letter-spacing:.25mm;margin:1.6mm 0 2.2mm;color:#efe9dd}
-.sv{list-style:none;margin:0;padding:0;font-size:7pt;line-height:1.5;color:#e2dccf}.sv li::before{content:"– ";color:#c9a253}
-.so{font-size:6pt;color:#c9a253;margin-top:1.6mm;letter-spacing:.2mm}
-.b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6mm}
-.qp{background:#d6b066;border-radius:1.4mm;padding:2mm;display:block}.qp svg{display:block;width:100%;height:100%}
-.b .qp{width:28mm;height:28mm}
-.cap{font-size:5.6pt;letter-spacing:.55mm;color:#dcb86e;margin-top:2mm;font-weight:600}
-.c2{font-size:5.8pt;color:#d8d1c3;margin-top:.8mm}.c2 span{font-size:6.6pt}
-.ad{font-family:Corm,Georgia,serif;font-size:8.4pt;color:#e8e3d9;margin-top:2mm;line-height:1.15}
+.cd{position:relative;width:85mm;height:55mm;overflow:hidden;direction:ltr}
+.gold{background:linear-gradient(118deg,#9c6d27 0%,#d7ad5a 26%,#f6e1a0 44%,#e0b965 58%,#b5873a 78%,#8a5f21 100%)}
+/* gold side */
+.cg{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;color:#141210}
+.cg .mono{width:19mm;height:19mm}
+.cg .nm{font-family:Corm,Georgia,serif;font-weight:500;font-size:17pt;line-height:1;margin-top:.8mm;color:#141210}
+.cg .role{font-size:5.6pt;letter-spacing:.9mm;margin-top:1.4mm;color:#2a2116;font-weight:600}
+.cg .ln{width:18mm;height:.3mm;background:#2a2116;margin-top:1.6mm;opacity:.7}
+/* black side with the gold wave */
+.ck{background:#0e0e0f;color:#f2ede3}
+.ck>svg.wv{position:absolute;inset:0;width:85mm;height:55mm}
+.ck .l{position:absolute;left:0;top:0;width:31mm;height:55mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between;padding:3.6mm 0 2.6mm;color:#141210;text-align:center}
+.ck .l .mono{width:9mm;height:9mm}.ck .l b{display:block;font-family:Corm,Georgia,serif;font-weight:500;font-size:8.6pt;line-height:1;margin-top:.4mm}
+.ck .q{width:19mm;height:19mm;display:block}.ck .q svg{display:block;width:100%;height:100%}.ck .l em{display:block;font-style:normal;font-size:4.6pt;letter-spacing:.6mm;font-weight:700;margin-top:.5mm}
+.ck .r{position:absolute;left:41mm;right:4mm;top:5.5mm;bottom:4mm;display:flex;flex-direction:column}
+.ck .r .nn{font-size:10.5pt;font-weight:700;letter-spacing:.5mm;text-transform:uppercase;line-height:1.1;overflow-wrap:anywhere}
+.ck .r .rl{font-size:5.6pt;color:#e1bf73;margin-top:.8mm;letter-spacing:.3mm}
+.ck .r .gl{height:.35mm;margin:1.6mm 0 0;width:26mm}
+.ck .r ul{list-style:none;margin:auto 0 0;padding:1.6mm 0 0;border-top:.3mm solid #b98b3e}
+.ck .r li{display:flex;align-items:center;gap:1.8mm;font-size:6.2pt;line-height:1.2;margin-top:1.3mm;overflow-wrap:anywhere}
+.ck .r li i{flex:none;width:3.8mm;height:3.8mm;border-radius:.9mm;display:flex;align-items:center;justify-content:center}.ck .r li i svg{width:2.7mm;height:2.7mm;color:#141210}
 /* ---------- door poster A4 ---------- */
-.ps{position:absolute;left:6mm;top:6mm;width:198mm;height:284mm;color:#ece6da;text-align:center;overflow:hidden;direction:ltr;border-radius:2mm}
-.ps .fr1{position:absolute;inset:6mm;border:.6mm solid #c9a253}.ps .fr2{position:absolute;inset:8mm;border:.2mm solid #c9a253}
-.ps .in{position:relative;height:100%;padding:16mm 20mm 15mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.ps .mono{width:36mm;height:36mm;display:block;margin:0 auto}
-.ps .nm{font-size:44pt;margin-top:1mm}.ps .nm.lg{font-size:34pt}.ps .role{font-size:9pt;letter-spacing:1.6mm;margin-top:2mm}
-.ps .h1{font-family:Corm,Georgia,serif;font-style:italic;font-weight:300;font-size:34pt;color:#dcb86e;line-height:1}
-.ps .h{font-size:17pt;font-weight:700;margin-top:2mm}.ps .h2{font-size:13pt;margin-top:1.4mm;color:#ddd6c8}.ps .h3{font-size:16pt;font-weight:700;margin-top:1.2mm}
-.ps .qp{width:92mm;height:92mm;padding:5mm;border-radius:3mm;margin:0 auto}
-.ps .sm{font-size:13pt;letter-spacing:2.6mm;margin:3.5mm -2.6mm 0 0;color:#dcb86e;font-weight:600}.ps .na{font-size:10pt;color:#cfc8ba;margin-top:1mm}
-.ps .ft{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:.25mm solid #c9a253;padding-top:4mm;font-size:11pt;line-height:1.35}.ps .ft>div{padding:0 3mm}.ps .ft>div+div{border-left:.25mm solid #7d6431}
-.ps .ft strong{display:block;color:#c9a253;font-size:8.5pt;letter-spacing:.8mm;margin-bottom:1.5mm;font-weight:600}
-.ps .ft .t{font-family:Corm,Georgia,serif;font-weight:500;font-size:21pt;color:#dcb86e;margin-top:1mm;white-space:nowrap}.ps .ft .a{font-family:Corm,Georgia,serif;font-size:14pt}
+.ps{position:absolute;left:6mm;top:6mm;width:198mm;height:284mm;background:#0e0e0f;color:#f2ede3;text-align:center;overflow:hidden;direction:ltr;border-radius:4mm}
+.ps>svg.wv{position:absolute;left:0;top:0;width:198mm;height:110mm}
+.ps .in{position:relative;height:100%;padding:12mm 16mm 13mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.ps .hd{height:78mm;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#141210}
+.ps .hd .mono{width:32mm;height:32mm}.ps .hd .nm{font-family:Corm,Georgia,serif;font-weight:500;font-size:44pt;line-height:1;margin-top:1mm}.ps .hd .nm.lg{font-size:34pt}
+.ps .hd .role{font-size:10pt;letter-spacing:2mm;margin-top:2mm;font-weight:600;color:#2a2116}
+.ps .h1{font-family:Corm,Georgia,serif;font-style:italic;font-weight:500;font-size:32pt;color:#e7c675;line-height:1}
+.ps .h{font-size:16pt;font-weight:700;margin-top:2mm}.ps .h2{font-size:12.5pt;margin-top:1.2mm;color:#d8d2c6}.ps .h3{font-size:15pt;font-weight:700;margin-top:1.2mm}
+.ps .qp{width:84mm;height:84mm;padding:5mm;border-radius:4mm;margin:0 auto}.ps .qp svg{display:block;width:100%;height:100%}
+.ps .sm{font-size:12pt;letter-spacing:2.6mm;margin:3mm -2.6mm 0 0;color:#e7c675;font-weight:700}.ps .na{font-size:10pt;color:#cfc8ba;margin-top:1mm}
+.ps .ft{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:.4mm solid #b98b3e;padding-top:4mm;font-size:11pt;line-height:1.35}.ps .ft>div{padding:0 3mm}.ps .ft>div+div{border-left:.3mm solid #6d5227}
+.ps .ft strong{display:block;color:#e1bf73;font-size:8.5pt;letter-spacing:.8mm;margin-bottom:1.5mm}
+.ps .ft .t{font-size:19pt;font-weight:800;color:#e7c675;margin-top:1.5mm;white-space:nowrap}
 .ps .ft table{margin:0 auto;border-collapse:collapse}.ps .ft td{padding:.3mm 2mm;text-align:left;white-space:nowrap;vertical-align:top}.ps .ft i{display:block;font-style:normal;font-size:8.5pt;color:#bdb5a5;margin-top:-.5mm}
 @media print{body{background:#fff}.bar,.sheet .tag{display:none}.sheet{margin:0}}
 </style>
@@ -107,30 +112,47 @@ function hoursRows(H){
   return g.map(l=>`<tr><td>${two(N,l)}<i>${two(R,l)}</i></td><td>${l.x||'gesloten<i>fermé</i>'}</td></tr>`).join('');
 }
 const marks=()=>[20,105,190].map(x=>[2,289].map(y=>`<i class="mk" style="left:${x-.1}mm;top:${y}mm;width:.2mm;height:5mm"></i>`).join('')).join('')+[0,1,2,3,4,5].map(n=>[10,195].map(x=>`<i class="mk" style="top:${10.5+55*n-.1}mm;left:${x}mm;height:.2mm;width:5mm"></i>`).join('')).join('');
+// small dark pictures in the gold squares
+const IC={tel:'<path d="M5 4h4l1.5 5-2.5 1.5a11 11 0 0 0 5.5 5.5L15 13.5l5 1.5v4a1.5 1.5 0 0 1-1.6 1.5A16 16 0 0 1 3.5 5.6 1.5 1.5 0 0 1 5 4z"/>',
+  pin:'<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+  wa:'<path d="M4 20l1.2-4A8 8 0 1 1 8.2 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l.8-1.6-2-1-1 .8a5 5 0 0 1-1.8-1.8l.8-1-1-2z"/>',
+  ig:'<rect x="4" y="4" width="16" height="16" rx="5"/><circle cx="12" cy="12" r="3.7"/><circle cx="16.7" cy="7.3" r=".6"/>',
+  tt:'<path d="M13 4v10.5a3.2 3.2 0 1 1-3.2-3.2M13 4c.3 2.8 2 4.5 5 4.8"/>',
+  fb:'<path d="M14.5 8H16V5h-2a3.5 3.5 0 0 0-3.5 3.5V11H8v3h2.5v6h3v-6H16l.5-3h-3V9a1 1 0 0 1 1-1z"/>'};
+const ico=k=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+IC[k]+'</svg>';
+const handle=u=>decodeURIComponent((String(u).split('/').filter(Boolean).pop()||'')).replace(/^@?/,'@');
+// gold wave on the black side (85 × 55 mm)
+const WAVE=`<svg class="wv" viewBox="0 0 85 55" preserveAspectRatio="none"><defs><linearGradient id="gw" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#9c6d27"/><stop offset=".35" stop-color="#e9c97a"/><stop offset=".55" stop-color="#f6e1a0"/><stop offset=".8" stop-color="#c39542"/><stop offset="1" stop-color="#8a5f21"/></linearGradient></defs>
+  <path d="M0 0H33C40 9 27 19 33 31C37.5 40 31 49 35.5 55H0Z" fill="url(#gw)"/><path d="M33 0C40 9 27 19 33 31C37.5 40 31 49 35.5 55" fill="none" stroke="#f3dc98" stroke-width=".35" transform="translate(2.6 0)" opacity=".9"/>
+  <rect x="41" y="17.4" width="26" height=".35" fill="url(#gw)"/></svg>`;
 function draw(name,booking,prof,wa,hours,services){
   const p=prof||{},nice=phoneText(p,wa),lg=name.length>15?' lg':'';
+  const dark=n=>mono(n).replace(/url\(#gold\)/g,'#141210');
   if(cards){
-    const sv=(services||[]).filter(s=>s.on!==false).slice(0,6);
-    const front=`<div class="cd f">${stone(85,55)}<div class="fl">${mono(name)}<div class="role">${ROLE}</div></div><i class="vl"></i>
-      <div class="fr"><div class="nm${lg}">${esc(name)}</div>${nice?`<div class="ph">${esc(nice)}</div>`:''}<ul class="sv">${sv.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ul>${social(p)?`<div class="so">${esc(social(p))}</div>`:''}</div></div>`;
-    const back=`<div class="cd b">${stone(85,55)}<div class="qp">${qrCode()}</div><div class="cap">SCAN · NEEM JE BEURT${booking?' OF AFSPRAAK':''}</div>
-      <div class="c2">Prenez votre tour${booking?' ou RDV':''} · <span dir="rtl">خود الدور${booking?' ولا موعد':''}</span></div>${p.address?`<div class="ad">${esc(p.address)}</div>`:''}</div>`;
-    // front and back on two pages: print both sides (recto / verso), all cards are the same so they always line up
-    const sheet=(c,tag)=>`<div class="sheet"><div class="tag">${tag}</div><div class="bl"></div>${marks()}<div class="gr">${c.repeat(10)}</div></div>`;
-    document.getElementById('page').innerHTML=(side!=='back'?sheet(front,'1 · VOORKANT / RECTO'):'')+(side!=='front'?sheet(back,'2 · ACHTERKANT / VERSO'):'');return;
+    const qr=qrCode().replace(/#d6b066/gi,'transparent'); // dark code straight on the gold
+    const rows=[nice&&['wa',nice],p.address&&['pin',p.address],p.ig&&['ig',handle(p.ig)],p.tt&&['tt',handle(p.tt)],p.fb&&['fb',handle(p.fb)]].filter(Boolean).slice(0,4);
+    const front=`<div class="cd cg gold">${dark(name)}<div class="nm${lg}">${esc(name)}</div><div class="role">${ROLE}</div><i class="ln"></i></div>`;
+    const back=`<div class="cd ck">${WAVE}<div class="l"><div>${dark(name)}<b>${esc(name)}</b></div><div><div class="q">${qr}</div><em>SCAN · BEURT</em></div></div>
+      <div class="r"><div class="nn">${esc(name)}</div><div class="rl">Kapper · Barbier · <span dir="rtl">حلاق</span></div>
+      <ul>${rows.map(([k,v])=>`<li><i class="gold">${ico(k)}</i><span>${esc(v)}</span></li>`).join('')}</ul></div></div>`;
+    // two pages: gold side, black side (recto / verso). All cards are the same, so both sides always line up.
+    const sheet=(c,tag,g)=>`<div class="sheet"><div class="tag">${tag}</div><div class="bl${g?' g':''}"></div>${marks()}<div class="gr">${c.repeat(10)}</div></div>`;
+    document.getElementById('page').innerHTML=(side!=='back'?sheet(front,'1 · VOORKANT / RECTO',1):'')+(side!=='front'?sheet(back,'2 · ACHTERKANT / VERSO'):'');return;
   }
-  document.getElementById('page').innerHTML=`<div class="sheet"><div class="ps">${stone(198,284)}<i class="fr1"></i><i class="fr2"></i><div class="in">
-    <div>${mono(name)}<div class="nm${lg}">${esc(name)}</div><div class="role">${ROLE}</div></div>
+  const wave=`<svg class="wv" viewBox="0 0 198 110" preserveAspectRatio="none"><defs><linearGradient id="gp" x1="0" y1="0" x2="1" y2=".55"><stop offset="0" stop-color="#9c6d27"/><stop offset=".3" stop-color="#e9c97a"/><stop offset=".5" stop-color="#f6e1a0"/><stop offset=".75" stop-color="#c39542"/><stop offset="1" stop-color="#8a5f21"/></linearGradient></defs>
+    <path d="M0 0H198V82C160 104 120 70 86 86C52 102 26 96 0 88Z" fill="url(#gp)"/><path d="M0 93C26 101 52 107 86 91C120 75 160 109 198 87" fill="none" stroke="#e9c97a" stroke-width=".8"/></svg>`;
+  document.getElementById('page').innerHTML=`<div class="sheet"><div class="ps">${wave}<div class="in">
+    <div class="hd">${dark(name)}<div class="nm${lg}">${esc(name)}</div><div class="role">${ROLE}</div></div>
     <div><div class="h1">Zijn we er niet?</div><div class="h">Scan en neem je beurt${booking?' of maak een afspraak':''}!</div>
       <div class="h2">Nous ne sommes pas là ? Scannez et prenez votre tour${booking?' ou rendez-vous':''} !</div>
       <div class="h3" dir="rtl">ما لقيتيناش؟ سكاني وخود الدور${booking?' ولا موعد':''}!</div></div>
-    <div><div class="qp">${qrCode()}</div><div class="sm">SCAN ME</div><div class="na">Geen app nodig · Sans application · <span dir="rtl">بلا تطبيق</span></div></div>
-    <div class="ft">${hours?`<div><strong>OPENINGSUREN · HORAIRES</strong><table>${hoursRows(hours)}</table></div>`:'<div></div>'}<div><strong>ADRES · ADRESSE</strong><div class="a">${esc(p.address||'')}</div>${nice?`<div class="t">${esc(nice)}</div>`:''}</div></div>
+    <div><div class="qp gold">${qrCode().replace(/#d6b066/gi,'transparent')}</div><div class="sm">SCAN ME</div><div class="na">Geen app nodig · Sans application · <span dir="rtl">بلا تطبيق</span></div></div>
+    <div class="ft">${hours?`<div><strong>OPENINGSUREN · HORAIRES</strong><table>${hoursRows(hours)}</table></div>`:'<div></div>'}<div><strong>ADRES · ADRESSE</strong>${esc(p.address||'')}${nice?`<div class="t">${esc(nice)}</div>`:''}</div></div>
   </div></div></div>`;
 }
 draw('Bassim Salon',true);
 Promise.all([fetch('qr.svg').then(r=>r.ok?r.text():'').catch(()=>''),sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()),document.fonts.ready])
-  .then(async([q,j])=>{if(/^\s*<svg/.test(q))QRSVG=q;try{TEX[85]=await makeTex(85,55,12);TEX[198]=await makeTex(198,284,6)}catch(e){}document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone,j.hours,j.services);return document.fonts.ready}).then(()=>{document.body.dataset.ready='1'});
+  .then(async([q,j])=>{if(/^\s*<svg/.test(q))QRSVG=q;document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone,j.hours,j.services);return document.fonts.ready}).then(()=>{document.body.dataset.ready='1'});
 </script>
 </body>
 </html>
