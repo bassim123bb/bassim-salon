@@ -6,88 +6,125 @@
 <title>QR — Bassim Salon</title>
 <link rel="icon" href="icons/icon-192.png">
 <style>
+/* Cormorant Garamond (SIL Open Font License, fonts/OFL-Cormorant.txt) */
+@font-face{font-family:Corm;font-weight:300;src:url(fonts/cormorant-garamond-latin-300-normal.woff2) format("woff2")}
+@font-face{font-family:Corm;font-weight:300;font-style:italic;src:url(fonts/cormorant-garamond-latin-300-italic.woff2) format("woff2")}
+@font-face{font-family:Corm;font-weight:500;src:url(fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2")}
 @page{size:A4;margin:0}
-*{box-sizing:border-box}
+.nm,.ad,.ps .ft .t,.ps .ft .a{font-variant-numeric:lining-nums;font-feature-settings:"lnum"}
+*{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{margin:0;background:#ddd;font-family:system-ui,"Segoe UI",Tahoma,sans-serif;color:#111}
-.sheet{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden}
-.ps{position:absolute;left:6mm;top:6mm;width:198mm;height:284mm;color:#fff;text-align:center;overflow:hidden;direction:ltr}
-.ps>svg{position:absolute;inset:0;width:198mm;height:284mm}.ps .in{position:relative;height:100%;padding:13mm 16mm 12mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
-.ps .av{width:25mm;height:25mm;border-radius:50%;object-fit:cover;border:1mm solid #dcae55;display:block;margin:0 auto 2mm}
-.ps h1{margin:0;font-family:Georgia,"Times New Roman",serif;font-size:38pt;line-height:1.05;color:#f0cf86;overflow-wrap:anywhere}.ps .sc{display:block;width:76mm;height:9mm;margin:2mm auto 0}
-.ps .h{font-size:20pt;font-weight:800;line-height:1.2}.ps .h span{color:#f0cf86;display:block;font-size:28pt}.ps .h2{font-size:14pt;font-weight:600;margin-top:1.6mm;line-height:1.25}.ps .h3{font-size:18pt;font-weight:700;margin-top:1.4mm;line-height:1.35}
-.ps .q{width:96mm;height:96mm;background:#fffdf8;border:1.6mm solid #dcae55;border-radius:5mm;padding:4.5mm;display:block;margin:0 auto}
-.ps .sm{font-size:17pt;font-weight:800;letter-spacing:2.4mm;margin:3mm -2.4mm 0 0;color:#f0cf86}.ps .na{font-size:11pt;color:#e6dcc6;margin-top:1mm}
-.ps .ft{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:.4mm solid #dcae55;padding-top:4mm;font-size:12pt;line-height:1.35}.ps .ft>div{padding:0 4mm}.ps .ft>div+div{border-left:.3mm solid #8a6a30}
-.ps .ft strong{display:block;color:#f0cf86;font-size:10.5pt;letter-spacing:.3mm;margin-bottom:1mm}.ps .ft .t{font-size:18pt;font-weight:800;color:#f0cf86;margin-top:1.5mm;white-space:nowrap}
-.ps .ft table{margin:0 auto;border-collapse:collapse}.ps .ft td{padding:.2mm 2mm;text-align:left;white-space:nowrap;vertical-align:top}.ps .ft i{display:block;font-style:normal;font-size:9pt;color:#cfc3a8;margin-top:-.5mm}
 .bar{text-align:center;margin:12px}.bar button,.bar a{font:inherit;font-weight:800;padding:12px 24px;border:0;border-radius:10px;background:#e8b04a;cursor:pointer;color:#111;text-decoration:none;margin:0 4px}
-/* business cards: 10 per A4 (85 × 55 mm) */
-.cards{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden}
-.cards .bl{position:absolute;left:17.5mm;top:8mm;width:175mm;height:280mm;background:#0d0c0b}
-.cards .gr{position:absolute;left:20mm;top:10.5mm;display:grid;grid-template-columns:repeat(2,85mm);grid-template-rows:repeat(5,55mm)}
-.cards .mk{position:absolute;background:#555}
-.cd{position:relative;overflow:hidden;direction:ltr;color:#fff;display:flex;align-items:center;gap:3.4mm;padding:0 5.6mm 0 6mm}
-.cd>svg{position:absolute;inset:0;width:85mm;height:55mm}.cd .l,.cd .tx{position:relative}
-.cd .l{flex:none;width:34mm;text-align:center}.cd .q{width:34mm;height:34mm;display:block;background:#fffdf8;border:.7mm solid #dcae55;border-radius:2mm;padding:1.7mm}
-.cd .l em{display:block;font-style:normal;font-weight:800;font-size:7.5pt;letter-spacing:.9mm;margin:1.2mm -.9mm 0 0;color:#e9c478}
-.cd .tx{flex:1;min-width:0;text-align:center}.cd .av{width:12.5mm;height:12.5mm;border-radius:50%;object-fit:cover;border:.6mm solid #dcae55;display:block;margin:0 auto 1mm}
-.cd b{display:block;font-family:Georgia,"Times New Roman",serif;font-size:13pt;line-height:1.05;color:#f0cf86;overflow-wrap:anywhere}.cd b.lg{font-size:10pt}
-.cd .sc{display:block;width:30mm;height:3.6mm;margin:.9mm auto}
-.cd p{margin:0 0 .4mm;font-size:6.9pt;line-height:1.25;font-weight:600}.cd p[dir=rtl]{font-size:7.8pt}
-.cd small{display:block;font-size:6pt;line-height:1.25;color:#d9cdb4;margin-top:.8mm;overflow-wrap:anywhere}.cd small strong{font-size:7.4pt;color:#f0cf86}
-*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
-@media print{body{background:#fff}.bar{display:none}.sheet,.cards{margin:0}}
+.sheet{width:210mm;height:296mm;margin:10px auto;background:#fff;position:relative;overflow:hidden;break-after:page}.sheet:last-child{break-after:auto}
+.sheet .tag{position:absolute;top:2.5mm;left:0;right:0;text-align:center;font-size:7pt;color:#888;letter-spacing:.5mm}
+svg.bg{position:absolute;inset:0;width:100%;height:100%}
+/* ---------- business cards 85 × 55 mm, 10 per A4, front page + back page ---------- */
+.sheet .bl{position:absolute;left:17.5mm;top:8mm;width:175mm;height:280mm;background:#0b0b0c}
+.sheet .gr{position:absolute;left:20mm;top:10.5mm;display:grid;grid-template-columns:repeat(2,85mm);grid-template-rows:repeat(5,55mm)}
+.sheet .mk{position:absolute;background:#666}
+.cd{position:relative;width:85mm;height:55mm;overflow:hidden;color:#e8e3d9;direction:ltr}
+.cd>div{position:relative}
+.f{display:flex;align-items:center;padding:0 5mm 0 4mm}
+.f .fl{flex:none;width:27mm;text-align:center}.f .mono{width:23mm;height:23mm;display:block;margin:0 auto}
+.role{font-size:4.9pt;letter-spacing:.65mm;color:#c9a253;margin-top:.6mm;white-space:nowrap}
+.vl{position:relative;flex:none;width:.25mm;height:36mm;margin:0 4.5mm 0 3mm;background:linear-gradient(transparent,#c9a253 18%,#c9a253 82%,transparent)}
+.f .fr{flex:1;min-width:0}
+.nm{font-family:Corm,Georgia,serif;font-weight:300;font-size:17pt;line-height:1;color:#dcb86e;overflow-wrap:anywhere}.nm.lg{font-size:13pt}
+.ph{font-size:8pt;letter-spacing:.25mm;margin:1.6mm 0 2.2mm;color:#efe9dd}
+.sv{list-style:none;margin:0;padding:0;font-size:7pt;line-height:1.5;color:#e2dccf}.sv li::before{content:"– ";color:#c9a253}
+.so{font-size:6pt;color:#c9a253;margin-top:1.6mm;letter-spacing:.2mm}
+.b{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 6mm}
+.qp{background:#d6b066;border-radius:1.4mm;padding:2mm;display:block}.qp svg{display:block;width:100%;height:100%}
+.b .qp{width:28mm;height:28mm}
+.cap{font-size:5.6pt;letter-spacing:.55mm;color:#dcb86e;margin-top:2mm;font-weight:600}
+.c2{font-size:5.8pt;color:#d8d1c3;margin-top:.8mm}.c2 span{font-size:6.6pt}
+.ad{font-family:Corm,Georgia,serif;font-size:8.4pt;color:#e8e3d9;margin-top:2mm;line-height:1.15}
+/* ---------- door poster A4 ---------- */
+.ps{position:absolute;left:6mm;top:6mm;width:198mm;height:284mm;color:#ece6da;text-align:center;overflow:hidden;direction:ltr;border-radius:2mm}
+.ps .fr1{position:absolute;inset:6mm;border:.6mm solid #c9a253}.ps .fr2{position:absolute;inset:8mm;border:.2mm solid #c9a253}
+.ps .in{position:relative;height:100%;padding:16mm 20mm 15mm;display:flex;flex-direction:column;align-items:center;justify-content:space-between}
+.ps .mono{width:36mm;height:36mm;display:block;margin:0 auto}
+.ps .nm{font-size:44pt;margin-top:1mm}.ps .nm.lg{font-size:34pt}.ps .role{font-size:9pt;letter-spacing:1.6mm;margin-top:2mm}
+.ps .h1{font-family:Corm,Georgia,serif;font-style:italic;font-weight:300;font-size:34pt;color:#dcb86e;line-height:1}
+.ps .h{font-size:17pt;font-weight:700;margin-top:2mm}.ps .h2{font-size:13pt;margin-top:1.4mm;color:#ddd6c8}.ps .h3{font-size:16pt;font-weight:700;margin-top:1.2mm}
+.ps .qp{width:92mm;height:92mm;padding:5mm;border-radius:3mm;margin:0 auto}
+.ps .sm{font-size:13pt;letter-spacing:2.6mm;margin:3.5mm -2.6mm 0 0;color:#dcb86e;font-weight:600}.ps .na{font-size:10pt;color:#cfc8ba;margin-top:1mm}
+.ps .ft{display:grid;grid-template-columns:1fr 1fr;width:100%;border-top:.25mm solid #c9a253;padding-top:4mm;font-size:11pt;line-height:1.35}.ps .ft>div{padding:0 3mm}.ps .ft>div+div{border-left:.25mm solid #7d6431}
+.ps .ft strong{display:block;color:#c9a253;font-size:8.5pt;letter-spacing:.8mm;margin-bottom:1.5mm;font-weight:600}
+.ps .ft .t{font-family:Corm,Georgia,serif;font-weight:500;font-size:21pt;color:#dcb86e;margin-top:1mm;white-space:nowrap}.ps .ft .a{font-family:Corm,Georgia,serif;font-size:14pt}
+.ps .ft table{margin:0 auto;border-collapse:collapse}.ps .ft td{padding:.3mm 2mm;text-align:left;white-space:nowrap;vertical-align:top}.ps .ft i{display:block;font-style:normal;font-size:8.5pt;color:#bdb5a5;margin-top:-.5mm}
+@media print{body{background:#fff}.bar,.sheet .tag{display:none}.sheet{margin:0}}
 </style>
 <script src="config.js"></script>
 </head>
 <body>
 <div class="bar"><button onclick="print()">🖨 Afdrukken / طبع</button><a id="sw" href="?cards=1">🪪 كارطات صغار للكليان</a></div>
+<!-- shared: dark stone, gold -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <filter id="stone" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency=".045 .075" numOctaves="5" seed="11"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .80  0 0 0 0 .78  0 0 0 0 .75  1.9 0 0 0 -.92"/>
+  </filter>
+  <filter id="stoneL" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".016 .026" numOctaves="6" seed="11"/><feColorMatrix type="matrix" values="0 0 0 0 .80  0 0 0 0 .78  0 0 0 0 .75  1.9 0 0 0 -.92"/></filter>
+  <filter id="grain" x="0" y="0" width="1" height="1"><feTurbulence type="fractalNoise" baseFrequency="1.6" numOctaves="2" seed="4"/><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/></filter>
+  <linearGradient id="sheen" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".05"/><stop offset=".45" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f1d79a"/><stop offset=".45" stop-color="#c79a45"/><stop offset=".75" stop-color="#e6c57f"/><stop offset="1" stop-color="#a97a2c"/></linearGradient>
+</defs></svg>
 <div id="page"></div>
 <script>
-const SLUG=SALON.slug,QR='qr.svg',url=SALON.publicUrl;
-const cards=new URLSearchParams(location.search).has('cards');
+const SLUG=SALON.slug,url=SALON.publicUrl;
+const QS=new URLSearchParams(location.search),cards=QS.has('cards'),side=QS.get('side')||'';
 const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 document.getElementById('sw').href=cards?'?':'?cards=1';document.getElementById('sw').textContent=cards?'📄 الأفيش الكبير':'🪪 كارطات صغار للكليان';
-const DEFS='<linearGradient id="gd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8e3a8"/><stop offset=".35" stop-color="#d09a3c"/><stop offset=".6" stop-color="#f3d58c"/><stop offset="1" stop-color="#b27a24"/></linearGradient><radialGradient id="bk" cx=".7" cy=".35" r=".9"><stop offset="0" stop-color="#2c2417"/><stop offset="1" stop-color="#0d0c0b"/></radialGradient>';
-// deco fan for a corner (r0 = smallest radius)
-const fans=(r0,m=3)=>(x,y,a)=>`<g transform="translate(${x} ${y}) rotate(${a})" opacity=".5">${[0,1,2,3].map(n=>1+(m-1)*n/3).map(k=>`<path d="M${r0*k} 0A${r0*k} ${r0*k} 0 0 1 0 ${r0*k}" stroke-width="${r0*.07}"/>`).join('')}${[15,30,45,60,75].map(d=>{const k=d*Math.PI/180;return `<path d="M${r0*Math.cos(k)} ${r0*Math.sin(k)}L${m*r0*Math.cos(k)} ${m*r0*Math.sin(k)}" stroke-width="${r0*.05}"/>`}).join('')}</g>`;
-const scis='<svg class="sc" viewBox="0 0 30 3.6" fill="none" stroke="#dcae55" stroke-width=".3" stroke-linecap="round"><path d="M0 1.800H10.500M19.5 1.800H30"/><circle cx="12.8" cy=".9" r=".65"/><circle cx="12.8" cy="2.7" r=".65"/><path d="M13.4 1.200L18.2 3M13.4 2.400L18.2 .6"/></svg>';
-// opening hours, the same days together: "Ma – Za / Lu – Sa  09:00 – 19:00"
+let QRSVG='';
+// the QR code in dark on a gold square (dark on light: every phone reads it)
+const qrCode=()=>QRSVG?QRSVG.replace(/#ffffff/gi,'#d6b066').replace(/#000000/gi,'#0d0d0d'):'<img src="qr.svg" alt="QR" style="width:100%;height:100%;display:block">';
+const stoneSvg=(w,h)=>`<svg class="bg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><rect width="${w}" height="${h}" fill="#0b0b0c"/><rect width="${w}" height="${h}" filter="url(#${w>100?'stoneL':'stone'})" opacity="${w>100?.26:.34}"/><rect width="${w}" height="${h}" filter="url(#grain)"/><rect width="${w}" height="${h}" fill="url(#sheen)"/></svg>`;
+// one letter of the salon's name, in a thin gold ring
+function initial(name){const w=String(name).trim().split(/\s+/).filter(x=>!/^(salon|kapsalon|kapper|barber|barbershop|coiffure|coiffeur|hair)$/i.test(x));return ((w[w.length-1]||name||'S')[0]||'S').toUpperCase()}
+const mono=name=>`<svg class="mono" viewBox="0 0 40 40"><circle cx="21.5" cy="18.5" r="14.5" fill="none" stroke="url(#gold)" stroke-width=".38"/><path d="M8 33.5h25" stroke="url(#gold)" stroke-width=".3"/><text x="19" y="30.5" text-anchor="middle" font-family="Corm,Georgia,serif" font-style="italic" font-weight="300" font-size="33" fill="url(#gold)">${esc(initial(name))}</text></svg>`;
+const TEX={};
+async function makeTex(w,h,k){
+  const svg=document.querySelector('svg[aria-hidden]').outerHTML.replace('width="0" height="0" style="position:absolute"','width="'+w*k+'" height="'+h*k+'" viewBox="0 0 '+w+' '+h+'" xmlns="http://www.w3.org/2000/svg"').replace('</defs></svg>','</defs>'+stoneSvg(w,h).replace(/^<svg[^>]*>|<\/svg>$/g,'')+'</svg>');
+  const i=new Image();i.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);await i.decode();
+  const c=document.createElement('canvas');c.width=w*k;c.height=h*k;c.getContext('2d').drawImage(i,0,0);return c.toDataURL('image/jpeg',.86);
+}
+const stone=(w,h)=>TEX[w]?`<img class="bg" src="${TEX[w]}" alt="" style="position:absolute;inset:0;width:100%;height:100%">`:stoneSvg(w,h);
+const ROLE='KAPPER · BARBIER';
+function phoneText(p,wa){const tel=String(p.phone||wa||''),cc=(/^(32|33|31|49|34|212)/.exec(tel)||[''])[0],r=tel.slice(cc.length);return tel?'+'+cc+' '+(r.length===9?r.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4'):r):''}
+function social(p){for(const [k,n] of [['ig','Instagram'],['tt','TikTok'],['fb','Facebook']])if(p[k]){const h=decodeURIComponent((p[k].split('/').filter(Boolean).pop()||'')).replace(/^@?/,'@');return n+' · '+h}return ''}
+// opening hours, the same days together, Dutch + French
 function hoursRows(H){
   const N=['Zondag','Maandag','Dinsdag','Woensdag','Donderdag','Vrijdag','Zaterdag'],R=['Dimanche','Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi'],o=[1,2,3,4,5,6,0],g=[];
   o.forEach(d=>{const x=H[d]?H[d].from+' – '+H[d].to:'',l=g[g.length-1];l&&l.x===x?l.b=d:g.push({a:d,b:d,x})});
   const two=(L,l)=>l.a===l.b?L[l.a]:L[l.a]+' – '+L[l.b].toLowerCase();
   return g.map(l=>`<tr><td>${two(N,l)}<i>${two(R,l)}</i></td><td>${l.x||'gesloten<i>fermé</i>'}</td></tr>`).join('');
 }
-function draw(name,booking,prof,wa,hours){
-  const p=prof||{},tel=String(p.phone||wa||''),cc=(/^(32|33|31|49|34|212)/.exec(tel)||[''])[0],r=tel.slice(cc.length);
-  const nice=tel?'+'+cc+' '+(r.length===9?r.replace(/(\d{3})(\d\d)(\d\d)(\d\d)/,'$1 $2 $3 $4'):r):'';
+const marks=()=>[20,105,190].map(x=>[2,289].map(y=>`<i class="mk" style="left:${x-.1}mm;top:${y}mm;width:.2mm;height:5mm"></i>`).join('')).join('')+[0,1,2,3,4,5].map(n=>[10,195].map(x=>`<i class="mk" style="top:${10.5+55*n-.1}mm;left:${x}mm;height:.2mm;width:5mm"></i>`).join('')).join('');
+function draw(name,booking,prof,wa,hours,services){
+  const p=prof||{},nice=phoneText(p,wa),lg=name.length>15?' lg':'';
   if(cards){
-    const fan=fans(3);
-    const deco=`<svg viewBox="0 0 85 55"><defs>${DEFS}</defs>
-      <rect width="85" height="55" fill="url(#bk)"/><g fill="none" stroke="url(#gd)">${fan(3,3,0)}${fan(82,3,90)}${fan(82,52,180)}${fan(3,52,270)}
-      <path stroke-width=".55" d="M6.5 3H78.500A3.5 3.5 0 0 0 82 6.500V48.500A3.5 3.5 0 0 0 78.5 52H6.500A3.5 3.5 0 0 0 3 48.500V6.500A3.5 3.5 0 0 0 6.5 3Z"/></g>
-      <g fill="url(#gd)"><path d="M42.5 1.900l1.4 1.1-1.4 1.1-1.4-1.100z"/><path d="M42.5 50.900l1.4 1.1-1.4 1.1-1.4-1.100z"/></g></svg>`;
-    const c=`<div class="cd">${deco}<div class="l"><img class="q" src="${QR}" alt="QR"><em>SCAN ME</em></div><div class="tx"><img class="av" src="${esc(p.avatar||'icons/icon-192.png')}" alt=""><b class="${name.length>14?'lg':''}">${esc(name)}</b>${scis}
-      <p>Neem je beurt${booking?' of afspraak':''}</p><p>Prenez votre tour${booking?' ou RDV':''}</p><p dir="rtl">خود الدور${booking?' ولا موعد':''}</p>
-      ${p.address?`<small>${esc(p.address)}</small>`:''}${nice?`<small><strong>${esc(nice)}</strong></small>`:''}</div></div>`;
-    // cutting marks in the white margin
-    const mk=[20,105,190].map(x=>[2,289].map(y=>`<i class="mk" style="left:${x-.1}mm;top:${y}mm;width:.2mm;height:5mm"></i>`).join('')).join('')+[0,1,2,3,4,5].map(n=>[10,195].map(x=>`<i class="mk" style="top:${10.5+55*n-.1}mm;left:${x}mm;height:.2mm;width:5mm"></i>`).join('')).join('');
-    document.getElementById('page').innerHTML=`<div class="cards"><div class="bl"></div>${mk}<div class="gr">${c.repeat(10)}</div></div>`;return;
+    const sv=(services||[]).filter(s=>s.on!==false).slice(0,6);
+    const front=`<div class="cd f">${stone(85,55)}<div class="fl">${mono(name)}<div class="role">${ROLE}</div></div><i class="vl"></i>
+      <div class="fr"><div class="nm${lg}">${esc(name)}</div>${nice?`<div class="ph">${esc(nice)}</div>`:''}<ul class="sv">${sv.map(s=>`<li>${esc(s.name)}</li>`).join('')}</ul>${social(p)?`<div class="so">${esc(social(p))}</div>`:''}</div></div>`;
+    const back=`<div class="cd b">${stone(85,55)}<div class="qp">${qrCode()}</div><div class="cap">SCAN · NEEM JE BEURT${booking?' OF AFSPRAAK':''}</div>
+      <div class="c2">Prenez votre tour${booking?' ou RDV':''} · <span dir="rtl">خود الدور${booking?' ولا موعد':''}</span></div>${p.address?`<div class="ad">${esc(p.address)}</div>`:''}</div>`;
+    // front and back on two pages: print both sides (recto / verso), all cards are the same so they always line up
+    const sheet=(c,tag)=>`<div class="sheet"><div class="tag">${tag}</div><div class="bl"></div>${marks()}<div class="gr">${c.repeat(10)}</div></div>`;
+    document.getElementById('page').innerHTML=(side!=='back'?sheet(front,'1 · VOORKANT / RECTO'):'')+(side!=='front'?sheet(back,'2 · ACHTERKANT / VERSO'):'');return;
   }
-  const f=fans(8.6,2.1),deco=`<svg viewBox="0 0 198 284"><defs>${DEFS}</defs><rect width="198" height="284" rx="3" fill="url(#bk)"/><g fill="none" stroke="url(#gd)">${f(6,6,0)}${f(192,6,90)}${f(192,278,180)}${f(6,278,270)}
-    <path stroke-width="1.2" d="M15 6H183A9 9 0 0 0 192 15V269A9 9 0 0 0 183 278H15A9 9 0 0 0 6 269V15A9 9 0 0 0 15 6Z"/></g><g fill="url(#gd)"><path d="M99 3l3.6 3-3.6 3-3.6-3z"/><path d="M99 275l3.6 3-3.6 3-3.6-3z"/></g></svg>`;
-  document.getElementById('page').innerHTML=`<div class="sheet"><div class="ps">${deco}<div class="in">
-    <div><img class="av" src="${esc(p.avatar||'icons/icon-512.png')}" alt=""><h1>${esc(name)}</h1>${scis}</div>
-    <div><div class="h"><span>Zijn we er niet?</span> Scan en neem je beurt${booking?' of maak een afspraak':''}!</div>
+  document.getElementById('page').innerHTML=`<div class="sheet"><div class="ps">${stone(198,284)}<i class="fr1"></i><i class="fr2"></i><div class="in">
+    <div>${mono(name)}<div class="nm${lg}">${esc(name)}</div><div class="role">${ROLE}</div></div>
+    <div><div class="h1">Zijn we er niet?</div><div class="h">Scan en neem je beurt${booking?' of maak een afspraak':''}!</div>
       <div class="h2">Nous ne sommes pas là ? Scannez et prenez votre tour${booking?' ou rendez-vous':''} !</div>
       <div class="h3" dir="rtl">ما لقيتيناش؟ سكاني وخود الدور${booking?' ولا موعد':''}!</div></div>
-    <div><img class="q" src="${QR}" alt="QR"><div class="sm">SCAN ME</div><div class="na">Geen app nodig · Sans application · <span dir="rtl">بلا تطبيق</span></div></div>
-    <div class="ft">${hours?`<div><strong>OPENINGSUREN · HORAIRES</strong><table>${hoursRows(hours)}</table></div>`:'<div></div>'}<div><strong>ADRES · ADRESSE</strong>${esc(p.address||'')}${nice?`<div class="t">${esc(nice)}</div>`:''}</div></div>
+    <div><div class="qp">${qrCode()}</div><div class="sm">SCAN ME</div><div class="na">Geen app nodig · Sans application · <span dir="rtl">بلا تطبيق</span></div></div>
+    <div class="ft">${hours?`<div><strong>OPENINGSUREN · HORAIRES</strong><table>${hoursRows(hours)}</table></div>`:'<div></div>'}<div><strong>ADRES · ADRESSE</strong><div class="a">${esc(p.address||'')}</div>${nice?`<div class="t">${esc(nice)}</div>`:''}</div></div>
   </div></div></div>`;
 }
 draw('Bassim Salon',true);
-sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()).then(j=>{document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone,j.hours);document.body.dataset.ready='1'});
+Promise.all([fetch('qr.svg').then(r=>r.ok?r.text():'').catch(()=>''),sfetch(SALON.api+'/s/'+SLUG+'/public').then(r=>r.json()),document.fonts.ready])
+  .then(async([q,j])=>{if(/^\s*<svg/.test(q))QRSVG=q;try{TEX[85]=await makeTex(85,55,12);TEX[198]=await makeTex(198,284,6)}catch(e){}document.title='QR — '+j.name;draw(j.name,j.booking,j.profile,j.waPhone,j.hours,j.services);return document.fonts.ready}).then(()=>{document.body.dataset.ready='1'});
 </script>
 </body>
 </html>
